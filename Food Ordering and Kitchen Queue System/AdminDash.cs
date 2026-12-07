@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Food_Ordering_and_Kitchen_Queue_System
 {
-    public partial class DashAdmin : Form
+    public partial class AdminDash : Form
     {
-        public DashAdmin()
+        public AdminDash()
         {
             InitializeComponent();
         }

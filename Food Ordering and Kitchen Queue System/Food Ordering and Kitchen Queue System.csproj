@@ -46,11 +46,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DashAdmin.cs">
+    <Compile Include="AdashboardUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AdashboardUC.Designer.cs">
+      <DependentUpon>AdashboardUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminDash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DashAdmin.Designer.cs">
-      <DependentUpon>DashAdmin.cs</DependentUpon>
+    <Compile Include="AdminDash.Designer.cs">
+      <DependentUpon>AdminDash.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminMenuUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AdminMenuUC.Designer.cs">
+      <DependentUpon>AdminMenuUC.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -60,8 +72,14 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="DashAdmin.resx">
-      <DependentUpon>DashAdmin.cs</DependentUpon>
+    <EmbeddedResource Include="AdashboardUC.resx">
+      <DependentUpon>AdashboardUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminDash.resx">
+      <DependentUpon>AdminDash.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminMenuUC.resx">
+      <DependentUpon>AdminMenuUC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
