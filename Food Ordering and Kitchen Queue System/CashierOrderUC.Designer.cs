@@ -841,6 +841,7 @@
             this.btnPay.TabIndex = 15;
             this.btnPay.Text = "Pay (F10)";
             this.btnPay.UseVisualStyleBackColor = false;
+            this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
             // btnCancelOrder
             // 

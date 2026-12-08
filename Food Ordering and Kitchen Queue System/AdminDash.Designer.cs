@@ -121,6 +121,7 @@
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnDashboard, "F1");
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // btnUsers
             // 
@@ -139,6 +140,7 @@
             this.btnUsers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnUsers.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnUsers, "F2");
+            this.btnUsers.Click += new System.EventHandler(this.btnUsers_Click);
             // 
             // btnMenu
             // 
@@ -157,6 +159,7 @@
             this.btnMenu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnMenu.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnMenu, "F3");
+            this.btnMenu.Click += new System.EventHandler(this.btnMenu_Click);
             // 
             // btnServiceSettings
             // 
@@ -175,6 +178,7 @@
             this.btnServiceSettings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnServiceSettings.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnServiceSettings, "F4");
+            this.btnServiceSettings.Click += new System.EventHandler(this.btnServiceSettings_Click);
             // 
             // btnReports
             // 
@@ -193,6 +197,7 @@
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnReports, "F5");
+            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
             // 
             // lblShortcutHint
             // 
@@ -220,6 +225,7 @@
             this.btnSignOut.TabIndex = 8;
             this.btnSignOut.Text = "Sign Out";
             this.btnSignOut.UseVisualStyleBackColor = true;
+            this.btnSignOut.Click += new System.EventHandler(this.btnSignOut_Click);
             // 
             // AdminDash
             // 

@@ -16,5 +16,14 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
         }
+
+        private void btnEditItems_Click(object sender, EventArgs e)
+        {
+            CashierDash dashboard = FindForm() as CashierDash;
+            if (dashboard != null)
+            {
+                dashboard.ShowNewOrderPage();
+            }
+        }
     }
 }

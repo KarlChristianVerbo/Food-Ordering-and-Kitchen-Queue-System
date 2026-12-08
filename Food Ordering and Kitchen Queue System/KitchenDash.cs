@@ -16,5 +16,14 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
         }
+
+        private void btnKitchenSignOut_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to sign out?", "Sign Out",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Close();
+            }
+        }
     }
 }

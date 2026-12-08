@@ -312,6 +312,7 @@
             this.btnEditItems.TabIndex = 4;
             this.btnEditItems.Text = "Add / Remove Items";
             this.btnEditItems.UseVisualStyleBackColor = false;
+            this.btnEditItems.Click += new System.EventHandler(this.btnEditItems_Click);
             // 
             // btnCancelOrder
             // 

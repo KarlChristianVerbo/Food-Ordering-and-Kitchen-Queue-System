@@ -19,7 +19,15 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
         private void btnConfirmPayment_Click(object sender, EventArgs e)
         {
+            if (chkPrintReceipt.Checked)
+            {
+                using (FrmReceiptPreview receiptForm = new FrmReceiptPreview())
+                {
+                    receiptForm.ShowDialog(this);
+                }
+            }
 
+            DialogResult = DialogResult.OK;
         }
     }
 }

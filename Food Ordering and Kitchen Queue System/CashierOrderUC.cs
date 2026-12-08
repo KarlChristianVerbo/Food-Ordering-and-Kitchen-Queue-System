@@ -16,5 +16,13 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
         }
+
+        private void btnPay_Click(object sender, EventArgs e)
+        {
+            using (FrmPayment paymentForm = new FrmPayment())
+            {
+                paymentForm.ShowDialog(FindForm());
+            }
+        }
     }
 }

@@ -124,9 +124,10 @@
             this.lblWelcome.AutoSize = true;
             this.lblWelcome.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcome.ForeColor = System.Drawing.Color.DimGray;
-            this.lblWelcome.Location = new System.Drawing.Point(32, 18);
+            this.lblWelcome.Location = new System.Drawing.Point(24, 15);
+            this.lblWelcome.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(126, 18);
+            this.lblWelcome.Size = new System.Drawing.Size(106, 15);
             this.lblWelcome.TabIndex = 0;
             this.lblWelcome.Text = "Welcome, Admin";
             // 
@@ -135,9 +136,10 @@
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Georgia", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.lblTitle.Location = new System.Drawing.Point(28, 38);
+            this.lblTitle.Location = new System.Drawing.Point(21, 31);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(220, 30);
+            this.lblTitle.Size = new System.Drawing.Size(208, 24);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Menu Management";
             // 
@@ -148,10 +150,11 @@
             this.tabMenu.Controls.Add(this.tabModifiers);
             this.tabMenu.Controls.Add(this.tabPriceHistory);
             this.tabMenu.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabMenu.Location = new System.Drawing.Point(30, 85);
+            this.tabMenu.Location = new System.Drawing.Point(22, 69);
+            this.tabMenu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabMenu.Name = "tabMenu";
             this.tabMenu.SelectedIndex = 0;
-            this.tabMenu.Size = new System.Drawing.Size(945, 545);
+            this.tabMenu.Size = new System.Drawing.Size(709, 443);
             this.tabMenu.TabIndex = 2;
             // 
             // tabMenuItems
@@ -163,13 +166,13 @@
             this.tabMenuItems.Controls.Add(this.cboFilterCategory);
             this.tabMenuItems.Controls.Add(this.dgvMenuItems);
             this.tabMenuItems.Controls.Add(this.btnToggleAvailability);
-            this.tabMenuItems.Location = new System.Drawing.Point(4, 25);
+            this.tabMenuItems.Location = new System.Drawing.Point(4, 24);
+            this.tabMenuItems.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabMenuItems.Name = "tabMenuItems";
-            this.tabMenuItems.Padding = new System.Windows.Forms.Padding(3);
-            this.tabMenuItems.Size = new System.Drawing.Size(937, 516);
+            this.tabMenuItems.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabMenuItems.Size = new System.Drawing.Size(701, 415);
             this.tabMenuItems.TabIndex = 0;
             this.tabMenuItems.Text = "Menu Items";
-            this.tabMenuItems.UseVisualStyleBackColor = false;
             // 
             // grpItemDetails
             // 
@@ -188,9 +191,11 @@
             this.grpItemDetails.Controls.Add(this.btnDeleteItem);
             this.grpItemDetails.Controls.Add(this.btnClearItem);
             this.grpItemDetails.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpItemDetails.Location = new System.Drawing.Point(10, 8);
+            this.grpItemDetails.Location = new System.Drawing.Point(8, 6);
+            this.grpItemDetails.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.grpItemDetails.Name = "grpItemDetails";
-            this.grpItemDetails.Size = new System.Drawing.Size(300, 480);
+            this.grpItemDetails.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpItemDetails.Size = new System.Drawing.Size(225, 390);
             this.grpItemDetails.TabIndex = 0;
             this.grpItemDetails.TabStop = false;
             this.grpItemDetails.Text = "Item Details";
@@ -199,47 +204,52 @@
             // 
             this.lblItemName.AutoSize = true;
             this.lblItemName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblItemName.Location = new System.Drawing.Point(12, 25);
+            this.lblItemName.Location = new System.Drawing.Point(9, 20);
+            this.lblItemName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblItemName.Name = "lblItemName";
-            this.lblItemName.Size = new System.Drawing.Size(40, 18);
+            this.lblItemName.Size = new System.Drawing.Size(42, 15);
             this.lblItemName.TabIndex = 0;
             this.lblItemName.Text = "Name";
             // 
             // txtItemName
             // 
             this.txtItemName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtItemName.Location = new System.Drawing.Point(15, 45);
+            this.txtItemName.Location = new System.Drawing.Point(11, 37);
+            this.txtItemName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtItemName.Name = "txtItemName";
-            this.txtItemName.Size = new System.Drawing.Size(270, 27);
+            this.txtItemName.Size = new System.Drawing.Size(204, 23);
             this.txtItemName.TabIndex = 1;
             // 
             // lblItemDescription
             // 
             this.lblItemDescription.AutoSize = true;
             this.lblItemDescription.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblItemDescription.Location = new System.Drawing.Point(12, 83);
+            this.lblItemDescription.Location = new System.Drawing.Point(9, 67);
+            this.lblItemDescription.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblItemDescription.Name = "lblItemDescription";
-            this.lblItemDescription.Size = new System.Drawing.Size(100, 18);
+            this.lblItemDescription.Size = new System.Drawing.Size(73, 15);
             this.lblItemDescription.TabIndex = 2;
             this.lblItemDescription.Text = "Description";
             // 
             // txtItemDescription
             // 
             this.txtItemDescription.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtItemDescription.Location = new System.Drawing.Point(15, 103);
+            this.txtItemDescription.Location = new System.Drawing.Point(11, 84);
+            this.txtItemDescription.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtItemDescription.Multiline = true;
             this.txtItemDescription.Name = "txtItemDescription";
             this.txtItemDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtItemDescription.Size = new System.Drawing.Size(270, 60);
+            this.txtItemDescription.Size = new System.Drawing.Size(204, 50);
             this.txtItemDescription.TabIndex = 3;
             // 
             // lblItemPrice
             // 
             this.lblItemPrice.AutoSize = true;
             this.lblItemPrice.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblItemPrice.Location = new System.Drawing.Point(12, 176);
+            this.lblItemPrice.Location = new System.Drawing.Point(9, 143);
+            this.lblItemPrice.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblItemPrice.Name = "lblItemPrice";
-            this.lblItemPrice.Size = new System.Drawing.Size(83, 18);
+            this.lblItemPrice.Size = new System.Drawing.Size(57, 15);
             this.lblItemPrice.TabIndex = 4;
             this.lblItemPrice.Text = "Price (₱)";
             // 
@@ -247,14 +257,15 @@
             // 
             this.numItemPrice.DecimalPlaces = 2;
             this.numItemPrice.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numItemPrice.Location = new System.Drawing.Point(15, 196);
+            this.numItemPrice.Location = new System.Drawing.Point(11, 159);
+            this.numItemPrice.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.numItemPrice.Maximum = new decimal(new int[] {
             100000,
             0,
             0,
             0});
             this.numItemPrice.Name = "numItemPrice";
-            this.numItemPrice.Size = new System.Drawing.Size(130, 27);
+            this.numItemPrice.Size = new System.Drawing.Size(98, 23);
             this.numItemPrice.TabIndex = 5;
             this.numItemPrice.ThousandsSeparator = true;
             // 
@@ -262,9 +273,10 @@
             // 
             this.lblItemCategory.AutoSize = true;
             this.lblItemCategory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblItemCategory.Location = new System.Drawing.Point(155, 176);
+            this.lblItemCategory.Location = new System.Drawing.Point(116, 143);
+            this.lblItemCategory.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblItemCategory.Name = "lblItemCategory";
-            this.lblItemCategory.Size = new System.Drawing.Size(74, 18);
+            this.lblItemCategory.Size = new System.Drawing.Size(60, 15);
             this.lblItemCategory.TabIndex = 6;
             this.lblItemCategory.Text = "Category";
             // 
@@ -278,9 +290,10 @@
             "Drinks",
             "Desserts",
             "Snacks"});
-            this.cboItemCategory.Location = new System.Drawing.Point(155, 196);
+            this.cboItemCategory.Location = new System.Drawing.Point(116, 159);
+            this.cboItemCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboItemCategory.Name = "cboItemCategory";
-            this.cboItemCategory.Size = new System.Drawing.Size(130, 28);
+            this.cboItemCategory.Size = new System.Drawing.Size(98, 24);
             this.cboItemCategory.TabIndex = 7;
             // 
             // chkItemAvailable
@@ -289,9 +302,10 @@
             this.chkItemAvailable.Checked = true;
             this.chkItemAvailable.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkItemAvailable.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkItemAvailable.Location = new System.Drawing.Point(15, 239);
+            this.chkItemAvailable.Location = new System.Drawing.Point(11, 194);
+            this.chkItemAvailable.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chkItemAvailable.Name = "chkItemAvailable";
-            this.chkItemAvailable.Size = new System.Drawing.Size(211, 22);
+            this.chkItemAvailable.Size = new System.Drawing.Size(154, 19);
             this.chkItemAvailable.TabIndex = 8;
             this.chkItemAvailable.Text = "Available for ordering";
             this.chkItemAvailable.UseVisualStyleBackColor = true;
@@ -300,9 +314,10 @@
             // 
             this.lblAvailabilityHint.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAvailabilityHint.ForeColor = System.Drawing.Color.DimGray;
-            this.lblAvailabilityHint.Location = new System.Drawing.Point(15, 264);
+            this.lblAvailabilityHint.Location = new System.Drawing.Point(11, 214);
+            this.lblAvailabilityHint.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAvailabilityHint.Name = "lblAvailabilityHint";
-            this.lblAvailabilityHint.Size = new System.Drawing.Size(270, 36);
+            this.lblAvailabilityHint.Size = new System.Drawing.Size(202, 29);
             this.lblAvailabilityHint.TabIndex = 9;
             this.lblAvailabilityHint.Text = "Uncheck to set the item temporarily\nunavailable without deleting it.";
             // 
@@ -314,12 +329,14 @@
             this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddItem.ForeColor = System.Drawing.Color.White;
-            this.btnAddItem.Location = new System.Drawing.Point(15, 345);
+            this.btnAddItem.Location = new System.Drawing.Point(11, 280);
+            this.btnAddItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddItem.Name = "btnAddItem";
-            this.btnAddItem.Size = new System.Drawing.Size(270, 36);
+            this.btnAddItem.Size = new System.Drawing.Size(202, 29);
             this.btnAddItem.TabIndex = 10;
             this.btnAddItem.Text = "Add";
             this.btnAddItem.UseVisualStyleBackColor = false;
+            this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
             // 
             // btnUpdateItem
             // 
@@ -329,9 +346,10 @@
             this.btnUpdateItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnUpdateItem.Location = new System.Drawing.Point(15, 387);
+            this.btnUpdateItem.Location = new System.Drawing.Point(11, 314);
+            this.btnUpdateItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnUpdateItem.Name = "btnUpdateItem";
-            this.btnUpdateItem.Size = new System.Drawing.Size(132, 36);
+            this.btnUpdateItem.Size = new System.Drawing.Size(99, 29);
             this.btnUpdateItem.TabIndex = 11;
             this.btnUpdateItem.Text = "Update";
             this.btnUpdateItem.UseVisualStyleBackColor = false;
@@ -344,9 +362,10 @@
             this.btnDeleteItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleteItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteItem.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteItem.Location = new System.Drawing.Point(153, 387);
+            this.btnDeleteItem.Location = new System.Drawing.Point(115, 314);
+            this.btnDeleteItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleteItem.Name = "btnDeleteItem";
-            this.btnDeleteItem.Size = new System.Drawing.Size(132, 36);
+            this.btnDeleteItem.Size = new System.Drawing.Size(99, 29);
             this.btnDeleteItem.TabIndex = 12;
             this.btnDeleteItem.Text = "Delete";
             this.btnDeleteItem.UseVisualStyleBackColor = false;
@@ -359,9 +378,10 @@
             this.btnClearItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClearItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClearItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnClearItem.Location = new System.Drawing.Point(15, 429);
+            this.btnClearItem.Location = new System.Drawing.Point(11, 349);
+            this.btnClearItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClearItem.Name = "btnClearItem";
-            this.btnClearItem.Size = new System.Drawing.Size(270, 32);
+            this.btnClearItem.Size = new System.Drawing.Size(202, 26);
             this.btnClearItem.TabIndex = 13;
             this.btnClearItem.Text = "Clear";
             this.btnClearItem.UseVisualStyleBackColor = false;
@@ -370,18 +390,20 @@
             // 
             this.lblSearchItem.AutoSize = true;
             this.lblSearchItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSearchItem.Location = new System.Drawing.Point(325, 14);
+            this.lblSearchItem.Location = new System.Drawing.Point(244, 11);
+            this.lblSearchItem.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSearchItem.Name = "lblSearchItem";
-            this.lblSearchItem.Size = new System.Drawing.Size(57, 18);
+            this.lblSearchItem.Size = new System.Drawing.Size(47, 15);
             this.lblSearchItem.TabIndex = 1;
             this.lblSearchItem.Text = "Search";
             // 
             // txtSearchItem
             // 
             this.txtSearchItem.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchItem.Location = new System.Drawing.Point(385, 10);
+            this.txtSearchItem.Location = new System.Drawing.Point(289, 8);
+            this.txtSearchItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearchItem.Name = "txtSearchItem";
-            this.txtSearchItem.Size = new System.Drawing.Size(300, 27);
+            this.txtSearchItem.Size = new System.Drawing.Size(226, 23);
             this.txtSearchItem.TabIndex = 2;
             // 
             // cboFilterCategory
@@ -395,9 +417,10 @@
             "Drinks",
             "Desserts",
             "Snacks"});
-            this.cboFilterCategory.Location = new System.Drawing.Point(700, 10);
+            this.cboFilterCategory.Location = new System.Drawing.Point(525, 8);
+            this.cboFilterCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboFilterCategory.Name = "cboFilterCategory";
-            this.cboFilterCategory.Size = new System.Drawing.Size(225, 28);
+            this.cboFilterCategory.Size = new System.Drawing.Size(170, 24);
             this.cboFilterCategory.TabIndex = 3;
             // 
             // dgvMenuItems
@@ -410,7 +433,7 @@
             this.dgvMenuItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
@@ -427,7 +450,8 @@
             this.dgvMenuItems.EnableHeadersVisualStyles = false;
             this.dgvMenuItems.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvMenuItems.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvMenuItems.Location = new System.Drawing.Point(325, 48);
+            this.dgvMenuItems.Location = new System.Drawing.Point(244, 39);
+            this.dgvMenuItems.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvMenuItems.MultiSelect = false;
             this.dgvMenuItems.Name = "dgvMenuItems";
             this.dgvMenuItems.ReadOnly = true;
@@ -435,7 +459,7 @@
             this.dgvMenuItems.RowHeadersWidth = 51;
             this.dgvMenuItems.RowTemplate.Height = 28;
             this.dgvMenuItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvMenuItems.Size = new System.Drawing.Size(600, 398);
+            this.dgvMenuItems.Size = new System.Drawing.Size(450, 323);
             this.dgvMenuItems.TabIndex = 4;
             // 
             // colMenuItemsName
@@ -486,9 +510,10 @@
             this.btnToggleAvailability.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnToggleAvailability.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnToggleAvailability.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnToggleAvailability.Location = new System.Drawing.Point(325, 453);
+            this.btnToggleAvailability.Location = new System.Drawing.Point(244, 368);
+            this.btnToggleAvailability.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnToggleAvailability.Name = "btnToggleAvailability";
-            this.btnToggleAvailability.Size = new System.Drawing.Size(200, 35);
+            this.btnToggleAvailability.Size = new System.Drawing.Size(150, 28);
             this.btnToggleAvailability.TabIndex = 5;
             this.btnToggleAvailability.Text = "Toggle Availability";
             this.btnToggleAvailability.UseVisualStyleBackColor = false;
@@ -498,13 +523,13 @@
             this.tabCategories.BackColor = System.Drawing.Color.FloralWhite;
             this.tabCategories.Controls.Add(this.grpCategoryDetails);
             this.tabCategories.Controls.Add(this.dgvCategories);
-            this.tabCategories.Location = new System.Drawing.Point(4, 25);
+            this.tabCategories.Location = new System.Drawing.Point(4, 24);
+            this.tabCategories.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabCategories.Name = "tabCategories";
-            this.tabCategories.Padding = new System.Windows.Forms.Padding(3);
-            this.tabCategories.Size = new System.Drawing.Size(937, 516);
+            this.tabCategories.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabCategories.Size = new System.Drawing.Size(701, 415);
             this.tabCategories.TabIndex = 1;
             this.tabCategories.Text = "Categories";
-            this.tabCategories.UseVisualStyleBackColor = false;
             // 
             // grpCategoryDetails
             // 
@@ -517,9 +542,11 @@
             this.grpCategoryDetails.Controls.Add(this.btnUpdateCategory);
             this.grpCategoryDetails.Controls.Add(this.btnDeleteCategory);
             this.grpCategoryDetails.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpCategoryDetails.Location = new System.Drawing.Point(10, 8);
+            this.grpCategoryDetails.Location = new System.Drawing.Point(8, 6);
+            this.grpCategoryDetails.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.grpCategoryDetails.Name = "grpCategoryDetails";
-            this.grpCategoryDetails.Size = new System.Drawing.Size(300, 300);
+            this.grpCategoryDetails.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpCategoryDetails.Size = new System.Drawing.Size(225, 244);
             this.grpCategoryDetails.TabIndex = 0;
             this.grpCategoryDetails.TabStop = false;
             this.grpCategoryDetails.Text = "Category Details";
@@ -528,38 +555,42 @@
             // 
             this.lblCategoryName.AutoSize = true;
             this.lblCategoryName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCategoryName.Location = new System.Drawing.Point(12, 25);
+            this.lblCategoryName.Location = new System.Drawing.Point(9, 20);
+            this.lblCategoryName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCategoryName.Name = "lblCategoryName";
-            this.lblCategoryName.Size = new System.Drawing.Size(117, 18);
+            this.lblCategoryName.Size = new System.Drawing.Size(98, 15);
             this.lblCategoryName.TabIndex = 0;
             this.lblCategoryName.Text = "Category Name";
             // 
             // txtCategoryName
             // 
             this.txtCategoryName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCategoryName.Location = new System.Drawing.Point(15, 45);
+            this.txtCategoryName.Location = new System.Drawing.Point(11, 37);
+            this.txtCategoryName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtCategoryName.Name = "txtCategoryName";
-            this.txtCategoryName.Size = new System.Drawing.Size(270, 27);
+            this.txtCategoryName.Size = new System.Drawing.Size(204, 23);
             this.txtCategoryName.TabIndex = 1;
             // 
             // lblCategoryDescription
             // 
             this.lblCategoryDescription.AutoSize = true;
             this.lblCategoryDescription.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCategoryDescription.Location = new System.Drawing.Point(12, 83);
+            this.lblCategoryDescription.Location = new System.Drawing.Point(9, 67);
+            this.lblCategoryDescription.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblCategoryDescription.Name = "lblCategoryDescription";
-            this.lblCategoryDescription.Size = new System.Drawing.Size(100, 18);
+            this.lblCategoryDescription.Size = new System.Drawing.Size(73, 15);
             this.lblCategoryDescription.TabIndex = 2;
             this.lblCategoryDescription.Text = "Description";
             // 
             // txtCategoryDescription
             // 
             this.txtCategoryDescription.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCategoryDescription.Location = new System.Drawing.Point(15, 103);
+            this.txtCategoryDescription.Location = new System.Drawing.Point(11, 84);
+            this.txtCategoryDescription.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtCategoryDescription.Multiline = true;
             this.txtCategoryDescription.Name = "txtCategoryDescription";
             this.txtCategoryDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtCategoryDescription.Size = new System.Drawing.Size(270, 60);
+            this.txtCategoryDescription.Size = new System.Drawing.Size(204, 50);
             this.txtCategoryDescription.TabIndex = 3;
             // 
             // chkCategoryActive
@@ -568,9 +599,10 @@
             this.chkCategoryActive.Checked = true;
             this.chkCategoryActive.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkCategoryActive.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkCategoryActive.Location = new System.Drawing.Point(15, 175);
+            this.chkCategoryActive.Location = new System.Drawing.Point(11, 142);
+            this.chkCategoryActive.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chkCategoryActive.Name = "chkCategoryActive";
-            this.chkCategoryActive.Size = new System.Drawing.Size(75, 22);
+            this.chkCategoryActive.Size = new System.Drawing.Size(64, 19);
             this.chkCategoryActive.TabIndex = 4;
             this.chkCategoryActive.Text = "Active";
             this.chkCategoryActive.UseVisualStyleBackColor = true;
@@ -583,9 +615,10 @@
             this.btnAddCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddCategory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddCategory.ForeColor = System.Drawing.Color.White;
-            this.btnAddCategory.Location = new System.Drawing.Point(15, 210);
+            this.btnAddCategory.Location = new System.Drawing.Point(11, 171);
+            this.btnAddCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddCategory.Name = "btnAddCategory";
-            this.btnAddCategory.Size = new System.Drawing.Size(270, 36);
+            this.btnAddCategory.Size = new System.Drawing.Size(202, 29);
             this.btnAddCategory.TabIndex = 5;
             this.btnAddCategory.Text = "Add";
             this.btnAddCategory.UseVisualStyleBackColor = false;
@@ -598,9 +631,10 @@
             this.btnUpdateCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateCategory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnUpdateCategory.Location = new System.Drawing.Point(15, 252);
+            this.btnUpdateCategory.Location = new System.Drawing.Point(11, 205);
+            this.btnUpdateCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnUpdateCategory.Name = "btnUpdateCategory";
-            this.btnUpdateCategory.Size = new System.Drawing.Size(132, 36);
+            this.btnUpdateCategory.Size = new System.Drawing.Size(99, 29);
             this.btnUpdateCategory.TabIndex = 6;
             this.btnUpdateCategory.Text = "Update";
             this.btnUpdateCategory.UseVisualStyleBackColor = false;
@@ -613,9 +647,10 @@
             this.btnDeleteCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleteCategory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteCategory.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteCategory.Location = new System.Drawing.Point(153, 252);
+            this.btnDeleteCategory.Location = new System.Drawing.Point(115, 205);
+            this.btnDeleteCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleteCategory.Name = "btnDeleteCategory";
-            this.btnDeleteCategory.Size = new System.Drawing.Size(132, 36);
+            this.btnDeleteCategory.Size = new System.Drawing.Size(99, 29);
             this.btnDeleteCategory.TabIndex = 7;
             this.btnDeleteCategory.Text = "Delete";
             this.btnDeleteCategory.UseVisualStyleBackColor = false;
@@ -630,7 +665,7 @@
             this.dgvCategories.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
@@ -646,7 +681,8 @@
             this.dgvCategories.EnableHeadersVisualStyles = false;
             this.dgvCategories.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvCategories.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvCategories.Location = new System.Drawing.Point(325, 10);
+            this.dgvCategories.Location = new System.Drawing.Point(244, 8);
+            this.dgvCategories.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvCategories.MultiSelect = false;
             this.dgvCategories.Name = "dgvCategories";
             this.dgvCategories.ReadOnly = true;
@@ -654,12 +690,11 @@
             this.dgvCategories.RowHeadersWidth = 51;
             this.dgvCategories.RowTemplate.Height = 28;
             this.dgvCategories.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCategories.Size = new System.Drawing.Size(600, 478);
+            this.dgvCategories.Size = new System.Drawing.Size(450, 388);
             this.dgvCategories.TabIndex = 1;
             // 
             // colCategoriesName
             // 
-            this.colCategoriesName.FillWeight = 100F;
             this.colCategoriesName.HeaderText = "Category";
             this.colCategoriesName.MinimumWidth = 6;
             this.colCategoriesName.Name = "colCategoriesName";
@@ -694,13 +729,13 @@
             this.tabModifiers.BackColor = System.Drawing.Color.FloralWhite;
             this.tabModifiers.Controls.Add(this.grpModifierDetails);
             this.tabModifiers.Controls.Add(this.dgvModifiers);
-            this.tabModifiers.Location = new System.Drawing.Point(4, 25);
+            this.tabModifiers.Location = new System.Drawing.Point(4, 24);
+            this.tabModifiers.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabModifiers.Name = "tabModifiers";
-            this.tabModifiers.Padding = new System.Windows.Forms.Padding(3);
-            this.tabModifiers.Size = new System.Drawing.Size(937, 516);
+            this.tabModifiers.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabModifiers.Size = new System.Drawing.Size(701, 415);
             this.tabModifiers.TabIndex = 2;
             this.tabModifiers.Text = "Add-ons, Sizes & Modifiers";
-            this.tabModifiers.UseVisualStyleBackColor = false;
             // 
             // grpModifierDetails
             // 
@@ -716,9 +751,11 @@
             this.grpModifierDetails.Controls.Add(this.btnUpdateModifier);
             this.grpModifierDetails.Controls.Add(this.btnDeleteModifier);
             this.grpModifierDetails.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpModifierDetails.Location = new System.Drawing.Point(10, 8);
+            this.grpModifierDetails.Location = new System.Drawing.Point(8, 6);
+            this.grpModifierDetails.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.grpModifierDetails.Name = "grpModifierDetails";
-            this.grpModifierDetails.Size = new System.Drawing.Size(300, 340);
+            this.grpModifierDetails.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpModifierDetails.Size = new System.Drawing.Size(225, 276);
             this.grpModifierDetails.TabIndex = 0;
             this.grpModifierDetails.TabStop = false;
             this.grpModifierDetails.Text = "Modifier Details";
@@ -727,27 +764,30 @@
             // 
             this.lblModifierName.AutoSize = true;
             this.lblModifierName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblModifierName.Location = new System.Drawing.Point(12, 25);
+            this.lblModifierName.Location = new System.Drawing.Point(9, 20);
+            this.lblModifierName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblModifierName.Name = "lblModifierName";
-            this.lblModifierName.Size = new System.Drawing.Size(40, 18);
+            this.lblModifierName.Size = new System.Drawing.Size(42, 15);
             this.lblModifierName.TabIndex = 0;
             this.lblModifierName.Text = "Name";
             // 
             // txtModifierName
             // 
             this.txtModifierName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtModifierName.Location = new System.Drawing.Point(15, 45);
+            this.txtModifierName.Location = new System.Drawing.Point(11, 37);
+            this.txtModifierName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtModifierName.Name = "txtModifierName";
-            this.txtModifierName.Size = new System.Drawing.Size(270, 27);
+            this.txtModifierName.Size = new System.Drawing.Size(204, 23);
             this.txtModifierName.TabIndex = 1;
             // 
             // lblModifierType
             // 
             this.lblModifierType.AutoSize = true;
             this.lblModifierType.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblModifierType.Location = new System.Drawing.Point(12, 83);
+            this.lblModifierType.Location = new System.Drawing.Point(9, 67);
+            this.lblModifierType.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblModifierType.Name = "lblModifierType";
-            this.lblModifierType.Size = new System.Drawing.Size(40, 18);
+            this.lblModifierType.Size = new System.Drawing.Size(36, 15);
             this.lblModifierType.TabIndex = 2;
             this.lblModifierType.Text = "Type";
             // 
@@ -760,18 +800,20 @@
             "Size",
             "Add-on",
             "Option"});
-            this.cboModifierType.Location = new System.Drawing.Point(15, 103);
+            this.cboModifierType.Location = new System.Drawing.Point(11, 84);
+            this.cboModifierType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboModifierType.Name = "cboModifierType";
-            this.cboModifierType.Size = new System.Drawing.Size(270, 28);
+            this.cboModifierType.Size = new System.Drawing.Size(204, 24);
             this.cboModifierType.TabIndex = 3;
             // 
             // lblModifierPrice
             // 
             this.lblModifierPrice.AutoSize = true;
             this.lblModifierPrice.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblModifierPrice.Location = new System.Drawing.Point(12, 141);
+            this.lblModifierPrice.Location = new System.Drawing.Point(9, 115);
+            this.lblModifierPrice.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblModifierPrice.Name = "lblModifierPrice";
-            this.lblModifierPrice.Size = new System.Drawing.Size(134, 18);
+            this.lblModifierPrice.Size = new System.Drawing.Size(93, 15);
             this.lblModifierPrice.TabIndex = 4;
             this.lblModifierPrice.Text = "Extra Price (₱)";
             // 
@@ -779,14 +821,15 @@
             // 
             this.numModifierPrice.DecimalPlaces = 2;
             this.numModifierPrice.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numModifierPrice.Location = new System.Drawing.Point(15, 161);
+            this.numModifierPrice.Location = new System.Drawing.Point(11, 131);
+            this.numModifierPrice.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.numModifierPrice.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.numModifierPrice.Name = "numModifierPrice";
-            this.numModifierPrice.Size = new System.Drawing.Size(270, 27);
+            this.numModifierPrice.Size = new System.Drawing.Size(202, 23);
             this.numModifierPrice.TabIndex = 5;
             this.numModifierPrice.ThousandsSeparator = true;
             // 
@@ -794,9 +837,10 @@
             // 
             this.lblModifierAppliesTo.AutoSize = true;
             this.lblModifierAppliesTo.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblModifierAppliesTo.Location = new System.Drawing.Point(12, 199);
+            this.lblModifierAppliesTo.Location = new System.Drawing.Point(9, 162);
+            this.lblModifierAppliesTo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblModifierAppliesTo.Name = "lblModifierAppliesTo";
-            this.lblModifierAppliesTo.Size = new System.Drawing.Size(92, 18);
+            this.lblModifierAppliesTo.Size = new System.Drawing.Size(66, 15);
             this.lblModifierAppliesTo.TabIndex = 6;
             this.lblModifierAppliesTo.Text = "Applies To";
             // 
@@ -811,9 +855,10 @@
             "Drinks",
             "Desserts",
             "Snacks"});
-            this.cboModifierAppliesTo.Location = new System.Drawing.Point(15, 219);
+            this.cboModifierAppliesTo.Location = new System.Drawing.Point(11, 178);
+            this.cboModifierAppliesTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboModifierAppliesTo.Name = "cboModifierAppliesTo";
-            this.cboModifierAppliesTo.Size = new System.Drawing.Size(270, 28);
+            this.cboModifierAppliesTo.Size = new System.Drawing.Size(204, 24);
             this.cboModifierAppliesTo.TabIndex = 7;
             // 
             // btnAddModifier
@@ -824,9 +869,10 @@
             this.btnAddModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddModifier.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddModifier.ForeColor = System.Drawing.Color.White;
-            this.btnAddModifier.Location = new System.Drawing.Point(15, 255);
+            this.btnAddModifier.Location = new System.Drawing.Point(11, 207);
+            this.btnAddModifier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddModifier.Name = "btnAddModifier";
-            this.btnAddModifier.Size = new System.Drawing.Size(270, 36);
+            this.btnAddModifier.Size = new System.Drawing.Size(202, 29);
             this.btnAddModifier.TabIndex = 8;
             this.btnAddModifier.Text = "Add";
             this.btnAddModifier.UseVisualStyleBackColor = false;
@@ -839,9 +885,10 @@
             this.btnUpdateModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateModifier.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateModifier.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnUpdateModifier.Location = new System.Drawing.Point(15, 297);
+            this.btnUpdateModifier.Location = new System.Drawing.Point(11, 241);
+            this.btnUpdateModifier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnUpdateModifier.Name = "btnUpdateModifier";
-            this.btnUpdateModifier.Size = new System.Drawing.Size(132, 36);
+            this.btnUpdateModifier.Size = new System.Drawing.Size(99, 29);
             this.btnUpdateModifier.TabIndex = 9;
             this.btnUpdateModifier.Text = "Update";
             this.btnUpdateModifier.UseVisualStyleBackColor = false;
@@ -854,9 +901,10 @@
             this.btnDeleteModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleteModifier.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteModifier.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteModifier.Location = new System.Drawing.Point(153, 297);
+            this.btnDeleteModifier.Location = new System.Drawing.Point(115, 241);
+            this.btnDeleteModifier.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleteModifier.Name = "btnDeleteModifier";
-            this.btnDeleteModifier.Size = new System.Drawing.Size(132, 36);
+            this.btnDeleteModifier.Size = new System.Drawing.Size(99, 29);
             this.btnDeleteModifier.TabIndex = 10;
             this.btnDeleteModifier.Text = "Delete";
             this.btnDeleteModifier.UseVisualStyleBackColor = false;
@@ -871,7 +919,7 @@
             this.dgvModifiers.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
@@ -887,7 +935,8 @@
             this.dgvModifiers.EnableHeadersVisualStyles = false;
             this.dgvModifiers.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvModifiers.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvModifiers.Location = new System.Drawing.Point(325, 10);
+            this.dgvModifiers.Location = new System.Drawing.Point(244, 8);
+            this.dgvModifiers.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvModifiers.MultiSelect = false;
             this.dgvModifiers.Name = "dgvModifiers";
             this.dgvModifiers.ReadOnly = true;
@@ -895,7 +944,7 @@
             this.dgvModifiers.RowHeadersWidth = 51;
             this.dgvModifiers.RowTemplate.Height = 28;
             this.dgvModifiers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvModifiers.Size = new System.Drawing.Size(600, 478);
+            this.dgvModifiers.Size = new System.Drawing.Size(450, 388);
             this.dgvModifiers.TabIndex = 1;
             // 
             // colModifiersName
@@ -924,7 +973,6 @@
             // 
             // colModifiersAppliesTo
             // 
-            this.colModifiersAppliesTo.FillWeight = 100F;
             this.colModifiersAppliesTo.HeaderText = "Applies To";
             this.colModifiersAppliesTo.MinimumWidth = 6;
             this.colModifiersAppliesTo.Name = "colModifiersAppliesTo";
@@ -936,21 +984,22 @@
             this.tabPriceHistory.Controls.Add(this.lblPriceHistoryItem);
             this.tabPriceHistory.Controls.Add(this.cboPriceHistoryItem);
             this.tabPriceHistory.Controls.Add(this.dgvPriceHistory);
-            this.tabPriceHistory.Location = new System.Drawing.Point(4, 25);
+            this.tabPriceHistory.Location = new System.Drawing.Point(4, 24);
+            this.tabPriceHistory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tabPriceHistory.Name = "tabPriceHistory";
-            this.tabPriceHistory.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPriceHistory.Size = new System.Drawing.Size(937, 516);
+            this.tabPriceHistory.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabPriceHistory.Size = new System.Drawing.Size(701, 415);
             this.tabPriceHistory.TabIndex = 3;
             this.tabPriceHistory.Text = "Price History";
-            this.tabPriceHistory.UseVisualStyleBackColor = false;
             // 
             // lblPriceHistoryItem
             // 
             this.lblPriceHistoryItem.AutoSize = true;
             this.lblPriceHistoryItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPriceHistoryItem.Location = new System.Drawing.Point(10, 14);
+            this.lblPriceHistoryItem.Location = new System.Drawing.Point(8, 11);
+            this.lblPriceHistoryItem.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblPriceHistoryItem.Name = "lblPriceHistoryItem";
-            this.lblPriceHistoryItem.Size = new System.Drawing.Size(83, 18);
+            this.lblPriceHistoryItem.Size = new System.Drawing.Size(70, 15);
             this.lblPriceHistoryItem.TabIndex = 0;
             this.lblPriceHistoryItem.Text = "Menu Item";
             // 
@@ -961,9 +1010,10 @@
             this.cboPriceHistoryItem.FormattingEnabled = true;
             this.cboPriceHistoryItem.Items.AddRange(new object[] {
             "All Items"});
-            this.cboPriceHistoryItem.Location = new System.Drawing.Point(95, 10);
+            this.cboPriceHistoryItem.Location = new System.Drawing.Point(71, 8);
+            this.cboPriceHistoryItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboPriceHistoryItem.Name = "cboPriceHistoryItem";
-            this.cboPriceHistoryItem.Size = new System.Drawing.Size(300, 28);
+            this.cboPriceHistoryItem.Size = new System.Drawing.Size(226, 24);
             this.cboPriceHistoryItem.TabIndex = 1;
             // 
             // dgvPriceHistory
@@ -976,7 +1026,7 @@
             this.dgvPriceHistory.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
@@ -993,7 +1043,8 @@
             this.dgvPriceHistory.EnableHeadersVisualStyles = false;
             this.dgvPriceHistory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvPriceHistory.GridColor = System.Drawing.Color.Gainsboro;
-            this.dgvPriceHistory.Location = new System.Drawing.Point(10, 48);
+            this.dgvPriceHistory.Location = new System.Drawing.Point(8, 39);
+            this.dgvPriceHistory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvPriceHistory.MultiSelect = false;
             this.dgvPriceHistory.Name = "dgvPriceHistory";
             this.dgvPriceHistory.ReadOnly = true;
@@ -1001,7 +1052,7 @@
             this.dgvPriceHistory.RowHeadersWidth = 51;
             this.dgvPriceHistory.RowTemplate.Height = 28;
             this.dgvPriceHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPriceHistory.Size = new System.Drawing.Size(915, 440);
+            this.dgvPriceHistory.Size = new System.Drawing.Size(686, 358);
             this.dgvPriceHistory.TabIndex = 2;
             // 
             // colPriceHistoryItem
@@ -1030,7 +1081,6 @@
             // 
             // colPriceHistoryChangedBy
             // 
-            this.colPriceHistoryChangedBy.FillWeight = 100F;
             this.colPriceHistoryChangedBy.HeaderText = "Changed By";
             this.colPriceHistoryChangedBy.MinimumWidth = 6;
             this.colPriceHistoryChangedBy.Name = "colPriceHistoryChangedBy";
@@ -1046,14 +1096,15 @@
             // 
             // AdminMenuUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.Controls.Add(this.lblWelcome);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.tabMenu);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "AdminMenuUC";
-            this.Size = new System.Drawing.Size(1005, 653);
+            this.Size = new System.Drawing.Size(754, 531);
             this.tabMenu.ResumeLayout(false);
             this.tabMenuItems.ResumeLayout(false);
             this.tabMenuItems.PerformLayout();
@@ -1062,12 +1113,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.numItemPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenuItems)).EndInit();
             this.tabCategories.ResumeLayout(false);
-            this.tabCategories.PerformLayout();
             this.grpCategoryDetails.ResumeLayout(false);
             this.grpCategoryDetails.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCategories)).EndInit();
             this.tabModifiers.ResumeLayout(false);
-            this.tabModifiers.PerformLayout();
             this.grpModifierDetails.ResumeLayout(false);
             this.grpModifierDetails.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numModifierPrice)).EndInit();

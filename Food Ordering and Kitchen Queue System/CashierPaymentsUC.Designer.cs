@@ -461,6 +461,7 @@
             this.btnRecordPayment.TabIndex = 7;
             this.btnRecordPayment.Text = "Record Payment";
             this.btnRecordPayment.UseVisualStyleBackColor = false;
+            this.btnRecordPayment.Click += new System.EventHandler(this.btnRecordPayment_Click);
             // 
             // btnPrintReceipt
             // 
@@ -476,6 +477,7 @@
             this.btnPrintReceipt.TabIndex = 8;
             this.btnPrintReceipt.Text = "Print Receipt";
             this.btnPrintReceipt.UseVisualStyleBackColor = false;
+            this.btnPrintReceipt.Click += new System.EventHandler(this.btnPrintReceipt_Click);
             // 
             // btnRequestVoidRefund
             // 
@@ -491,6 +493,7 @@
             this.btnRequestVoidRefund.TabIndex = 9;
             this.btnRequestVoidRefund.Text = "Void / Refund";
             this.btnRequestVoidRefund.UseVisualStyleBackColor = false;
+            this.btnRequestVoidRefund.Click += new System.EventHandler(this.btnRequestVoidRefund_Click);
             // 
             // CashierPaymentsUC
             // 

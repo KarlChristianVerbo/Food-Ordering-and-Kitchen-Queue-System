@@ -19,7 +19,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
         private void btnAuthorize_Click(object sender, EventArgs e)
         {
-
+            DialogResult = DialogResult.OK;
         }
     }
 }

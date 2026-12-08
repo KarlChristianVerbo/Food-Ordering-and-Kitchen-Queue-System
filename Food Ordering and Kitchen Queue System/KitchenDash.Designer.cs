@@ -1102,6 +1102,7 @@
             this.btnKitchenSignOut.TabIndex = 3;
             this.btnKitchenSignOut.Text = "Sign Out";
             this.btnKitchenSignOut.UseVisualStyleBackColor = true;
+            this.btnKitchenSignOut.Click += new System.EventHandler(this.btnKitchenSignOut_Click);
             // 
             // KitchenDash
             // 

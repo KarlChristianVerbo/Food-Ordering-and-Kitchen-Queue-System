@@ -117,6 +117,7 @@
             this.btnNewOrder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNewOrder.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnNewOrder, "F1");
+            this.btnNewOrder.Click += new System.EventHandler(this.btnNewOrder_Click);
             // 
             // btnOrders
             // 
@@ -135,6 +136,7 @@
             this.btnOrders.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOrders.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnOrders, "F2");
+            this.btnOrders.Click += new System.EventHandler(this.btnOrders_Click);
             // 
             // btnPayments
             // 
@@ -153,6 +155,7 @@
             this.btnPayments.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPayments.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnPayments, "F3");
+            this.btnPayments.Click += new System.EventHandler(this.btnPayments_Click);
             // 
             // lblShortcutHint
             // 
@@ -180,6 +183,7 @@
             this.btnSignOut.TabIndex = 6;
             this.btnSignOut.Text = "Sign Out";
             this.btnSignOut.UseVisualStyleBackColor = true;
+            this.btnSignOut.Click += new System.EventHandler(this.btnSignOut_Click);
             // 
             // CashierDash
             // 

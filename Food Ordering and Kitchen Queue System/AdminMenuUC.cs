@@ -16,5 +16,10 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
         }
+
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -93,6 +93,7 @@
             this.btnPrintReceipt.TabIndex = 0;
             this.btnPrintReceipt.Text = "Print (Ctrl+P)";
             this.btnPrintReceipt.UseVisualStyleBackColor = false;
+            this.btnPrintReceipt.Click += new System.EventHandler(this.btnPrintReceipt_Click);
             // 
             // btnPrintPreview
             // 
@@ -108,6 +109,7 @@
             this.btnPrintPreview.TabIndex = 1;
             this.btnPrintPreview.Text = "Preview";
             this.btnPrintPreview.UseVisualStyleBackColor = false;
+            this.btnPrintPreview.Click += new System.EventHandler(this.btnPrintPreview_Click);
             // 
             // btnCloseReceipt
             // 
@@ -145,6 +147,10 @@
             this.lblReceiptHeader.Size = new System.Drawing.Size(206, 28);
             this.lblReceiptHeader.TabIndex = 0;
             this.lblReceiptHeader.Text = "Receipt Preview";
+            // 
+            // printDocumentReceipt
+            // 
+            this.printDocumentReceipt.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(this.printDocumentReceipt_PrintPage);
             // 
             // printPreviewDialogReceipt
             // 

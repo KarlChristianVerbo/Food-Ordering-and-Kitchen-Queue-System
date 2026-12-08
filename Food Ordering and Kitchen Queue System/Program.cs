@@ -8,9 +8,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 {
     internal static class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
