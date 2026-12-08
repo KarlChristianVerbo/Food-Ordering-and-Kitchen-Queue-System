@@ -28,345 +28,572 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.Dashboard = new System.Windows.Forms.Label();
-            this.Welcome = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.label5 = new System.Windows.Forms.Label();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.label6 = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Order = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DineOrTakeOut = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
-            this.panel6.SuspendLayout();
-            this.panel7.SuspendLayout();
-            this.panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.lblWelcome = new System.Windows.Forms.Label();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblToday = new System.Windows.Forms.Label();
+            this.pnlOpenOrdersCard = new System.Windows.Forms.Panel();
+            this.lblOpenOrdersCaption = new System.Windows.Forms.Label();
+            this.lblOpenOrdersValue = new System.Windows.Forms.Label();
+            this.pnlKitchenQueueCard = new System.Windows.Forms.Panel();
+            this.lblKitchenQueueCaption = new System.Windows.Forms.Label();
+            this.lblKitchenQueueValue = new System.Windows.Forms.Label();
+            this.pnlReadyOrdersCard = new System.Windows.Forms.Panel();
+            this.lblReadyOrdersCaption = new System.Windows.Forms.Label();
+            this.lblReadyOrdersValue = new System.Windows.Forms.Label();
+            this.pnlSalesTodayCard = new System.Windows.Forms.Panel();
+            this.lblSalesTodayCaption = new System.Windows.Forms.Label();
+            this.lblSalesTodayValue = new System.Windows.Forms.Label();
+            this.pnlOrderQueue = new System.Windows.Forms.Panel();
+            this.lblOrderQueueTitle = new System.Windows.Forms.Label();
+            this.lblOrderQueueHint = new System.Windows.Forms.Label();
+            this.dgvOrderQueue = new System.Windows.Forms.DataGridView();
+            this.colOrderQueueOrderNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderQueueType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderQueueTableName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderQueueItems = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderQueueStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOrderQueueElapsed = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pnlSalesSummary = new System.Windows.Forms.Panel();
+            this.lblSalesSummaryTitle = new System.Windows.Forms.Label();
+            this.lblOrdersCompletedCaption = new System.Windows.Forms.Label();
+            this.lblOrdersCompleted = new System.Windows.Forms.Label();
+            this.lblAvgPrepTimeCaption = new System.Windows.Forms.Label();
+            this.lblAvgPrepTime = new System.Windows.Forms.Label();
+            this.lblDineInCountCaption = new System.Windows.Forms.Label();
+            this.lblDineInCount = new System.Windows.Forms.Label();
+            this.lblTakeoutCountCaption = new System.Windows.Forms.Label();
+            this.lblTakeoutCount = new System.Windows.Forms.Label();
+            this.lblPickupCountCaption = new System.Windows.Forms.Label();
+            this.lblPickupCount = new System.Windows.Forms.Label();
+            this.lblCancelledCountCaption = new System.Windows.Forms.Label();
+            this.lblCancelledCount = new System.Windows.Forms.Label();
+            this.lblRefundedAmountCaption = new System.Windows.Forms.Label();
+            this.lblRefundedAmount = new System.Windows.Forms.Label();
+            this.lblTopItemTitle = new System.Windows.Forms.Label();
+            this.lblTopItem = new System.Windows.Forms.Label();
+            this.pnlOpenOrdersCard.SuspendLayout();
+            this.pnlKitchenQueueCard.SuspendLayout();
+            this.pnlReadyOrdersCard.SuspendLayout();
+            this.pnlSalesTodayCard.SuspendLayout();
+            this.pnlOrderQueue.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrderQueue)).BeginInit();
+            this.pnlSalesSummary.SuspendLayout();
             this.SuspendLayout();
             // 
-            // Dashboard
+            // lblWelcome
             // 
-            this.Dashboard.AutoSize = true;
-            this.Dashboard.Font = new System.Drawing.Font("Georgia", 15F);
-            this.Dashboard.Location = new System.Drawing.Point(41, 62);
-            this.Dashboard.Name = "Dashboard";
-            this.Dashboard.Size = new System.Drawing.Size(135, 30);
-            this.Dashboard.TabIndex = 0;
-            this.Dashboard.Text = "Dashboard";
+            this.lblWelcome.AutoSize = true;
+            this.lblWelcome.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWelcome.ForeColor = System.Drawing.Color.DimGray;
+            this.lblWelcome.Location = new System.Drawing.Point(32, 18);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(126, 18);
+            this.lblWelcome.TabIndex = 0;
+            this.lblWelcome.Text = "Welcome, Admin";
             // 
-            // Welcome
+            // lblTitle
             // 
-            this.Welcome.AutoSize = true;
-            this.Welcome.Location = new System.Drawing.Point(43, 46);
-            this.Welcome.Name = "Welcome";
-            this.Welcome.Size = new System.Drawing.Size(106, 16);
-            this.Welcome.TabIndex = 1;
-            this.Welcome.Text = "Welcome Admin";
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Georgia", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblTitle.Location = new System.Drawing.Point(28, 38);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(134, 30);
+            this.lblTitle.TabIndex = 1;
+            this.lblTitle.Text = "Dashboard";
             // 
-            // panel1
+            // lblToday
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.panel2);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(46, 117);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(188, 96);
-            this.panel1.TabIndex = 2;
+            this.lblToday.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblToday.ForeColor = System.Drawing.Color.DimGray;
+            this.lblToday.Location = new System.Drawing.Point(820, 45);
+            this.lblToday.Name = "lblToday";
+            this.lblToday.Size = new System.Drawing.Size(155, 22);
+            this.lblToday.TabIndex = 2;
+            this.lblToday.Text = "Today: --/--/----";
+            this.lblToday.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label1
+            // pnlOpenOrdersCard
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(3, 9);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(111, 16);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "OPEN ORDERS";
+            this.pnlOpenOrdersCard.BackColor = System.Drawing.Color.White;
+            this.pnlOpenOrdersCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlOpenOrdersCard.Controls.Add(this.lblOpenOrdersCaption);
+            this.pnlOpenOrdersCard.Controls.Add(this.lblOpenOrdersValue);
+            this.pnlOpenOrdersCard.Location = new System.Drawing.Point(30, 95);
+            this.pnlOpenOrdersCard.Name = "pnlOpenOrdersCard";
+            this.pnlOpenOrdersCard.Size = new System.Drawing.Size(220, 100);
+            this.pnlOpenOrdersCard.TabIndex = 3;
             // 
-            // panel2
+            // lblOpenOrdersCaption
             // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.label8);
-            this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(-1, -1);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(188, 96);
-            this.panel2.TabIndex = 3;
+            this.lblOpenOrdersCaption.AutoSize = true;
+            this.lblOpenOrdersCaption.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOpenOrdersCaption.ForeColor = System.Drawing.Color.DimGray;
+            this.lblOpenOrdersCaption.Location = new System.Drawing.Point(12, 12);
+            this.lblOpenOrdersCaption.Name = "lblOpenOrdersCaption";
+            this.lblOpenOrdersCaption.Size = new System.Drawing.Size(88, 16);
+            this.lblOpenOrdersCaption.TabIndex = 0;
+            this.lblOpenOrdersCaption.Text = "OPEN ORDERS";
             // 
-            // label2
+            // lblOpenOrdersValue
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(3, 9);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(111, 16);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "OPEN ORDERS";
+            this.lblOpenOrdersValue.AutoSize = true;
+            this.lblOpenOrdersValue.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOpenOrdersValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblOpenOrdersValue.Location = new System.Drawing.Point(10, 40);
+            this.lblOpenOrdersValue.Name = "lblOpenOrdersValue";
+            this.lblOpenOrdersValue.Size = new System.Drawing.Size(25, 40);
+            this.lblOpenOrdersValue.TabIndex = 1;
+            this.lblOpenOrdersValue.Text = "0";
             // 
-            // panel3
+            // pnlKitchenQueueCard
             // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Controls.Add(this.label9);
-            this.panel3.Controls.Add(this.label3);
-            this.panel3.Location = new System.Drawing.Point(288, 117);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(188, 96);
-            this.panel3.TabIndex = 3;
+            this.pnlKitchenQueueCard.BackColor = System.Drawing.Color.White;
+            this.pnlKitchenQueueCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKitchenQueueCard.Controls.Add(this.lblKitchenQueueCaption);
+            this.pnlKitchenQueueCard.Controls.Add(this.lblKitchenQueueValue);
+            this.pnlKitchenQueueCard.Location = new System.Drawing.Point(270, 95);
+            this.pnlKitchenQueueCard.Name = "pnlKitchenQueueCard";
+            this.pnlKitchenQueueCard.Size = new System.Drawing.Size(220, 100);
+            this.pnlKitchenQueueCard.TabIndex = 4;
             // 
-            // label3
+            // lblKitchenQueueCaption
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(3, 9);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(123, 16);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "READY ORDERS";
+            this.lblKitchenQueueCaption.AutoSize = true;
+            this.lblKitchenQueueCaption.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblKitchenQueueCaption.ForeColor = System.Drawing.Color.DimGray;
+            this.lblKitchenQueueCaption.Location = new System.Drawing.Point(12, 12);
+            this.lblKitchenQueueCaption.Name = "lblKitchenQueueCaption";
+            this.lblKitchenQueueCaption.Size = new System.Drawing.Size(102, 16);
+            this.lblKitchenQueueCaption.TabIndex = 0;
+            this.lblKitchenQueueCaption.Text = "KITCHEN QUEUE";
             // 
-            // panel4
+            // lblKitchenQueueValue
             // 
-            this.panel4.BackColor = System.Drawing.Color.White;
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.label10);
-            this.panel4.Controls.Add(this.label4);
-            this.panel4.Location = new System.Drawing.Point(529, 117);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(188, 96);
-            this.panel4.TabIndex = 3;
+            this.lblKitchenQueueValue.AutoSize = true;
+            this.lblKitchenQueueValue.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblKitchenQueueValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblKitchenQueueValue.Location = new System.Drawing.Point(10, 40);
+            this.lblKitchenQueueValue.Name = "lblKitchenQueueValue";
+            this.lblKitchenQueueValue.Size = new System.Drawing.Size(25, 40);
+            this.lblKitchenQueueValue.TabIndex = 1;
+            this.lblKitchenQueueValue.Text = "0";
             // 
-            // label4
+            // pnlReadyOrdersCard
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(3, 9);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(55, 16);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "STAFF";
+            this.pnlReadyOrdersCard.BackColor = System.Drawing.Color.White;
+            this.pnlReadyOrdersCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlReadyOrdersCard.Controls.Add(this.lblReadyOrdersCaption);
+            this.pnlReadyOrdersCard.Controls.Add(this.lblReadyOrdersValue);
+            this.pnlReadyOrdersCard.Location = new System.Drawing.Point(510, 95);
+            this.pnlReadyOrdersCard.Name = "pnlReadyOrdersCard";
+            this.pnlReadyOrdersCard.Size = new System.Drawing.Size(220, 100);
+            this.pnlReadyOrdersCard.TabIndex = 5;
             // 
-            // panel5
+            // lblReadyOrdersCaption
             // 
-            this.panel5.BackColor = System.Drawing.Color.Chartreuse;
-            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel5.Controls.Add(this.label11);
-            this.panel5.Controls.Add(this.label5);
-            this.panel5.Location = new System.Drawing.Point(759, 117);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(188, 96);
-            this.panel5.TabIndex = 3;
+            this.lblReadyOrdersCaption.AutoSize = true;
+            this.lblReadyOrdersCaption.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReadyOrdersCaption.ForeColor = System.Drawing.Color.DimGray;
+            this.lblReadyOrdersCaption.Location = new System.Drawing.Point(12, 12);
+            this.lblReadyOrdersCaption.Name = "lblReadyOrdersCaption";
+            this.lblReadyOrdersCaption.Size = new System.Drawing.Size(95, 16);
+            this.lblReadyOrdersCaption.TabIndex = 0;
+            this.lblReadyOrdersCaption.Text = "READY ORDERS";
             // 
-            // label5
+            // lblReadyOrdersValue
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(3, 9);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(112, 16);
-            this.label5.TabIndex = 0;
-            this.label5.Text = "SALES TODAY";
+            this.lblReadyOrdersValue.AutoSize = true;
+            this.lblReadyOrdersValue.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReadyOrdersValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblReadyOrdersValue.Location = new System.Drawing.Point(10, 40);
+            this.lblReadyOrdersValue.Name = "lblReadyOrdersValue";
+            this.lblReadyOrdersValue.Size = new System.Drawing.Size(25, 40);
+            this.lblReadyOrdersValue.TabIndex = 1;
+            this.lblReadyOrdersValue.Text = "0";
             // 
-            // panel6
+            // pnlSalesTodayCard
             // 
-            this.panel6.BackColor = System.Drawing.Color.White;
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Controls.Add(this.panel7);
-            this.panel6.Controls.Add(this.label6);
-            this.panel6.Location = new System.Drawing.Point(46, 250);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(671, 340);
-            this.panel6.TabIndex = 4;
+            this.pnlSalesTodayCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.pnlSalesTodayCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSalesTodayCard.Controls.Add(this.lblSalesTodayCaption);
+            this.pnlSalesTodayCard.Controls.Add(this.lblSalesTodayValue);
+            this.pnlSalesTodayCard.Location = new System.Drawing.Point(750, 95);
+            this.pnlSalesTodayCard.Name = "pnlSalesTodayCard";
+            this.pnlSalesTodayCard.Size = new System.Drawing.Size(225, 100);
+            this.pnlSalesTodayCard.TabIndex = 6;
             // 
-            // label6
+            // lblSalesTodayCaption
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(18, 19);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(111, 16);
-            this.label6.TabIndex = 0;
-            this.label6.Text = "OPEN ORDERS";
-            this.label6.Click += new System.EventHandler(this.label6_Click);
+            this.lblSalesTodayCaption.AutoSize = true;
+            this.lblSalesTodayCaption.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSalesTodayCaption.ForeColor = System.Drawing.Color.Gainsboro;
+            this.lblSalesTodayCaption.Location = new System.Drawing.Point(12, 12);
+            this.lblSalesTodayCaption.Name = "lblSalesTodayCaption";
+            this.lblSalesTodayCaption.Size = new System.Drawing.Size(88, 16);
+            this.lblSalesTodayCaption.TabIndex = 0;
+            this.lblSalesTodayCaption.Text = "SALES TODAY";
             // 
-            // panel7
+            // lblSalesTodayValue
             // 
-            this.panel7.BackColor = System.Drawing.Color.White;
-            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel7.Controls.Add(this.dataGridView1);
-            this.panel7.Location = new System.Drawing.Point(-1, 50);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(671, 289);
-            this.panel7.TabIndex = 5;
+            this.lblSalesTodayValue.AutoSize = true;
+            this.lblSalesTodayValue.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSalesTodayValue.ForeColor = System.Drawing.Color.White;
+            this.lblSalesTodayValue.Location = new System.Drawing.Point(10, 40);
+            this.lblSalesTodayValue.Name = "lblSalesTodayValue";
+            this.lblSalesTodayValue.Size = new System.Drawing.Size(120, 40);
+            this.lblSalesTodayValue.TabIndex = 1;
+            this.lblSalesTodayValue.Text = "₱ 0.00";
             // 
-            // panel8
+            // pnlOrderQueue
             // 
-            this.panel8.BackColor = System.Drawing.Color.White;
-            this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel8.Controls.Add(this.panel9);
-            this.panel8.Controls.Add(this.label7);
-            this.panel8.Location = new System.Drawing.Point(745, 250);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(202, 316);
-            this.panel8.TabIndex = 6;
+            this.pnlOrderQueue.BackColor = System.Drawing.Color.White;
+            this.pnlOrderQueue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlOrderQueue.Controls.Add(this.lblOrderQueueTitle);
+            this.pnlOrderQueue.Controls.Add(this.lblOrderQueueHint);
+            this.pnlOrderQueue.Controls.Add(this.dgvOrderQueue);
+            this.pnlOrderQueue.Location = new System.Drawing.Point(30, 215);
+            this.pnlOrderQueue.Name = "pnlOrderQueue";
+            this.pnlOrderQueue.Size = new System.Drawing.Size(700, 410);
+            this.pnlOrderQueue.TabIndex = 7;
             // 
-            // panel9
+            // lblOrderQueueTitle
             // 
-            this.panel9.BackColor = System.Drawing.Color.White;
-            this.panel9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel9.Location = new System.Drawing.Point(-1, 50);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(202, 289);
-            this.panel9.TabIndex = 5;
+            this.lblOrderQueueTitle.AutoSize = true;
+            this.lblOrderQueueTitle.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOrderQueueTitle.Location = new System.Drawing.Point(15, 14);
+            this.lblOrderQueueTitle.Name = "lblOrderQueueTitle";
+            this.lblOrderQueueTitle.Size = new System.Drawing.Size(88, 16);
+            this.lblOrderQueueTitle.TabIndex = 0;
+            this.lblOrderQueueTitle.Text = "ORDER QUEUE";
             // 
-            // label7
+            // lblOrderQueueHint
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(18, 19);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(123, 16);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "READY ORDERS";
+            this.lblOrderQueueHint.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOrderQueueHint.ForeColor = System.Drawing.Color.DimGray;
+            this.lblOrderQueueHint.Location = new System.Drawing.Point(560, 14);
+            this.lblOrderQueueHint.Name = "lblOrderQueueHint";
+            this.lblOrderQueueHint.Size = new System.Drawing.Size(125, 22);
+            this.lblOrderQueueHint.TabIndex = 1;
+            this.lblOrderQueueHint.Text = "Oldest orders first";
+            this.lblOrderQueueHint.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label8
+            // dgvOrderQueue
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold);
-            this.label8.Location = new System.Drawing.Point(88, 39);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(41, 39);
-            this.label8.TabIndex = 1;
-            this.label8.Text = "0";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
+            this.dgvOrderQueue.AllowUserToAddRows = false;
+            this.dgvOrderQueue.AllowUserToDeleteRows = false;
+            this.dgvOrderQueue.AllowUserToResizeRows = false;
+            this.dgvOrderQueue.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvOrderQueue.BackgroundColor = System.Drawing.Color.White;
+            this.dgvOrderQueue.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvOrderQueue.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvOrderQueue.ColumnHeadersHeight = 36;
+            this.dgvOrderQueue.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvOrderQueue.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colOrderQueueOrderNo,
+            this.colOrderQueueType,
+            this.colOrderQueueTableName,
+            this.colOrderQueueItems,
+            this.colOrderQueueStatus,
+            this.colOrderQueueElapsed});
+            this.dgvOrderQueue.EnableHeadersVisualStyles = false;
+            this.dgvOrderQueue.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvOrderQueue.GridColor = System.Drawing.Color.Gainsboro;
+            this.dgvOrderQueue.Location = new System.Drawing.Point(0, 45);
+            this.dgvOrderQueue.MultiSelect = false;
+            this.dgvOrderQueue.Name = "dgvOrderQueue";
+            this.dgvOrderQueue.ReadOnly = true;
+            this.dgvOrderQueue.RowHeadersVisible = false;
+            this.dgvOrderQueue.RowHeadersWidth = 51;
+            this.dgvOrderQueue.RowTemplate.Height = 28;
+            this.dgvOrderQueue.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvOrderQueue.Size = new System.Drawing.Size(698, 363);
+            this.dgvOrderQueue.TabIndex = 2;
             // 
-            // label9
+            // colOrderQueueOrderNo
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold);
-            this.label9.Location = new System.Drawing.Point(96, 39);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(41, 39);
-            this.label9.TabIndex = 2;
-            this.label9.Text = "0";
+            this.colOrderQueueOrderNo.FillWeight = 60F;
+            this.colOrderQueueOrderNo.HeaderText = "Order #";
+            this.colOrderQueueOrderNo.MinimumWidth = 6;
+            this.colOrderQueueOrderNo.Name = "colOrderQueueOrderNo";
+            this.colOrderQueueOrderNo.ReadOnly = true;
             // 
-            // label10
+            // colOrderQueueType
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold);
-            this.label10.Location = new System.Drawing.Point(101, 39);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(41, 39);
-            this.label10.TabIndex = 3;
-            this.label10.Text = "0";
+            this.colOrderQueueType.FillWeight = 70F;
+            this.colOrderQueueType.HeaderText = "Type";
+            this.colOrderQueueType.MinimumWidth = 6;
+            this.colOrderQueueType.Name = "colOrderQueueType";
+            this.colOrderQueueType.ReadOnly = true;
             // 
-            // label11
+            // colOrderQueueTableName
             // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Georgia", 20F, System.Drawing.FontStyle.Bold);
-            this.label11.Location = new System.Drawing.Point(102, 39);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(41, 39);
-            this.label11.TabIndex = 4;
-            this.label11.Text = "0";
+            this.colOrderQueueTableName.FillWeight = 100F;
+            this.colOrderQueueTableName.HeaderText = "Table / Name";
+            this.colOrderQueueTableName.MinimumWidth = 6;
+            this.colOrderQueueTableName.Name = "colOrderQueueTableName";
+            this.colOrderQueueTableName.ReadOnly = true;
             // 
-            // dataGridView1
+            // colOrderQueueItems
             // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Order,
-            this.DineOrTakeOut,
-            this.Status});
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView1.MultiSelect = false;
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(669, 287);
-            this.dataGridView1.TabIndex = 0;
+            this.colOrderQueueItems.FillWeight = 50F;
+            this.colOrderQueueItems.HeaderText = "Items";
+            this.colOrderQueueItems.MinimumWidth = 6;
+            this.colOrderQueueItems.Name = "colOrderQueueItems";
+            this.colOrderQueueItems.ReadOnly = true;
             // 
-            // Order
+            // colOrderQueueStatus
             // 
-            this.Order.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Order.HeaderText = "#Order";
-            this.Order.MinimumWidth = 6;
-            this.Order.Name = "Order";
-            this.Order.ReadOnly = true;
+            this.colOrderQueueStatus.FillWeight = 80F;
+            this.colOrderQueueStatus.HeaderText = "Status";
+            this.colOrderQueueStatus.MinimumWidth = 6;
+            this.colOrderQueueStatus.Name = "colOrderQueueStatus";
+            this.colOrderQueueStatus.ReadOnly = true;
             // 
-            // DineOrTakeOut
+            // colOrderQueueElapsed
             // 
-            this.DineOrTakeOut.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.DineOrTakeOut.HeaderText = "Dine In Or Take Out";
-            this.DineOrTakeOut.MinimumWidth = 6;
-            this.DineOrTakeOut.Name = "DineOrTakeOut";
-            this.DineOrTakeOut.ReadOnly = true;
+            this.colOrderQueueElapsed.FillWeight = 60F;
+            this.colOrderQueueElapsed.HeaderText = "Elapsed";
+            this.colOrderQueueElapsed.MinimumWidth = 6;
+            this.colOrderQueueElapsed.Name = "colOrderQueueElapsed";
+            this.colOrderQueueElapsed.ReadOnly = true;
             // 
-            // Status
+            // pnlSalesSummary
             // 
-            this.Status.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Status.HeaderText = "Status";
-            this.Status.MinimumWidth = 6;
-            this.Status.Name = "Status";
-            this.Status.ReadOnly = true;
+            this.pnlSalesSummary.BackColor = System.Drawing.Color.White;
+            this.pnlSalesSummary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlSalesSummary.Controls.Add(this.lblSalesSummaryTitle);
+            this.pnlSalesSummary.Controls.Add(this.lblOrdersCompletedCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblOrdersCompleted);
+            this.pnlSalesSummary.Controls.Add(this.lblAvgPrepTimeCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblAvgPrepTime);
+            this.pnlSalesSummary.Controls.Add(this.lblDineInCountCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblDineInCount);
+            this.pnlSalesSummary.Controls.Add(this.lblTakeoutCountCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblTakeoutCount);
+            this.pnlSalesSummary.Controls.Add(this.lblPickupCountCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblPickupCount);
+            this.pnlSalesSummary.Controls.Add(this.lblCancelledCountCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblCancelledCount);
+            this.pnlSalesSummary.Controls.Add(this.lblRefundedAmountCaption);
+            this.pnlSalesSummary.Controls.Add(this.lblRefundedAmount);
+            this.pnlSalesSummary.Controls.Add(this.lblTopItemTitle);
+            this.pnlSalesSummary.Controls.Add(this.lblTopItem);
+            this.pnlSalesSummary.Location = new System.Drawing.Point(750, 215);
+            this.pnlSalesSummary.Name = "pnlSalesSummary";
+            this.pnlSalesSummary.Size = new System.Drawing.Size(225, 410);
+            this.pnlSalesSummary.TabIndex = 8;
+            // 
+            // lblSalesSummaryTitle
+            // 
+            this.lblSalesSummaryTitle.AutoSize = true;
+            this.lblSalesSummaryTitle.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSalesSummaryTitle.Location = new System.Drawing.Point(15, 14);
+            this.lblSalesSummaryTitle.Name = "lblSalesSummaryTitle";
+            this.lblSalesSummaryTitle.Size = new System.Drawing.Size(117, 16);
+            this.lblSalesSummaryTitle.TabIndex = 0;
+            this.lblSalesSummaryTitle.Text = "TODAY'S SUMMARY";
+            // 
+            // lblOrdersCompletedCaption
+            // 
+            this.lblOrdersCompletedCaption.AutoSize = true;
+            this.lblOrdersCompletedCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOrdersCompletedCaption.Location = new System.Drawing.Point(15, 55);
+            this.lblOrdersCompletedCaption.Name = "lblOrdersCompletedCaption";
+            this.lblOrdersCompletedCaption.Size = new System.Drawing.Size(143, 18);
+            this.lblOrdersCompletedCaption.TabIndex = 1;
+            this.lblOrdersCompletedCaption.Text = "Orders Completed";
+            // 
+            // lblOrdersCompleted
+            // 
+            this.lblOrdersCompleted.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOrdersCompleted.Location = new System.Drawing.Point(160, 55);
+            this.lblOrdersCompleted.Name = "lblOrdersCompleted";
+            this.lblOrdersCompleted.Size = new System.Drawing.Size(50, 22);
+            this.lblOrdersCompleted.TabIndex = 2;
+            this.lblOrdersCompleted.Text = "0";
+            this.lblOrdersCompleted.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblAvgPrepTimeCaption
+            // 
+            this.lblAvgPrepTimeCaption.AutoSize = true;
+            this.lblAvgPrepTimeCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAvgPrepTimeCaption.Location = new System.Drawing.Point(15, 90);
+            this.lblAvgPrepTimeCaption.Name = "lblAvgPrepTimeCaption";
+            this.lblAvgPrepTimeCaption.Size = new System.Drawing.Size(126, 18);
+            this.lblAvgPrepTimeCaption.TabIndex = 3;
+            this.lblAvgPrepTimeCaption.Text = "Avg. Prep Time";
+            // 
+            // lblAvgPrepTime
+            // 
+            this.lblAvgPrepTime.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAvgPrepTime.Location = new System.Drawing.Point(130, 90);
+            this.lblAvgPrepTime.Name = "lblAvgPrepTime";
+            this.lblAvgPrepTime.Size = new System.Drawing.Size(80, 22);
+            this.lblAvgPrepTime.TabIndex = 4;
+            this.lblAvgPrepTime.Text = "0 min";
+            this.lblAvgPrepTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblDineInCountCaption
+            // 
+            this.lblDineInCountCaption.AutoSize = true;
+            this.lblDineInCountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDineInCountCaption.Location = new System.Drawing.Point(15, 125);
+            this.lblDineInCountCaption.Name = "lblDineInCountCaption";
+            this.lblDineInCountCaption.Size = new System.Drawing.Size(66, 18);
+            this.lblDineInCountCaption.TabIndex = 5;
+            this.lblDineInCountCaption.Text = "Dine-in";
+            // 
+            // lblDineInCount
+            // 
+            this.lblDineInCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDineInCount.Location = new System.Drawing.Point(160, 125);
+            this.lblDineInCount.Name = "lblDineInCount";
+            this.lblDineInCount.Size = new System.Drawing.Size(50, 22);
+            this.lblDineInCount.TabIndex = 6;
+            this.lblDineInCount.Text = "0";
+            this.lblDineInCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblTakeoutCountCaption
+            // 
+            this.lblTakeoutCountCaption.AutoSize = true;
+            this.lblTakeoutCountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTakeoutCountCaption.Location = new System.Drawing.Point(15, 160);
+            this.lblTakeoutCountCaption.Name = "lblTakeoutCountCaption";
+            this.lblTakeoutCountCaption.Size = new System.Drawing.Size(66, 18);
+            this.lblTakeoutCountCaption.TabIndex = 7;
+            this.lblTakeoutCountCaption.Text = "Takeout";
+            // 
+            // lblTakeoutCount
+            // 
+            this.lblTakeoutCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTakeoutCount.Location = new System.Drawing.Point(160, 160);
+            this.lblTakeoutCount.Name = "lblTakeoutCount";
+            this.lblTakeoutCount.Size = new System.Drawing.Size(50, 22);
+            this.lblTakeoutCount.TabIndex = 8;
+            this.lblTakeoutCount.Text = "0";
+            this.lblTakeoutCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblPickupCountCaption
+            // 
+            this.lblPickupCountCaption.AutoSize = true;
+            this.lblPickupCountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPickupCountCaption.Location = new System.Drawing.Point(15, 195);
+            this.lblPickupCountCaption.Name = "lblPickupCountCaption";
+            this.lblPickupCountCaption.Size = new System.Drawing.Size(57, 18);
+            this.lblPickupCountCaption.TabIndex = 9;
+            this.lblPickupCountCaption.Text = "Pickup";
+            // 
+            // lblPickupCount
+            // 
+            this.lblPickupCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPickupCount.Location = new System.Drawing.Point(160, 195);
+            this.lblPickupCount.Name = "lblPickupCount";
+            this.lblPickupCount.Size = new System.Drawing.Size(50, 22);
+            this.lblPickupCount.TabIndex = 10;
+            this.lblPickupCount.Text = "0";
+            this.lblPickupCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblCancelledCountCaption
+            // 
+            this.lblCancelledCountCaption.AutoSize = true;
+            this.lblCancelledCountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCancelledCountCaption.Location = new System.Drawing.Point(15, 230);
+            this.lblCancelledCountCaption.Name = "lblCancelledCountCaption";
+            this.lblCancelledCountCaption.Size = new System.Drawing.Size(83, 18);
+            this.lblCancelledCountCaption.TabIndex = 11;
+            this.lblCancelledCountCaption.Text = "Cancelled";
+            // 
+            // lblCancelledCount
+            // 
+            this.lblCancelledCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCancelledCount.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblCancelledCount.Location = new System.Drawing.Point(160, 230);
+            this.lblCancelledCount.Name = "lblCancelledCount";
+            this.lblCancelledCount.Size = new System.Drawing.Size(50, 22);
+            this.lblCancelledCount.TabIndex = 12;
+            this.lblCancelledCount.Text = "0";
+            this.lblCancelledCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblRefundedAmountCaption
+            // 
+            this.lblRefundedAmountCaption.AutoSize = true;
+            this.lblRefundedAmountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRefundedAmountCaption.Location = new System.Drawing.Point(15, 265);
+            this.lblRefundedAmountCaption.Name = "lblRefundedAmountCaption";
+            this.lblRefundedAmountCaption.Size = new System.Drawing.Size(74, 18);
+            this.lblRefundedAmountCaption.TabIndex = 13;
+            this.lblRefundedAmountCaption.Text = "Refunded";
+            // 
+            // lblRefundedAmount
+            // 
+            this.lblRefundedAmount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRefundedAmount.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblRefundedAmount.Location = new System.Drawing.Point(110, 265);
+            this.lblRefundedAmount.Name = "lblRefundedAmount";
+            this.lblRefundedAmount.Size = new System.Drawing.Size(100, 22);
+            this.lblRefundedAmount.TabIndex = 14;
+            this.lblRefundedAmount.Text = "₱ 0.00";
+            this.lblRefundedAmount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblTopItemTitle
+            // 
+            this.lblTopItemTitle.AutoSize = true;
+            this.lblTopItemTitle.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTopItemTitle.Location = new System.Drawing.Point(15, 315);
+            this.lblTopItemTitle.Name = "lblTopItemTitle";
+            this.lblTopItemTitle.Size = new System.Drawing.Size(80, 16);
+            this.lblTopItemTitle.TabIndex = 15;
+            this.lblTopItemTitle.Text = "TOP SELLER";
+            // 
+            // lblTopItem
+            // 
+            this.lblTopItem.AutoSize = true;
+            this.lblTopItem.Font = new System.Drawing.Font("Georgia", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTopItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblTopItem.Location = new System.Drawing.Point(15, 337);
+            this.lblTopItem.Name = "lblTopItem";
+            this.lblTopItem.Size = new System.Drawing.Size(16, 22);
+            this.lblTopItem.TabIndex = 16;
+            this.lblTopItem.Text = "-";
             // 
             // AdashboardUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
-            this.Controls.Add(this.panel8);
-            this.Controls.Add(this.panel6);
-            this.Controls.Add(this.panel5);
-            this.Controls.Add(this.panel4);
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.Welcome);
-            this.Controls.Add(this.Dashboard);
+            this.Controls.Add(this.lblWelcome);
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.lblToday);
+            this.Controls.Add(this.pnlOpenOrdersCard);
+            this.Controls.Add(this.pnlKitchenQueueCard);
+            this.Controls.Add(this.pnlReadyOrdersCard);
+            this.Controls.Add(this.pnlSalesTodayCard);
+            this.Controls.Add(this.pnlOrderQueue);
+            this.Controls.Add(this.pnlSalesSummary);
             this.Name = "AdashboardUC";
-            this.Size = new System.Drawing.Size(1016, 652);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
-            this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
-            this.panel7.ResumeLayout(false);
-            this.panel8.ResumeLayout(false);
-            this.panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Size = new System.Drawing.Size(1005, 653);
+            this.pnlOpenOrdersCard.ResumeLayout(false);
+            this.pnlOpenOrdersCard.PerformLayout();
+            this.pnlKitchenQueueCard.ResumeLayout(false);
+            this.pnlKitchenQueueCard.PerformLayout();
+            this.pnlReadyOrdersCard.ResumeLayout(false);
+            this.pnlReadyOrdersCard.PerformLayout();
+            this.pnlSalesTodayCard.ResumeLayout(false);
+            this.pnlSalesTodayCard.PerformLayout();
+            this.pnlOrderQueue.ResumeLayout(false);
+            this.pnlOrderQueue.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvOrderQueue)).EndInit();
+            this.pnlSalesSummary.ResumeLayout(false);
+            this.pnlSalesSummary.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -374,31 +601,48 @@
 
         #endregion
 
-        private System.Windows.Forms.Label Dashboard;
-        private System.Windows.Forms.Label Welcome;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Order;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DineOrTakeOut;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Status;
+        private System.Windows.Forms.Label lblWelcome;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblToday;
+        private System.Windows.Forms.Panel pnlOpenOrdersCard;
+        private System.Windows.Forms.Label lblOpenOrdersCaption;
+        private System.Windows.Forms.Label lblOpenOrdersValue;
+        private System.Windows.Forms.Panel pnlKitchenQueueCard;
+        private System.Windows.Forms.Label lblKitchenQueueCaption;
+        private System.Windows.Forms.Label lblKitchenQueueValue;
+        private System.Windows.Forms.Panel pnlReadyOrdersCard;
+        private System.Windows.Forms.Label lblReadyOrdersCaption;
+        private System.Windows.Forms.Label lblReadyOrdersValue;
+        private System.Windows.Forms.Panel pnlSalesTodayCard;
+        private System.Windows.Forms.Label lblSalesTodayCaption;
+        private System.Windows.Forms.Label lblSalesTodayValue;
+        private System.Windows.Forms.Panel pnlOrderQueue;
+        private System.Windows.Forms.Label lblOrderQueueTitle;
+        private System.Windows.Forms.Label lblOrderQueueHint;
+        private System.Windows.Forms.DataGridView dgvOrderQueue;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueOrderNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueTableName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueItems;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueStatus;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colOrderQueueElapsed;
+        private System.Windows.Forms.Panel pnlSalesSummary;
+        private System.Windows.Forms.Label lblSalesSummaryTitle;
+        private System.Windows.Forms.Label lblOrdersCompletedCaption;
+        private System.Windows.Forms.Label lblOrdersCompleted;
+        private System.Windows.Forms.Label lblAvgPrepTimeCaption;
+        private System.Windows.Forms.Label lblAvgPrepTime;
+        private System.Windows.Forms.Label lblDineInCountCaption;
+        private System.Windows.Forms.Label lblDineInCount;
+        private System.Windows.Forms.Label lblTakeoutCountCaption;
+        private System.Windows.Forms.Label lblTakeoutCount;
+        private System.Windows.Forms.Label lblPickupCountCaption;
+        private System.Windows.Forms.Label lblPickupCount;
+        private System.Windows.Forms.Label lblCancelledCountCaption;
+        private System.Windows.Forms.Label lblCancelledCount;
+        private System.Windows.Forms.Label lblRefundedAmountCaption;
+        private System.Windows.Forms.Label lblRefundedAmount;
+        private System.Windows.Forms.Label lblTopItemTitle;
+        private System.Windows.Forms.Label lblTopItem;
     }
 }

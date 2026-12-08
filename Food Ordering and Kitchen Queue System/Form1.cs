@@ -17,12 +17,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             InitializeComponent();
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        private void btnLogin_Click(object sender, EventArgs e)
         {
 
         }

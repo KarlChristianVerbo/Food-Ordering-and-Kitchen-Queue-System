@@ -46,6 +46,36 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DBContext\DatabaseContext.cs" />
+    <Compile Include="Helpers\InputValidator.cs" />
+    <Compile Include="Interfaces\IKitchenQueueManager.cs" />
+    <Compile Include="Interfaces\IMenuManager.cs" />
+    <Compile Include="Interfaces\IOrderManager.cs" />
+    <Compile Include="Interfaces\IPaymentManager.cs" />
+    <Compile Include="Interfaces\IReportManager.cs" />
+    <Compile Include="Interfaces\IUserManager.cs" />
+    <Compile Include="Models\Admin.cs" />
+    <Compile Include="Models\Cashier.cs" />
+    <Compile Include="Models\Enums.cs" />
+    <Compile Include="Models\KitchenStaff.cs" />
+    <Compile Include="Models\KitchenTicket.cs" />
+    <Compile Include="Models\MenuCategory.cs" />
+    <Compile Include="Models\MenuItem.cs" />
+    <Compile Include="Models\Modifier.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\OrderItem.cs" />
+    <Compile Include="Models\OrderStatusHistory.cs" />
+    <Compile Include="Models\Payment.cs" />
+    <Compile Include="Models\Receipt.cs" />
+    <Compile Include="Models\Refund.cs" />
+    <Compile Include="Models\Table.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Services\KitchenQueueManager.cs" />
+    <Compile Include="Services\MenuManager.cs" />
+    <Compile Include="Services\OrderManager.cs" />
+    <Compile Include="Services\PaymentManager.cs" />
+    <Compile Include="Services\ReportManager.cs" />
+    <Compile Include="Services\UserManager.cs" />
     <Compile Include="AdashboardUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -64,11 +94,77 @@
     <Compile Include="AdminMenuUC.Designer.cs">
       <DependentUpon>AdminMenuUC.cs</DependentUpon>
     </Compile>
+    <Compile Include="AdminReportsUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AdminReportsUC.Designer.cs">
+      <DependentUpon>AdminReportsUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminSettingsUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AdminSettingsUC.Designer.cs">
+      <DependentUpon>AdminSettingsUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminUsersUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AdminUsersUC.Designer.cs">
+      <DependentUpon>AdminUsersUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierDash.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CashierDash.Designer.cs">
+      <DependentUpon>CashierDash.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierOrdersUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CashierOrdersUC.Designer.cs">
+      <DependentUpon>CashierOrdersUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierOrderUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CashierOrderUC.Designer.cs">
+      <DependentUpon>CashierOrderUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierPaymentsUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CashierPaymentsUC.Designer.cs">
+      <DependentUpon>CashierPaymentsUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmManagerAuth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmManagerAuth.Designer.cs">
+      <DependentUpon>FrmManagerAuth.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPayment.Designer.cs">
+      <DependentUpon>FrmPayment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReceiptPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReceiptPreview.Designer.cs">
+      <DependentUpon>FrmReceiptPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KitchenDash.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KitchenDash.Designer.cs">
+      <DependentUpon>KitchenDash.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -81,8 +177,41 @@
     <EmbeddedResource Include="AdminMenuUC.resx">
       <DependentUpon>AdminMenuUC.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AdminReportsUC.resx">
+      <DependentUpon>AdminReportsUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminSettingsUC.resx">
+      <DependentUpon>AdminSettingsUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminUsersUC.resx">
+      <DependentUpon>AdminUsersUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierDash.resx">
+      <DependentUpon>CashierDash.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierOrdersUC.resx">
+      <DependentUpon>CashierOrdersUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierOrderUC.resx">
+      <DependentUpon>CashierOrderUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierPaymentsUC.resx">
+      <DependentUpon>CashierPaymentsUC.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmManagerAuth.resx">
+      <DependentUpon>FrmManagerAuth.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPayment.resx">
+      <DependentUpon>FrmPayment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReceiptPreview.resx">
+      <DependentUpon>FrmReceiptPreview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KitchenDash.resx">
+      <DependentUpon>KitchenDash.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
