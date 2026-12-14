@@ -143,6 +143,7 @@
             this.cboPaymentMethod.Name = "cboPaymentMethod";
             this.cboPaymentMethod.Size = new System.Drawing.Size(271, 24);
             this.cboPaymentMethod.TabIndex = 6;
+            this.cboPaymentMethod.SelectedIndexChanged += new System.EventHandler(this.cboPaymentMethod_SelectedIndexChanged);
             // 
             // lblAmountTendered
             // 
@@ -170,6 +171,8 @@
             this.numAmountTendered.Size = new System.Drawing.Size(270, 26);
             this.numAmountTendered.TabIndex = 8;
             this.numAmountTendered.ThousandsSeparator = true;
+            this.numAmountTendered.ValueChanged += new System.EventHandler(this.numAmountTendered_ValueChanged);
+            this.numAmountTendered.KeyUp += new System.Windows.Forms.KeyEventHandler(this.numAmountTendered_KeyUp);
             // 
             // lblReferenceNo
             // 

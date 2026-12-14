@@ -113,7 +113,7 @@
             this.btnNewOrder.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btnNewOrder.Size = new System.Drawing.Size(177, 50);
             this.btnNewOrder.TabIndex = 2;
-            this.btnNewOrder.Text = "New Order";
+            this.btnNewOrder.Text = "New Order (F1)";
             this.btnNewOrder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNewOrder.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnNewOrder, "F1");
@@ -132,7 +132,7 @@
             this.btnOrders.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btnOrders.Size = new System.Drawing.Size(177, 50);
             this.btnOrders.TabIndex = 3;
-            this.btnOrders.Text = "Orders";
+            this.btnOrders.Text = "Orders (F2)";
             this.btnOrders.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOrders.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnOrders, "F2");
@@ -149,9 +149,9 @@
             this.btnPayments.Location = new System.Drawing.Point(0, 210);
             this.btnPayments.Name = "btnPayments";
             this.btnPayments.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btnPayments.Size = new System.Drawing.Size(177, 50);
+            this.btnPayments.Size = new System.Drawing.Size(177, 60);
             this.btnPayments.TabIndex = 4;
-            this.btnPayments.Text = "Payments && Receipts";
+            this.btnPayments.Text = "Payments &&\r\nReceipts (F3)";
             this.btnPayments.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPayments.UseVisualStyleBackColor = true;
             this.toolTipMain.SetToolTip(this.btnPayments, "F3");

@@ -31,7 +31,9 @@
             this.pnlAuthHeader = new System.Windows.Forms.Panel();
             this.lblAuthHeader = new System.Windows.Forms.Label();
             this.lblAuthAction = new System.Windows.Forms.Label();
+            this.lblAuthItem = new System.Windows.Forms.Label();
             this.cboAuthAction = new System.Windows.Forms.ComboBox();
+            this.cboAuthItem = new System.Windows.Forms.ComboBox();
             this.lblAuthOrderNo = new System.Windows.Forms.Label();
             this.txtAuthOrderNo = new System.Windows.Forms.TextBox();
             this.lblAuthAmount = new System.Windows.Forms.Label();
@@ -86,6 +88,17 @@
             this.lblAuthAction.TabIndex = 1;
             this.lblAuthAction.Text = "Action";
             // 
+            // lblAuthItem
+            // 
+            this.lblAuthItem.AutoSize = true;
+            this.lblAuthItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAuthItem.Location = new System.Drawing.Point(21, 158);
+            this.lblAuthItem.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblAuthItem.Name = "lblAuthItem";
+            this.lblAuthItem.Size = new System.Drawing.Size(45, 15);
+            this.lblAuthItem.TabIndex = 1;
+            this.lblAuthItem.Text = "Item (Void Item only)";
+            // 
             // cboAuthAction
             // 
             this.cboAuthAction.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -100,6 +113,19 @@
             this.cboAuthAction.Name = "cboAuthAction";
             this.cboAuthAction.Size = new System.Drawing.Size(271, 24);
             this.cboAuthAction.TabIndex = 2;
+            this.cboAuthAction.SelectionChangeCommitted += new System.EventHandler(this.cboAuthAction_SelectionChangeCommitted);
+            // 
+            // cboAuthItem
+            // 
+            this.cboAuthItem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboAuthItem.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboAuthItem.FormattingEnabled = true;
+            this.cboAuthItem.Location = new System.Drawing.Point(22, 174);
+            this.cboAuthItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboAuthItem.Name = "cboAuthItem";
+            this.cboAuthItem.Size = new System.Drawing.Size(271, 24);
+            this.cboAuthItem.TabIndex = 2;
+            this.cboAuthItem.SelectedIndexChanged += new System.EventHandler(this.cboAuthItem_SelectedIndexChanged);
             // 
             // lblAuthOrderNo
             // 
@@ -122,6 +148,8 @@
             this.txtAuthOrderNo.ReadOnly = true;
             this.txtAuthOrderNo.Size = new System.Drawing.Size(128, 23);
             this.txtAuthOrderNo.TabIndex = 4;
+            this.txtAuthOrderNo.TextChanged += new System.EventHandler(this.txtAuthOrderNo_TextChanged);
+            this.txtAuthOrderNo.Leave += new System.EventHandler(this.txtAuthOrderNo_Leave);
             // 
             // lblAuthAmount
             // 
@@ -154,7 +182,7 @@
             // 
             this.lblAuthReason.AutoSize = true;
             this.lblAuthReason.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAuthReason.Location = new System.Drawing.Point(21, 158);
+            this.lblAuthReason.Location = new System.Drawing.Point(21, 206);
             this.lblAuthReason.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAuthReason.Name = "lblAuthReason";
             this.lblAuthReason.Size = new System.Drawing.Size(47, 15);
@@ -171,7 +199,7 @@
             "Item unavailable",
             "Quality issue",
             "Other"});
-            this.cboAuthReason.Location = new System.Drawing.Point(22, 175);
+            this.cboAuthReason.Location = new System.Drawing.Point(22, 223);
             this.cboAuthReason.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboAuthReason.Name = "cboAuthReason";
             this.cboAuthReason.Size = new System.Drawing.Size(271, 24);
@@ -181,7 +209,7 @@
             // 
             this.lblAuthNotes.AutoSize = true;
             this.lblAuthNotes.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAuthNotes.Location = new System.Drawing.Point(21, 207);
+            this.lblAuthNotes.Location = new System.Drawing.Point(21, 255);
             this.lblAuthNotes.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAuthNotes.Name = "lblAuthNotes";
             this.lblAuthNotes.Size = new System.Drawing.Size(39, 15);
@@ -191,7 +219,7 @@
             // txtAuthNotes
             // 
             this.txtAuthNotes.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAuthNotes.Location = new System.Drawing.Point(22, 223);
+            this.txtAuthNotes.Location = new System.Drawing.Point(22, 271);
             this.txtAuthNotes.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtAuthNotes.Multiline = true;
             this.txtAuthNotes.Name = "txtAuthNotes";
@@ -204,7 +232,7 @@
             this.lblManagerCredentials.AutoSize = true;
             this.lblManagerCredentials.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblManagerCredentials.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.lblManagerCredentials.Location = new System.Drawing.Point(21, 280);
+            this.lblManagerCredentials.Location = new System.Drawing.Point(21, 328);
             this.lblManagerCredentials.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblManagerCredentials.Name = "lblManagerCredentials";
             this.lblManagerCredentials.Size = new System.Drawing.Size(168, 14);
@@ -215,7 +243,7 @@
             // 
             this.lblManagerUsername.AutoSize = true;
             this.lblManagerUsername.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblManagerUsername.Location = new System.Drawing.Point(21, 299);
+            this.lblManagerUsername.Location = new System.Drawing.Point(21, 347);
             this.lblManagerUsername.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblManagerUsername.Name = "lblManagerUsername";
             this.lblManagerUsername.Size = new System.Drawing.Size(66, 15);
@@ -225,7 +253,7 @@
             // txtManagerUsername
             // 
             this.txtManagerUsername.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtManagerUsername.Location = new System.Drawing.Point(22, 315);
+            this.txtManagerUsername.Location = new System.Drawing.Point(22, 363);
             this.txtManagerUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtManagerUsername.Name = "txtManagerUsername";
             this.txtManagerUsername.Size = new System.Drawing.Size(128, 23);
@@ -235,7 +263,7 @@
             // 
             this.lblManagerPassword.AutoSize = true;
             this.lblManagerPassword.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblManagerPassword.Location = new System.Drawing.Point(164, 299);
+            this.lblManagerPassword.Location = new System.Drawing.Point(164, 347);
             this.lblManagerPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblManagerPassword.Name = "lblManagerPassword";
             this.lblManagerPassword.Size = new System.Drawing.Size(60, 15);
@@ -245,7 +273,7 @@
             // txtManagerPassword
             // 
             this.txtManagerPassword.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtManagerPassword.Location = new System.Drawing.Point(165, 315);
+            this.txtManagerPassword.Location = new System.Drawing.Point(165, 363);
             this.txtManagerPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtManagerPassword.Name = "txtManagerPassword";
             this.txtManagerPassword.Size = new System.Drawing.Size(128, 23);
@@ -256,7 +284,7 @@
             // 
             this.lblAuthError.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAuthError.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblAuthError.Location = new System.Drawing.Point(21, 345);
+            this.lblAuthError.Location = new System.Drawing.Point(21, 393);
             this.lblAuthError.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAuthError.Name = "lblAuthError";
             this.lblAuthError.Size = new System.Drawing.Size(270, 18);
@@ -270,7 +298,7 @@
             this.btnAuthorize.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAuthorize.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAuthorize.ForeColor = System.Drawing.Color.White;
-            this.btnAuthorize.Location = new System.Drawing.Point(22, 378);
+            this.btnAuthorize.Location = new System.Drawing.Point(22, 426);
             this.btnAuthorize.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAuthorize.Name = "btnAuthorize";
             this.btnAuthorize.Size = new System.Drawing.Size(131, 34);
@@ -288,7 +316,7 @@
             this.btnCancelAuth.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelAuth.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelAuth.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnCancelAuth.Location = new System.Drawing.Point(161, 378);
+            this.btnCancelAuth.Location = new System.Drawing.Point(161, 426);
             this.btnCancelAuth.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnCancelAuth.Name = "btnCancelAuth";
             this.btnCancelAuth.Size = new System.Drawing.Size(131, 34);
@@ -303,10 +331,12 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FloralWhite;
             this.CancelButton = this.btnCancelAuth;
-            this.ClientSize = new System.Drawing.Size(315, 431);
+            this.ClientSize = new System.Drawing.Size(315, 479);
             this.Controls.Add(this.pnlAuthHeader);
             this.Controls.Add(this.lblAuthAction);
+            this.Controls.Add(this.lblAuthItem);
             this.Controls.Add(this.cboAuthAction);
+            this.Controls.Add(this.cboAuthItem);
             this.Controls.Add(this.lblAuthOrderNo);
             this.Controls.Add(this.txtAuthOrderNo);
             this.Controls.Add(this.lblAuthAmount);
@@ -344,7 +374,9 @@
         private System.Windows.Forms.Panel pnlAuthHeader;
         private System.Windows.Forms.Label lblAuthHeader;
         private System.Windows.Forms.Label lblAuthAction;
+        private System.Windows.Forms.Label lblAuthItem;
         private System.Windows.Forms.ComboBox cboAuthAction;
+        private System.Windows.Forms.ComboBox cboAuthItem;
         private System.Windows.Forms.Label lblAuthOrderNo;
         private System.Windows.Forms.TextBox txtAuthOrderNo;
         private System.Windows.Forms.Label lblAuthAmount;

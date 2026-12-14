@@ -1,25 +1,35 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using Food_Ordering_and_Kitchen_Queue_System.Models;
+using Food_Ordering_and_Kitchen_Queue_System.Services;
+using Food_Ordering_and_Kitchen_Queue_System.UI;
 
 namespace Food_Ordering_and_Kitchen_Queue_System
 {
-    public partial class CashierDash : Form
+    public partial class CashierDash : DashboardBase
     {
-        public CashierDash()
+        public CashierDash(AppServices services, User currentUser) : base(services, currentUser)
         {
             InitializeComponent();
+            MinimumSize = Size;
+        }
+
+        protected override Panel PageHost => pnlContent;
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            ShowPage(new CashierOrderUC());
+        }
+
+        public void EditOrder(int orderId)
+        {
+            ShowPage(new CashierOrderUC(orderId));
         }
 
         private void btnNewOrder_Click(object sender, EventArgs e)
         {
-            ShowNewOrderPage();
+            ShowPage(new CashierOrderUC());
         }
 
         private void btnOrders_Click(object sender, EventArgs e)
@@ -34,27 +44,18 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
         private void btnSignOut_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to sign out?", "Sign Out",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                Close();
-            }
+            SignOut();
         }
 
-        public void ShowNewOrderPage()
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            ShowPage(new CashierOrderUC());
-        }
-
-        private void ShowPage(UserControl page)
-        {
-            while (pnlContent.Controls.Count > 0)
+            switch (keyData)
             {
-                pnlContent.Controls[0].Dispose();
+                case Keys.F1: btnNewOrder.PerformClick(); return true;
+                case Keys.F2: btnOrders.PerformClick(); return true;
+                case Keys.F3: btnPayments.PerformClick(); return true;
+                default: return base.ProcessCmdKey(ref msg, keyData);
             }
-
-            page.Dock = DockStyle.Fill;
-            pnlContent.Controls.Add(page);
         }
     }
 }

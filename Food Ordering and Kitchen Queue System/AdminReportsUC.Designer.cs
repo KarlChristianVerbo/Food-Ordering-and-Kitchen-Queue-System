@@ -138,6 +138,7 @@
             // 
             // pnlReportFilters
             // 
+            this.pnlReportFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlReportFilters.BackColor = System.Drawing.Color.White;
             this.pnlReportFilters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlReportFilters.Controls.Add(this.lblDateFrom);
@@ -219,6 +220,7 @@
             // 
             // btnGenerateReport
             // 
+            this.btnGenerateReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnGenerateReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnGenerateReport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGenerateReport.FlatAppearance.BorderSize = 0;
@@ -231,9 +233,11 @@
             this.btnGenerateReport.TabIndex = 6;
             this.btnGenerateReport.Text = "Generate";
             this.btnGenerateReport.UseVisualStyleBackColor = false;
+            this.btnGenerateReport.Click += new System.EventHandler(this.btnGenerateReport_Click);
             // 
             // btnExportCsv
             // 
+            this.btnExportCsv.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnExportCsv.BackColor = System.Drawing.Color.White;
             this.btnExportCsv.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnExportCsv.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -246,9 +250,11 @@
             this.btnExportCsv.TabIndex = 7;
             this.btnExportCsv.Text = "Export CSV";
             this.btnExportCsv.UseVisualStyleBackColor = false;
+            this.btnExportCsv.Click += new System.EventHandler(this.btnExportCsv_Click);
             // 
             // btnPrintReport
             // 
+            this.btnPrintReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPrintReport.BackColor = System.Drawing.Color.White;
             this.btnPrintReport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrintReport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -261,6 +267,7 @@
             this.btnPrintReport.TabIndex = 8;
             this.btnPrintReport.Text = "Print";
             this.btnPrintReport.UseVisualStyleBackColor = false;
+            this.btnPrintReport.Click += new System.EventHandler(this.btnPrintReport_Click);
             // 
             // pnlTotalSalesCard
             // 
@@ -396,6 +403,7 @@
             // 
             // tabReports
             // 
+            this.tabReports.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.tabReports.Controls.Add(this.tabSalesByDate);
             this.tabReports.Controls.Add(this.tabTopItems);
             this.tabReports.Controls.Add(this.tabCategoryTotals);

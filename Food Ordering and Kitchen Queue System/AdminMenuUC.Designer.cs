@@ -47,6 +47,9 @@
             this.cboItemCategory = new System.Windows.Forms.ComboBox();
             this.chkItemAvailable = new System.Windows.Forms.CheckBox();
             this.lblAvailabilityHint = new System.Windows.Forms.Label();
+            this.picItemPhoto = new System.Windows.Forms.PictureBox();
+            this.btnChoosePhoto = new System.Windows.Forms.Button();
+            this.btnRemovePhoto = new System.Windows.Forms.Button();
             this.btnAddItem = new System.Windows.Forms.Button();
             this.btnUpdateItem = new System.Windows.Forms.Button();
             this.btnDeleteItem = new System.Windows.Forms.Button();
@@ -55,6 +58,7 @@
             this.txtSearchItem = new System.Windows.Forms.TextBox();
             this.cboFilterCategory = new System.Windows.Forms.ComboBox();
             this.dgvMenuItems = new System.Windows.Forms.DataGridView();
+            this.colMenuItemsPhoto = new System.Windows.Forms.DataGridViewImageColumn();
             this.colMenuItemsName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMenuItemsDescription = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMenuItemsCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -106,6 +110,7 @@
             this.tabMenu.SuspendLayout();
             this.tabMenuItems.SuspendLayout();
             this.grpItemDetails.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picItemPhoto)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numItemPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenuItems)).BeginInit();
             this.tabCategories.SuspendLayout();
@@ -145,6 +150,7 @@
             // 
             // tabMenu
             // 
+            this.tabMenu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.tabMenu.Controls.Add(this.tabMenuItems);
             this.tabMenu.Controls.Add(this.tabCategories);
             this.tabMenu.Controls.Add(this.tabModifiers);
@@ -176,6 +182,7 @@
             // 
             // grpItemDetails
             // 
+            this.grpItemDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.grpItemDetails.Controls.Add(this.lblItemName);
             this.grpItemDetails.Controls.Add(this.txtItemName);
             this.grpItemDetails.Controls.Add(this.lblItemDescription);
@@ -186,6 +193,9 @@
             this.grpItemDetails.Controls.Add(this.cboItemCategory);
             this.grpItemDetails.Controls.Add(this.chkItemAvailable);
             this.grpItemDetails.Controls.Add(this.lblAvailabilityHint);
+            this.grpItemDetails.Controls.Add(this.picItemPhoto);
+            this.grpItemDetails.Controls.Add(this.btnChoosePhoto);
+            this.grpItemDetails.Controls.Add(this.btnRemovePhoto);
             this.grpItemDetails.Controls.Add(this.btnAddItem);
             this.grpItemDetails.Controls.Add(this.btnUpdateItem);
             this.grpItemDetails.Controls.Add(this.btnDeleteItem);
@@ -321,6 +331,50 @@
             this.lblAvailabilityHint.TabIndex = 9;
             this.lblAvailabilityHint.Text = "Uncheck to set the item temporarily\nunavailable without deleting it.";
             // 
+            // picItemPhoto
+            // 
+            this.picItemPhoto.BackColor = System.Drawing.Color.White;
+            this.picItemPhoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picItemPhoto.Location = new System.Drawing.Point(11, 246);
+            this.picItemPhoto.Name = "picItemPhoto";
+            this.picItemPhoto.Size = new System.Drawing.Size(82, 62);
+            this.picItemPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picItemPhoto.TabStop = false;
+            // 
+            // btnChoosePhoto
+            // 
+            this.btnChoosePhoto.BackColor = System.Drawing.Color.White;
+            this.btnChoosePhoto.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnChoosePhoto.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnChoosePhoto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnChoosePhoto.Font = new System.Drawing.Font("Georgia", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnChoosePhoto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnChoosePhoto.Location = new System.Drawing.Point(100, 246);
+            this.btnChoosePhoto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnChoosePhoto.Name = "btnChoosePhoto";
+            this.btnChoosePhoto.Size = new System.Drawing.Size(113, 28);
+            this.btnChoosePhoto.TabIndex = 10;
+            this.btnChoosePhoto.Text = "Choose Picture";
+            this.btnChoosePhoto.UseVisualStyleBackColor = false;
+            this.btnChoosePhoto.Click += new System.EventHandler(this.btnChoosePhoto_Click);
+            // 
+            // btnRemovePhoto
+            // 
+            this.btnRemovePhoto.BackColor = System.Drawing.Color.White;
+            this.btnRemovePhoto.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRemovePhoto.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnRemovePhoto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRemovePhoto.Font = new System.Drawing.Font("Georgia", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRemovePhoto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnRemovePhoto.Location = new System.Drawing.Point(100, 280);
+            this.btnRemovePhoto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnRemovePhoto.Name = "btnRemovePhoto";
+            this.btnRemovePhoto.Size = new System.Drawing.Size(113, 28);
+            this.btnRemovePhoto.TabIndex = 11;
+            this.btnRemovePhoto.Text = "Remove";
+            this.btnRemovePhoto.UseVisualStyleBackColor = false;
+            this.btnRemovePhoto.Click += new System.EventHandler(this.btnRemovePhoto_Click);
+            // 
             // btnAddItem
             // 
             this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -329,11 +383,11 @@
             this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddItem.ForeColor = System.Drawing.Color.White;
-            this.btnAddItem.Location = new System.Drawing.Point(11, 280);
+            this.btnAddItem.Location = new System.Drawing.Point(11, 316);
             this.btnAddItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddItem.Name = "btnAddItem";
-            this.btnAddItem.Size = new System.Drawing.Size(202, 29);
-            this.btnAddItem.TabIndex = 10;
+            this.btnAddItem.Size = new System.Drawing.Size(99, 29);
+            this.btnAddItem.TabIndex = 12;
             this.btnAddItem.Text = "Add";
             this.btnAddItem.UseVisualStyleBackColor = false;
             this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
@@ -346,13 +400,14 @@
             this.btnUpdateItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnUpdateItem.Location = new System.Drawing.Point(11, 314);
+            this.btnUpdateItem.Location = new System.Drawing.Point(115, 316);
             this.btnUpdateItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnUpdateItem.Name = "btnUpdateItem";
             this.btnUpdateItem.Size = new System.Drawing.Size(99, 29);
-            this.btnUpdateItem.TabIndex = 11;
+            this.btnUpdateItem.TabIndex = 13;
             this.btnUpdateItem.Text = "Update";
             this.btnUpdateItem.UseVisualStyleBackColor = false;
+            this.btnUpdateItem.Click += new System.EventHandler(this.btnUpdateItem_Click);
             // 
             // btnDeleteItem
             // 
@@ -362,13 +417,14 @@
             this.btnDeleteItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleteItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteItem.ForeColor = System.Drawing.Color.White;
-            this.btnDeleteItem.Location = new System.Drawing.Point(115, 314);
+            this.btnDeleteItem.Location = new System.Drawing.Point(115, 350);
             this.btnDeleteItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleteItem.Name = "btnDeleteItem";
             this.btnDeleteItem.Size = new System.Drawing.Size(99, 29);
-            this.btnDeleteItem.TabIndex = 12;
+            this.btnDeleteItem.TabIndex = 15;
             this.btnDeleteItem.Text = "Delete";
             this.btnDeleteItem.UseVisualStyleBackColor = false;
+            this.btnDeleteItem.Click += new System.EventHandler(this.btnDeleteItem_Click);
             // 
             // btnClearItem
             // 
@@ -378,13 +434,14 @@
             this.btnClearItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClearItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClearItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnClearItem.Location = new System.Drawing.Point(11, 349);
+            this.btnClearItem.Location = new System.Drawing.Point(11, 350);
             this.btnClearItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClearItem.Name = "btnClearItem";
-            this.btnClearItem.Size = new System.Drawing.Size(202, 26);
-            this.btnClearItem.TabIndex = 13;
+            this.btnClearItem.Size = new System.Drawing.Size(99, 29);
+            this.btnClearItem.TabIndex = 14;
             this.btnClearItem.Text = "Clear";
             this.btnClearItem.UseVisualStyleBackColor = false;
+            this.btnClearItem.Click += new System.EventHandler(this.btnClearItem_Click);
             // 
             // lblSearchItem
             // 
@@ -399,15 +456,18 @@
             // 
             // txtSearchItem
             // 
+            this.txtSearchItem.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSearchItem.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchItem.Location = new System.Drawing.Point(289, 8);
             this.txtSearchItem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearchItem.Name = "txtSearchItem";
             this.txtSearchItem.Size = new System.Drawing.Size(226, 23);
             this.txtSearchItem.TabIndex = 2;
+            this.txtSearchItem.TextChanged += new System.EventHandler(this.ItemFilter_Changed);
             // 
             // cboFilterCategory
             // 
+            this.cboFilterCategory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cboFilterCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboFilterCategory.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboFilterCategory.FormattingEnabled = true;
@@ -422,9 +482,11 @@
             this.cboFilterCategory.Name = "cboFilterCategory";
             this.cboFilterCategory.Size = new System.Drawing.Size(170, 24);
             this.cboFilterCategory.TabIndex = 3;
+            this.cboFilterCategory.SelectionChangeCommitted += new System.EventHandler(this.ItemFilter_Changed);
             // 
             // dgvMenuItems
             // 
+            this.dgvMenuItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvMenuItems.AllowUserToAddRows = false;
             this.dgvMenuItems.AllowUserToDeleteRows = false;
             this.dgvMenuItems.AllowUserToResizeRows = false;
@@ -442,6 +504,7 @@
             this.dgvMenuItems.ColumnHeadersHeight = 36;
             this.dgvMenuItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvMenuItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMenuItemsPhoto,
             this.colMenuItemsName,
             this.colMenuItemsDescription,
             this.colMenuItemsCategory,
@@ -457,10 +520,18 @@
             this.dgvMenuItems.ReadOnly = true;
             this.dgvMenuItems.RowHeadersVisible = false;
             this.dgvMenuItems.RowHeadersWidth = 51;
-            this.dgvMenuItems.RowTemplate.Height = 28;
+            this.dgvMenuItems.RowTemplate.Height = 46;
             this.dgvMenuItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvMenuItems.Size = new System.Drawing.Size(450, 323);
             this.dgvMenuItems.TabIndex = 4;
+            // 
+            // colMenuItemsPhoto
+            // 
+            this.colMenuItemsPhoto.FillWeight = 60F;
+            this.colMenuItemsPhoto.HeaderText = "Picture";
+            this.colMenuItemsPhoto.MinimumWidth = 6;
+            this.colMenuItemsPhoto.Name = "colMenuItemsPhoto";
+            this.colMenuItemsPhoto.ReadOnly = true;
             // 
             // colMenuItemsName
             // 
@@ -473,7 +544,7 @@
             // colMenuItemsDescription
             // 
             this.colMenuItemsDescription.FillWeight = 160F;
-            this.colMenuItemsDescription.HeaderText = "Description";
+            this.colMenuItemsDescription.HeaderText = "Details";
             this.colMenuItemsDescription.MinimumWidth = 6;
             this.colMenuItemsDescription.Name = "colMenuItemsDescription";
             this.colMenuItemsDescription.ReadOnly = true;
@@ -504,6 +575,7 @@
             // 
             // btnToggleAvailability
             // 
+            this.btnToggleAvailability.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnToggleAvailability.BackColor = System.Drawing.Color.White;
             this.btnToggleAvailability.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnToggleAvailability.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -517,6 +589,7 @@
             this.btnToggleAvailability.TabIndex = 5;
             this.btnToggleAvailability.Text = "Toggle Availability";
             this.btnToggleAvailability.UseVisualStyleBackColor = false;
+            this.btnToggleAvailability.Click += new System.EventHandler(this.btnToggleAvailability_Click);
             // 
             // tabCategories
             // 
@@ -622,6 +695,7 @@
             this.btnAddCategory.TabIndex = 5;
             this.btnAddCategory.Text = "Add";
             this.btnAddCategory.UseVisualStyleBackColor = false;
+            this.btnAddCategory.Click += new System.EventHandler(this.btnAddCategory_Click);
             // 
             // btnUpdateCategory
             // 
@@ -638,6 +712,7 @@
             this.btnUpdateCategory.TabIndex = 6;
             this.btnUpdateCategory.Text = "Update";
             this.btnUpdateCategory.UseVisualStyleBackColor = false;
+            this.btnUpdateCategory.Click += new System.EventHandler(this.btnUpdateCategory_Click);
             // 
             // btnDeleteCategory
             // 
@@ -654,9 +729,11 @@
             this.btnDeleteCategory.TabIndex = 7;
             this.btnDeleteCategory.Text = "Delete";
             this.btnDeleteCategory.UseVisualStyleBackColor = false;
+            this.btnDeleteCategory.Click += new System.EventHandler(this.btnDeleteCategory_Click);
             // 
             // dgvCategories
             // 
+            this.dgvCategories.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCategories.AllowUserToAddRows = false;
             this.dgvCategories.AllowUserToDeleteRows = false;
             this.dgvCategories.AllowUserToResizeRows = false;
@@ -876,6 +953,7 @@
             this.btnAddModifier.TabIndex = 8;
             this.btnAddModifier.Text = "Add";
             this.btnAddModifier.UseVisualStyleBackColor = false;
+            this.btnAddModifier.Click += new System.EventHandler(this.btnAddModifier_Click);
             // 
             // btnUpdateModifier
             // 
@@ -892,6 +970,7 @@
             this.btnUpdateModifier.TabIndex = 9;
             this.btnUpdateModifier.Text = "Update";
             this.btnUpdateModifier.UseVisualStyleBackColor = false;
+            this.btnUpdateModifier.Click += new System.EventHandler(this.btnUpdateModifier_Click);
             // 
             // btnDeleteModifier
             // 
@@ -908,9 +987,11 @@
             this.btnDeleteModifier.TabIndex = 10;
             this.btnDeleteModifier.Text = "Delete";
             this.btnDeleteModifier.UseVisualStyleBackColor = false;
+            this.btnDeleteModifier.Click += new System.EventHandler(this.btnDeleteModifier_Click);
             // 
             // dgvModifiers
             // 
+            this.dgvModifiers.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvModifiers.AllowUserToAddRows = false;
             this.dgvModifiers.AllowUserToDeleteRows = false;
             this.dgvModifiers.AllowUserToResizeRows = false;
@@ -1015,9 +1096,11 @@
             this.cboPriceHistoryItem.Name = "cboPriceHistoryItem";
             this.cboPriceHistoryItem.Size = new System.Drawing.Size(226, 24);
             this.cboPriceHistoryItem.TabIndex = 1;
+            this.cboPriceHistoryItem.SelectionChangeCommitted += new System.EventHandler(this.cboPriceHistoryItem_SelectionChangeCommitted);
             // 
             // dgvPriceHistory
             // 
+            this.dgvPriceHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvPriceHistory.AllowUserToAddRows = false;
             this.dgvPriceHistory.AllowUserToDeleteRows = false;
             this.dgvPriceHistory.AllowUserToResizeRows = false;
@@ -1110,6 +1193,7 @@
             this.tabMenuItems.PerformLayout();
             this.grpItemDetails.ResumeLayout(false);
             this.grpItemDetails.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picItemPhoto)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numItemPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenuItems)).EndInit();
             this.tabCategories.ResumeLayout(false);
@@ -1146,6 +1230,9 @@
         private System.Windows.Forms.ComboBox cboItemCategory;
         private System.Windows.Forms.CheckBox chkItemAvailable;
         private System.Windows.Forms.Label lblAvailabilityHint;
+        private System.Windows.Forms.PictureBox picItemPhoto;
+        private System.Windows.Forms.Button btnChoosePhoto;
+        private System.Windows.Forms.Button btnRemovePhoto;
         private System.Windows.Forms.Button btnAddItem;
         private System.Windows.Forms.Button btnUpdateItem;
         private System.Windows.Forms.Button btnDeleteItem;
@@ -1154,6 +1241,7 @@
         private System.Windows.Forms.TextBox txtSearchItem;
         private System.Windows.Forms.ComboBox cboFilterCategory;
         private System.Windows.Forms.DataGridView dgvMenuItems;
+        private System.Windows.Forms.DataGridViewImageColumn colMenuItemsPhoto;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMenuItemsName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMenuItemsDescription;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMenuItemsCategory;

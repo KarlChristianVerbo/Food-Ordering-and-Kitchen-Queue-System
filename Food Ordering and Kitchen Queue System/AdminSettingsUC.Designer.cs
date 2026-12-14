@@ -159,6 +159,7 @@
             // 
             // tabServiceSettings
             // 
+            this.tabServiceSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.tabServiceSettings.Controls.Add(this.tabApprovals);
             this.tabServiceSettings.Controls.Add(this.tabActivityRecords);
             this.tabServiceSettings.Controls.Add(this.tabGeneralSettings);
@@ -196,6 +197,7 @@
             // 
             // pnlPendingRequests
             // 
+            this.pnlPendingRequests.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPendingRequests.BackColor = System.Drawing.Color.White;
             this.pnlPendingRequests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlPendingRequests.Controls.Add(this.dgvPendingRequests);
@@ -303,6 +305,7 @@
             // 
             // grpDecision
             // 
+            this.grpDecision.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.grpDecision.Controls.Add(this.lblSelectedRequest);
             this.grpDecision.Controls.Add(this.lblManagerRemarks);
             this.grpDecision.Controls.Add(this.txtManagerRemarks);
@@ -338,6 +341,7 @@
             // 
             // txtManagerRemarks
             // 
+            this.txtManagerRemarks.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtManagerRemarks.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtManagerRemarks.Location = new System.Drawing.Point(15, 78);
             this.txtManagerRemarks.Multiline = true;
@@ -360,6 +364,7 @@
             this.btnApproveRequest.TabIndex = 3;
             this.btnApproveRequest.Text = "Approve";
             this.btnApproveRequest.UseVisualStyleBackColor = false;
+            this.btnApproveRequest.Click += new System.EventHandler(this.btnApproveRequest_Click);
             // 
             // btnRejectRequest
             // 
@@ -375,9 +380,11 @@
             this.btnRejectRequest.TabIndex = 4;
             this.btnRejectRequest.Text = "Reject";
             this.btnRejectRequest.UseVisualStyleBackColor = false;
+            this.btnRejectRequest.Click += new System.EventHandler(this.btnRejectRequest_Click);
             // 
             // grpRequestHistory
             // 
+            this.grpRequestHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.grpRequestHistory.Controls.Add(this.dgvRequestHistory);
             this.grpRequestHistory.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpRequestHistory.Location = new System.Drawing.Point(408, 250);
@@ -389,6 +396,7 @@
             // 
             // dgvRequestHistory
             // 
+            this.dgvRequestHistory.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvRequestHistory.AllowUserToAddRows = false;
             this.dgvRequestHistory.AllowUserToDeleteRows = false;
             this.dgvRequestHistory.AllowUserToResizeRows = false;
@@ -489,6 +497,7 @@
             // 
             // pnlActivityFilters
             // 
+            this.pnlActivityFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlActivityFilters.BackColor = System.Drawing.Color.White;
             this.pnlActivityFilters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlActivityFilters.Controls.Add(this.lblActivityFrom);
@@ -607,9 +616,11 @@
             this.btnLoadActivity.TabIndex = 8;
             this.btnLoadActivity.Text = "Load";
             this.btnLoadActivity.UseVisualStyleBackColor = false;
+            this.btnLoadActivity.Click += new System.EventHandler(this.btnLoadActivity_Click);
             // 
             // pnlActivityRecords
             // 
+            this.pnlActivityRecords.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlActivityRecords.BackColor = System.Drawing.Color.White;
             this.pnlActivityRecords.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlActivityRecords.Controls.Add(this.dgvActivityRecords);
@@ -745,6 +756,7 @@
             // 
             // numTaxRate
             // 
+            this.numTaxRate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numTaxRate.DecimalPlaces = 2;
             this.numTaxRate.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numTaxRate.Location = new System.Drawing.Point(295, 31);
@@ -775,6 +787,7 @@
             // 
             // numServiceCharge
             // 
+            this.numServiceCharge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numServiceCharge.DecimalPlaces = 2;
             this.numServiceCharge.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numServiceCharge.Location = new System.Drawing.Point(295, 68);
@@ -800,6 +813,7 @@
             // 
             // numSeniorDiscount
             // 
+            this.numSeniorDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numSeniorDiscount.DecimalPlaces = 2;
             this.numSeniorDiscount.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numSeniorDiscount.Location = new System.Drawing.Point(295, 105);
@@ -830,6 +844,7 @@
             // 
             // numMaxDiscount
             // 
+            this.numMaxDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numMaxDiscount.DecimalPlaces = 2;
             this.numMaxDiscount.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numMaxDiscount.Location = new System.Drawing.Point(295, 142);
@@ -889,6 +904,7 @@
             // 
             // numLateThreshold
             // 
+            this.numLateThreshold.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numLateThreshold.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numLateThreshold.Location = new System.Drawing.Point(295, 31);
             this.numLateThreshold.Maximum = new decimal(new int[] {
@@ -922,6 +938,7 @@
             // 
             // cboEditRule
             // 
+            this.cboEditRule.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cboEditRule.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboEditRule.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboEditRule.FormattingEnabled = true;
@@ -945,6 +962,7 @@
             // 
             // numMaxQuantity
             // 
+            this.numMaxQuantity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numMaxQuantity.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numMaxQuantity.Location = new System.Drawing.Point(295, 105);
             this.numMaxQuantity.Maximum = new decimal(new int[] {
@@ -1019,6 +1037,7 @@
             // 
             // clbPaymentMethods
             // 
+            this.clbPaymentMethods.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.clbPaymentMethods.CheckOnClick = true;
             this.clbPaymentMethods.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.clbPaymentMethods.FormattingEnabled = true;
@@ -1034,6 +1053,7 @@
             // 
             // txtNewPaymentMethod
             // 
+            this.txtNewPaymentMethod.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNewPaymentMethod.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNewPaymentMethod.Location = new System.Drawing.Point(18, 182);
             this.txtNewPaymentMethod.Name = "txtNewPaymentMethod";
@@ -1042,6 +1062,7 @@
             // 
             // btnAddPaymentMethod
             // 
+            this.btnAddPaymentMethod.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAddPaymentMethod.BackColor = System.Drawing.Color.White;
             this.btnAddPaymentMethod.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddPaymentMethod.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -1054,6 +1075,7 @@
             this.btnAddPaymentMethod.TabIndex = 3;
             this.btnAddPaymentMethod.Text = "Add Method";
             this.btnAddPaymentMethod.UseVisualStyleBackColor = false;
+            this.btnAddPaymentMethod.Click += new System.EventHandler(this.btnAddPaymentMethod_Click);
             // 
             // grpReceipt
             // 
@@ -1083,6 +1105,7 @@
             // 
             // txtStoreName
             // 
+            this.txtStoreName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtStoreName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtStoreName.Location = new System.Drawing.Point(140, 26);
             this.txtStoreName.Name = "txtStoreName";
@@ -1102,6 +1125,7 @@
             // 
             // txtStoreAddress
             // 
+            this.txtStoreAddress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtStoreAddress.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtStoreAddress.Location = new System.Drawing.Point(140, 66);
             this.txtStoreAddress.Name = "txtStoreAddress";
@@ -1120,6 +1144,7 @@
             // 
             // txtReceiptFooter
             // 
+            this.txtReceiptFooter.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtReceiptFooter.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtReceiptFooter.Location = new System.Drawing.Point(140, 106);
             this.txtReceiptFooter.Multiline = true;
@@ -1131,6 +1156,7 @@
             // 
             // btnResetSettings
             // 
+            this.btnResetSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnResetSettings.BackColor = System.Drawing.Color.White;
             this.btnResetSettings.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnResetSettings.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -1143,9 +1169,11 @@
             this.btnResetSettings.TabIndex = 4;
             this.btnResetSettings.Text = "Reset";
             this.btnResetSettings.UseVisualStyleBackColor = false;
+            this.btnResetSettings.Click += new System.EventHandler(this.btnResetSettings_Click);
             // 
             // btnSaveSettings
             // 
+            this.btnSaveSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSaveSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnSaveSettings.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSaveSettings.FlatAppearance.BorderSize = 0;
@@ -1158,6 +1186,7 @@
             this.btnSaveSettings.TabIndex = 5;
             this.btnSaveSettings.Text = "Save Settings";
             this.btnSaveSettings.UseVisualStyleBackColor = false;
+            this.btnSaveSettings.Click += new System.EventHandler(this.btnSaveSettings_Click);
             // 
             // AdminSettingsUC
             // 

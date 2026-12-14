@@ -105,6 +105,7 @@
             // 
             // lblToday
             // 
+            this.lblToday.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblToday.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblToday.ForeColor = System.Drawing.Color.DimGray;
             this.lblToday.Location = new System.Drawing.Point(820, 45);
@@ -248,6 +249,7 @@
             // 
             // pnlOrderQueue
             // 
+            this.pnlOrderQueue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlOrderQueue.BackColor = System.Drawing.Color.White;
             this.pnlOrderQueue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlOrderQueue.Controls.Add(this.lblOrderQueueTitle);
@@ -270,6 +272,7 @@
             // 
             // lblOrderQueueHint
             // 
+            this.lblOrderQueueHint.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblOrderQueueHint.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrderQueueHint.ForeColor = System.Drawing.Color.DimGray;
             this.lblOrderQueueHint.Location = new System.Drawing.Point(560, 14);
@@ -281,6 +284,7 @@
             // 
             // dgvOrderQueue
             // 
+            this.dgvOrderQueue.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvOrderQueue.AllowUserToAddRows = false;
             this.dgvOrderQueue.AllowUserToDeleteRows = false;
             this.dgvOrderQueue.AllowUserToResizeRows = false;
@@ -368,6 +372,7 @@
             // 
             // pnlSalesSummary
             // 
+            this.pnlSalesSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlSalesSummary.BackColor = System.Drawing.Color.White;
             this.pnlSalesSummary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlSalesSummary.Controls.Add(this.lblSalesSummaryTitle);
@@ -414,6 +419,7 @@
             // 
             // lblOrdersCompleted
             // 
+            this.lblOrdersCompleted.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblOrdersCompleted.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrdersCompleted.Location = new System.Drawing.Point(160, 55);
             this.lblOrdersCompleted.Name = "lblOrdersCompleted";
@@ -434,6 +440,7 @@
             // 
             // lblAvgPrepTime
             // 
+            this.lblAvgPrepTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAvgPrepTime.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAvgPrepTime.Location = new System.Drawing.Point(130, 90);
             this.lblAvgPrepTime.Name = "lblAvgPrepTime";
@@ -454,6 +461,7 @@
             // 
             // lblDineInCount
             // 
+            this.lblDineInCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDineInCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDineInCount.Location = new System.Drawing.Point(160, 125);
             this.lblDineInCount.Name = "lblDineInCount";
@@ -474,6 +482,7 @@
             // 
             // lblTakeoutCount
             // 
+            this.lblTakeoutCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTakeoutCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTakeoutCount.Location = new System.Drawing.Point(160, 160);
             this.lblTakeoutCount.Name = "lblTakeoutCount";
@@ -494,6 +503,7 @@
             // 
             // lblPickupCount
             // 
+            this.lblPickupCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPickupCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPickupCount.Location = new System.Drawing.Point(160, 195);
             this.lblPickupCount.Name = "lblPickupCount";
@@ -514,6 +524,7 @@
             // 
             // lblCancelledCount
             // 
+            this.lblCancelledCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCancelledCount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCancelledCount.ForeColor = System.Drawing.Color.Firebrick;
             this.lblCancelledCount.Location = new System.Drawing.Point(160, 230);
@@ -535,6 +546,7 @@
             // 
             // lblRefundedAmount
             // 
+            this.lblRefundedAmount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblRefundedAmount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRefundedAmount.ForeColor = System.Drawing.Color.Firebrick;
             this.lblRefundedAmount.Location = new System.Drawing.Point(110, 265);

@@ -96,6 +96,7 @@
             // 
             // pnlPaymentFilters
             // 
+            this.pnlPaymentFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPaymentFilters.BackColor = System.Drawing.Color.White;
             this.pnlPaymentFilters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlPaymentFilters.Controls.Add(this.lblPaymentSearch);
@@ -128,6 +129,7 @@
             this.txtPaymentSearch.Name = "txtPaymentSearch";
             this.txtPaymentSearch.Size = new System.Drawing.Size(180, 27);
             this.txtPaymentSearch.TabIndex = 1;
+            this.txtPaymentSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPaymentSearch_KeyDown);
             // 
             // lblPaymentDate
             // 
@@ -147,6 +149,7 @@
             this.dtpPaymentDate.Name = "dtpPaymentDate";
             this.dtpPaymentDate.Size = new System.Drawing.Size(130, 27);
             this.dtpPaymentDate.TabIndex = 3;
+            this.dtpPaymentDate.CloseUp += new System.EventHandler(this.Filter_Changed);
             // 
             // lblPaymentMethodFilter
             // 
@@ -173,9 +176,11 @@
             this.cboPaymentMethodFilter.Name = "cboPaymentMethodFilter";
             this.cboPaymentMethodFilter.Size = new System.Drawing.Size(170, 28);
             this.cboPaymentMethodFilter.TabIndex = 5;
+            this.cboPaymentMethodFilter.SelectionChangeCommitted += new System.EventHandler(this.Filter_Changed);
             // 
             // btnSearchPayments
             // 
+            this.btnSearchPayments.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSearchPayments.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnSearchPayments.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSearchPayments.FlatAppearance.BorderSize = 0;
@@ -188,9 +193,11 @@
             this.btnSearchPayments.TabIndex = 6;
             this.btnSearchPayments.Text = "Search";
             this.btnSearchPayments.UseVisualStyleBackColor = false;
+            this.btnSearchPayments.Click += new System.EventHandler(this.Filter_Changed);
             // 
             // btnRefreshPayments
             // 
+            this.btnRefreshPayments.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRefreshPayments.BackColor = System.Drawing.Color.White;
             this.btnRefreshPayments.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRefreshPayments.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -203,6 +210,7 @@
             this.btnRefreshPayments.TabIndex = 7;
             this.btnRefreshPayments.Text = "Refresh";
             this.btnRefreshPayments.UseVisualStyleBackColor = false;
+            this.btnRefreshPayments.Click += new System.EventHandler(this.btnRefreshPayments_Click);
             // 
             // lblPaymentsTitle
             // 
@@ -216,6 +224,7 @@
             // 
             // pnlPayments
             // 
+            this.pnlPayments.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPayments.BackColor = System.Drawing.Color.White;
             this.pnlPayments.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlPayments.Controls.Add(this.dgvPayments);
@@ -332,6 +341,7 @@
             // 
             // lblRefundsTitle
             // 
+            this.lblRefundsTitle.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblRefundsTitle.AutoSize = true;
             this.lblRefundsTitle.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRefundsTitle.Location = new System.Drawing.Point(30, 397);
@@ -342,6 +352,7 @@
             // 
             // pnlRefunds
             // 
+            this.pnlRefunds.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlRefunds.BackColor = System.Drawing.Color.White;
             this.pnlRefunds.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlRefunds.Controls.Add(this.dgvRefunds);
@@ -449,6 +460,7 @@
             // 
             // btnRecordPayment
             // 
+            this.btnRecordPayment.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnRecordPayment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnRecordPayment.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRecordPayment.FlatAppearance.BorderSize = 0;
@@ -465,6 +477,7 @@
             // 
             // btnPrintReceipt
             // 
+            this.btnPrintReceipt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnPrintReceipt.BackColor = System.Drawing.Color.White;
             this.btnPrintReceipt.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrintReceipt.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -481,6 +494,7 @@
             // 
             // btnRequestVoidRefund
             // 
+            this.btnRequestVoidRefund.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRequestVoidRefund.BackColor = System.Drawing.Color.Firebrick;
             this.btnRequestVoidRefund.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRequestVoidRefund.FlatAppearance.BorderSize = 0;

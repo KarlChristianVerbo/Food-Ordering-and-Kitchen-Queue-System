@@ -87,6 +87,7 @@
             // 
             // grpUserDetails
             // 
+            this.grpUserDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.grpUserDetails.Controls.Add(this.lblFullName);
             this.grpUserDetails.Controls.Add(this.txtFullName);
             this.grpUserDetails.Controls.Add(this.lblUsername);
@@ -235,6 +236,7 @@
             this.btnAddUser.TabIndex = 11;
             this.btnAddUser.Text = "Add User";
             this.btnAddUser.UseVisualStyleBackColor = false;
+            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
             // 
             // btnUpdateUser
             // 
@@ -250,6 +252,7 @@
             this.btnUpdateUser.TabIndex = 12;
             this.btnUpdateUser.Text = "Update";
             this.btnUpdateUser.UseVisualStyleBackColor = false;
+            this.btnUpdateUser.Click += new System.EventHandler(this.btnUpdateUser_Click);
             // 
             // btnDeactivateUser
             // 
@@ -265,6 +268,7 @@
             this.btnDeactivateUser.TabIndex = 13;
             this.btnDeactivateUser.Text = "Deactivate";
             this.btnDeactivateUser.UseVisualStyleBackColor = false;
+            this.btnDeactivateUser.Click += new System.EventHandler(this.btnDeactivateUser_Click);
             // 
             // btnClearUser
             // 
@@ -280,6 +284,7 @@
             this.btnClearUser.TabIndex = 14;
             this.btnClearUser.Text = "Clear";
             this.btnClearUser.UseVisualStyleBackColor = false;
+            this.btnClearUser.Click += new System.EventHandler(this.btnClearUser_Click);
             // 
             // lblSearchUser
             // 
@@ -293,14 +298,17 @@
             // 
             // txtSearchUser
             // 
+            this.txtSearchUser.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSearchUser.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchUser.Location = new System.Drawing.Point(430, 95);
             this.txtSearchUser.Name = "txtSearchUser";
             this.txtSearchUser.Size = new System.Drawing.Size(300, 27);
             this.txtSearchUser.TabIndex = 4;
+            this.txtSearchUser.TextChanged += new System.EventHandler(this.Filter_Changed);
             // 
             // cboFilterRole
             // 
+            this.cboFilterRole.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cboFilterRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboFilterRole.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboFilterRole.FormattingEnabled = true;
@@ -313,9 +321,11 @@
             this.cboFilterRole.Name = "cboFilterRole";
             this.cboFilterRole.Size = new System.Drawing.Size(230, 28);
             this.cboFilterRole.TabIndex = 5;
+            this.cboFilterRole.SelectionChangeCommitted += new System.EventHandler(this.Filter_Changed);
             // 
             // pnlUsers
             // 
+            this.pnlUsers.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlUsers.BackColor = System.Drawing.Color.White;
             this.pnlUsers.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlUsers.Controls.Add(this.dgvUsers);

@@ -52,9 +52,11 @@
             this.btnCategorySnacks = new System.Windows.Forms.Button();
             this.pnlMenuItems = new System.Windows.Forms.Panel();
             this.dgvMenuItems = new System.Windows.Forms.DataGridView();
+            this.colMenuItemsPhoto = new System.Windows.Forms.DataGridViewImageColumn();
             this.colMenuItemsItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMenuItemsPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grpItemOptions = new System.Windows.Forms.GroupBox();
+            this.picSelectedItem = new System.Windows.Forms.PictureBox();
             this.lblSelectedItem = new System.Windows.Forms.Label();
             this.lblQuantity = new System.Windows.Forms.Label();
             this.numQuantity = new System.Windows.Forms.NumericUpDown();
@@ -79,8 +81,10 @@
             this.lblSubtotalCaption = new System.Windows.Forms.Label();
             this.lblSubtotal = new System.Windows.Forms.Label();
             this.lblDiscountCaption = new System.Windows.Forms.Label();
+            this.lblServiceChargeCaption = new System.Windows.Forms.Label();
             this.cboDiscount = new System.Windows.Forms.ComboBox();
             this.lblDiscount = new System.Windows.Forms.Label();
+            this.lblServiceCharge = new System.Windows.Forms.Label();
             this.lblTaxCaption = new System.Windows.Forms.Label();
             this.lblTax = new System.Windows.Forms.Label();
             this.lblTotalCaption = new System.Windows.Forms.Label();
@@ -95,6 +99,7 @@
             this.pnlMenuItems.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenuItems)).BeginInit();
             this.grpItemOptions.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picSelectedItem)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
             this.pnlCart.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
@@ -124,6 +129,7 @@
             // 
             // lblOrderNumber
             // 
+            this.lblOrderNumber.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblOrderNumber.Font = new System.Drawing.Font("Georgia", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrderNumber.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.lblOrderNumber.Location = new System.Drawing.Point(760, 45);
@@ -162,6 +168,7 @@
             this.rdoDineIn.TabStop = true;
             this.rdoDineIn.Text = "Dine-in";
             this.rdoDineIn.UseVisualStyleBackColor = true;
+            this.rdoDineIn.CheckedChanged += new System.EventHandler(this.OrderDetails_Changed);
             // 
             // rdoTakeout
             // 
@@ -173,6 +180,7 @@
             this.rdoTakeout.TabIndex = 1;
             this.rdoTakeout.Text = "Takeout";
             this.rdoTakeout.UseVisualStyleBackColor = true;
+            this.rdoTakeout.CheckedChanged += new System.EventHandler(this.OrderDetails_Changed);
             // 
             // rdoPickup
             // 
@@ -184,6 +192,7 @@
             this.rdoPickup.TabIndex = 2;
             this.rdoPickup.Text = "Pickup";
             this.rdoPickup.UseVisualStyleBackColor = true;
+            this.rdoPickup.CheckedChanged += new System.EventHandler(this.OrderDetails_Changed);
             // 
             // lblTableNumber
             // 
@@ -213,6 +222,7 @@
             this.cboTableNumber.Name = "cboTableNumber";
             this.cboTableNumber.Size = new System.Drawing.Size(100, 28);
             this.cboTableNumber.TabIndex = 4;
+            this.cboTableNumber.SelectionChangeCommitted += new System.EventHandler(this.OrderDetails_Changed);
             // 
             // lblCustomerName
             // 
@@ -226,11 +236,13 @@
             // 
             // txtCustomerName
             // 
+            this.txtCustomerName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtCustomerName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustomerName.Location = new System.Drawing.Point(130, 75);
             this.txtCustomerName.Name = "txtCustomerName";
             this.txtCustomerName.Size = new System.Drawing.Size(170, 27);
             this.txtCustomerName.TabIndex = 6;
+            this.txtCustomerName.TextChanged += new System.EventHandler(this.OrderDetails_Changed);
             // 
             // lblSearchMenu
             // 
@@ -249,6 +261,8 @@
             this.txtSearchMenu.Name = "txtSearchMenu";
             this.txtSearchMenu.Size = new System.Drawing.Size(315, 27);
             this.txtSearchMenu.TabIndex = 5;
+            this.txtSearchMenu.TextChanged += new System.EventHandler(this.txtSearchMenu_TextChanged);
+            this.txtSearchMenu.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSearchMenu_KeyDown);
             // 
             // flpCategories
             // 
@@ -257,6 +271,7 @@
             this.flpCategories.Controls.Add(this.btnCategoryDrinks);
             this.flpCategories.Controls.Add(this.btnCategoryDesserts);
             this.flpCategories.Controls.Add(this.btnCategorySnacks);
+            this.flpCategories.AutoScroll = true;
             this.flpCategories.Location = new System.Drawing.Point(20, 257);
             this.flpCategories.Name = "flpCategories";
             this.flpCategories.Size = new System.Drawing.Size(315, 75);
@@ -339,6 +354,7 @@
             // 
             // pnlMenuItems
             // 
+            this.pnlMenuItems.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlMenuItems.BackColor = System.Drawing.Color.White;
             this.pnlMenuItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlMenuItems.Controls.Add(this.dgvMenuItems);
@@ -366,6 +382,7 @@
             this.dgvMenuItems.ColumnHeadersHeight = 36;
             this.dgvMenuItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvMenuItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMenuItemsPhoto,
             this.colMenuItemsItem,
             this.colMenuItemsPrice});
             this.dgvMenuItems.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -378,10 +395,19 @@
             this.dgvMenuItems.ReadOnly = true;
             this.dgvMenuItems.RowHeadersVisible = false;
             this.dgvMenuItems.RowHeadersWidth = 51;
-            this.dgvMenuItems.RowTemplate.Height = 28;
+            this.dgvMenuItems.RowTemplate.Height = 46;
             this.dgvMenuItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvMenuItems.Size = new System.Drawing.Size(313, 294);
             this.dgvMenuItems.TabIndex = 0;
+            this.dgvMenuItems.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMenuItems_CellDoubleClick);
+            // 
+            // colMenuItemsPhoto
+            // 
+            this.colMenuItemsPhoto.FillWeight = 60F;
+            this.colMenuItemsPhoto.HeaderText = "Picture";
+            this.colMenuItemsPhoto.MinimumWidth = 6;
+            this.colMenuItemsPhoto.Name = "colMenuItemsPhoto";
+            this.colMenuItemsPhoto.ReadOnly = true;
             // 
             // colMenuItemsItem
             // 
@@ -401,6 +427,8 @@
             // 
             // grpItemOptions
             // 
+            this.grpItemOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
+            this.grpItemOptions.Controls.Add(this.picSelectedItem);
             this.grpItemOptions.Controls.Add(this.lblSelectedItem);
             this.grpItemOptions.Controls.Add(this.lblQuantity);
             this.grpItemOptions.Controls.Add(this.numQuantity);
@@ -420,8 +448,20 @@
             this.grpItemOptions.TabStop = false;
             this.grpItemOptions.Text = "Item Options";
             // 
+            // picSelectedItem
+            // 
+            this.picSelectedItem.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.picSelectedItem.BackColor = System.Drawing.Color.White;
+            this.picSelectedItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picSelectedItem.Location = new System.Drawing.Point(125, 64);
+            this.picSelectedItem.Name = "picSelectedItem";
+            this.picSelectedItem.Size = new System.Drawing.Size(110, 78);
+            this.picSelectedItem.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picSelectedItem.TabStop = false;
+            // 
             // lblSelectedItem
             // 
+            this.lblSelectedItem.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSelectedItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSelectedItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.lblSelectedItem.Location = new System.Drawing.Point(12, 28);
@@ -475,6 +515,7 @@
             // 
             // cboSize
             // 
+            this.cboSize.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.cboSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboSize.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboSize.FormattingEnabled = true;
@@ -499,6 +540,7 @@
             // 
             // clbModifiers
             // 
+            this.clbModifiers.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.clbModifiers.CheckOnClick = true;
             this.clbModifiers.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.clbModifiers.FormattingEnabled = true;
@@ -508,6 +550,7 @@
             "No Onions",
             "Less Ice",
             "Spicy"});
+            this.clbModifiers.IntegralHeight = false;
             this.clbModifiers.Location = new System.Drawing.Point(15, 202);
             this.clbModifiers.Name = "clbModifiers";
             this.clbModifiers.Size = new System.Drawing.Size(220, 130);
@@ -515,6 +558,7 @@
             // 
             // lblInstructions
             // 
+            this.lblInstructions.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblInstructions.AutoSize = true;
             this.lblInstructions.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInstructions.Location = new System.Drawing.Point(12, 342);
@@ -525,6 +569,7 @@
             // 
             // txtInstructions
             // 
+            this.txtInstructions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtInstructions.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtInstructions.Location = new System.Drawing.Point(15, 362);
             this.txtInstructions.Multiline = true;
@@ -535,6 +580,7 @@
             // 
             // btnAddToCart
             // 
+            this.btnAddToCart.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAddToCart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnAddToCart.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddToCart.FlatAppearance.BorderSize = 0;
@@ -547,9 +593,11 @@
             this.btnAddToCart.TabIndex = 9;
             this.btnAddToCart.Text = "Add to Cart (F8)";
             this.btnAddToCart.UseVisualStyleBackColor = false;
+            this.btnAddToCart.Click += new System.EventHandler(this.btnAddToCart_Click);
             // 
             // btnClearSelection
             // 
+            this.btnClearSelection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClearSelection.BackColor = System.Drawing.Color.White;
             this.btnClearSelection.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClearSelection.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -562,9 +610,11 @@
             this.btnClearSelection.TabIndex = 10;
             this.btnClearSelection.Text = "Clear";
             this.btnClearSelection.UseVisualStyleBackColor = false;
+            this.btnClearSelection.Click += new System.EventHandler(this.btnClearSelection_Click);
             // 
             // pnlCart
             // 
+            this.pnlCart.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlCart.BackColor = System.Drawing.Color.White;
             this.pnlCart.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCart.Controls.Add(this.lblCartTitle);
@@ -575,8 +625,10 @@
             this.pnlCart.Controls.Add(this.lblSubtotalCaption);
             this.pnlCart.Controls.Add(this.lblSubtotal);
             this.pnlCart.Controls.Add(this.lblDiscountCaption);
+            this.pnlCart.Controls.Add(this.lblServiceChargeCaption);
             this.pnlCart.Controls.Add(this.cboDiscount);
             this.pnlCart.Controls.Add(this.lblDiscount);
+            this.pnlCart.Controls.Add(this.lblServiceCharge);
             this.pnlCart.Controls.Add(this.lblTaxCaption);
             this.pnlCart.Controls.Add(this.lblTax);
             this.pnlCart.Controls.Add(this.lblTotalCaption);
@@ -602,6 +654,7 @@
             // 
             // dgvCart
             // 
+            this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCart.AllowUserToAddRows = false;
             this.dgvCart.AllowUserToDeleteRows = false;
             this.dgvCart.AllowUserToResizeRows = false;
@@ -634,7 +687,7 @@
             this.dgvCart.RowHeadersWidth = 51;
             this.dgvCart.RowTemplate.Height = 28;
             this.dgvCart.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCart.Size = new System.Drawing.Size(368, 205);
+            this.dgvCart.Size = new System.Drawing.Size(368, 174);
             this.dgvCart.TabIndex = 1;
             // 
             // colCartItem
@@ -647,7 +700,7 @@
             // 
             // colCartQty
             // 
-            this.colCartQty.FillWeight = 30F;
+            this.colCartQty.FillWeight = 42F;
             this.colCartQty.HeaderText = "Qty";
             this.colCartQty.MinimumWidth = 6;
             this.colCartQty.Name = "colCartQty";
@@ -671,56 +724,63 @@
             // 
             // btnIncreaseQty
             // 
+            this.btnIncreaseQty.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnIncreaseQty.BackColor = System.Drawing.Color.White;
             this.btnIncreaseQty.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnIncreaseQty.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnIncreaseQty.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIncreaseQty.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnIncreaseQty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnIncreaseQty.Location = new System.Drawing.Point(10, 247);
+            this.btnIncreaseQty.Location = new System.Drawing.Point(10, 216);
             this.btnIncreaseQty.Name = "btnIncreaseQty";
             this.btnIncreaseQty.Size = new System.Drawing.Size(40, 30);
             this.btnIncreaseQty.TabIndex = 2;
             this.btnIncreaseQty.Text = "+";
             this.btnIncreaseQty.UseVisualStyleBackColor = false;
             this.toolTipMain.SetToolTip(this.btnIncreaseQty, "Increase quantity");
+            this.btnIncreaseQty.Click += new System.EventHandler(this.btnIncreaseQty_Click);
             // 
             // btnDecreaseQty
             // 
+            this.btnDecreaseQty.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnDecreaseQty.BackColor = System.Drawing.Color.White;
             this.btnDecreaseQty.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDecreaseQty.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnDecreaseQty.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDecreaseQty.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDecreaseQty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnDecreaseQty.Location = new System.Drawing.Point(55, 247);
+            this.btnDecreaseQty.Location = new System.Drawing.Point(55, 216);
             this.btnDecreaseQty.Name = "btnDecreaseQty";
             this.btnDecreaseQty.Size = new System.Drawing.Size(40, 30);
             this.btnDecreaseQty.TabIndex = 3;
             this.btnDecreaseQty.Text = "-";
             this.btnDecreaseQty.UseVisualStyleBackColor = false;
             this.toolTipMain.SetToolTip(this.btnDecreaseQty, "Decrease quantity");
+            this.btnDecreaseQty.Click += new System.EventHandler(this.btnDecreaseQty_Click);
             // 
             // btnRemoveItem
             // 
+            this.btnRemoveItem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnRemoveItem.BackColor = System.Drawing.Color.Firebrick;
             this.btnRemoveItem.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRemoveItem.FlatAppearance.BorderSize = 0;
             this.btnRemoveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRemoveItem.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemoveItem.ForeColor = System.Drawing.Color.White;
-            this.btnRemoveItem.Location = new System.Drawing.Point(100, 247);
+            this.btnRemoveItem.Location = new System.Drawing.Point(100, 216);
             this.btnRemoveItem.Name = "btnRemoveItem";
             this.btnRemoveItem.Size = new System.Drawing.Size(140, 30);
             this.btnRemoveItem.TabIndex = 4;
             this.btnRemoveItem.Text = "Remove Item";
             this.btnRemoveItem.UseVisualStyleBackColor = false;
+            this.btnRemoveItem.Click += new System.EventHandler(this.btnRemoveItem_Click);
             // 
             // lblSubtotalCaption
             // 
+            this.lblSubtotalCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblSubtotalCaption.AutoSize = true;
             this.lblSubtotalCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubtotalCaption.Location = new System.Drawing.Point(10, 290);
+            this.lblSubtotalCaption.Location = new System.Drawing.Point(10, 259);
             this.lblSubtotalCaption.Name = "lblSubtotalCaption";
             this.lblSubtotalCaption.Size = new System.Drawing.Size(74, 18);
             this.lblSubtotalCaption.TabIndex = 5;
@@ -728,8 +788,9 @@
             // 
             // lblSubtotal
             // 
+            this.lblSubtotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSubtotal.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubtotal.Location = new System.Drawing.Point(220, 290);
+            this.lblSubtotal.Location = new System.Drawing.Point(220, 259);
             this.lblSubtotal.Name = "lblSubtotal";
             this.lblSubtotal.Size = new System.Drawing.Size(140, 22);
             this.lblSubtotal.TabIndex = 6;
@@ -738,16 +799,29 @@
             // 
             // lblDiscountCaption
             // 
+            this.lblDiscountCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblDiscountCaption.AutoSize = true;
             this.lblDiscountCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDiscountCaption.Location = new System.Drawing.Point(10, 321);
+            this.lblDiscountCaption.Location = new System.Drawing.Point(10, 290);
             this.lblDiscountCaption.Name = "lblDiscountCaption";
             this.lblDiscountCaption.Size = new System.Drawing.Size(74, 18);
             this.lblDiscountCaption.TabIndex = 7;
             this.lblDiscountCaption.Text = "Discount";
             // 
+            // lblServiceChargeCaption
+            // 
+            this.lblServiceChargeCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblServiceChargeCaption.AutoSize = true;
+            this.lblServiceChargeCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblServiceChargeCaption.Location = new System.Drawing.Point(10, 321);
+            this.lblServiceChargeCaption.Name = "lblServiceChargeCaption";
+            this.lblServiceChargeCaption.Size = new System.Drawing.Size(74, 18);
+            this.lblServiceChargeCaption.TabIndex = 7;
+            this.lblServiceChargeCaption.Text = "Service (0%)";
+            // 
             // cboDiscount
             // 
+            this.cboDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.cboDiscount.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboDiscount.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboDiscount.FormattingEnabled = true;
@@ -756,23 +830,37 @@
             "Senior Citizen",
             "PWD",
             "Promo"});
-            this.cboDiscount.Location = new System.Drawing.Point(90, 317);
+            this.cboDiscount.Location = new System.Drawing.Point(90, 286);
             this.cboDiscount.Name = "cboDiscount";
             this.cboDiscount.Size = new System.Drawing.Size(130, 28);
             this.cboDiscount.TabIndex = 8;
+            this.cboDiscount.SelectionChangeCommitted += new System.EventHandler(this.cboDiscount_SelectionChangeCommitted);
             // 
             // lblDiscount
             // 
+            this.lblDiscount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDiscount.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDiscount.Location = new System.Drawing.Point(230, 321);
+            this.lblDiscount.Location = new System.Drawing.Point(230, 290);
             this.lblDiscount.Name = "lblDiscount";
             this.lblDiscount.Size = new System.Drawing.Size(130, 22);
             this.lblDiscount.TabIndex = 9;
             this.lblDiscount.Text = "- ₱ 0.00";
             this.lblDiscount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // lblServiceCharge
+            // 
+            this.lblServiceCharge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblServiceCharge.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblServiceCharge.Location = new System.Drawing.Point(230, 321);
+            this.lblServiceCharge.Name = "lblServiceCharge";
+            this.lblServiceCharge.Size = new System.Drawing.Size(130, 22);
+            this.lblServiceCharge.TabIndex = 9;
+            this.lblServiceCharge.Text = "₱ 0.00";
+            this.lblServiceCharge.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // lblTaxCaption
             // 
+            this.lblTaxCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblTaxCaption.AutoSize = true;
             this.lblTaxCaption.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTaxCaption.Location = new System.Drawing.Point(10, 352);
@@ -783,6 +871,7 @@
             // 
             // lblTax
             // 
+            this.lblTax.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTax.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTax.Location = new System.Drawing.Point(220, 352);
             this.lblTax.Name = "lblTax";
@@ -793,6 +882,7 @@
             // 
             // lblTotalCaption
             // 
+            this.lblTotalCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblTotalCaption.AutoSize = true;
             this.lblTotalCaption.Font = new System.Drawing.Font("Georgia", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalCaption.Location = new System.Drawing.Point(10, 382);
@@ -803,6 +893,7 @@
             // 
             // lblTotal
             // 
+            this.lblTotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTotal.Font = new System.Drawing.Font("Georgia", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.lblTotal.Location = new System.Drawing.Point(160, 379);
@@ -814,6 +905,7 @@
             // 
             // btnSendToKitchen
             // 
+            this.btnSendToKitchen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSendToKitchen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnSendToKitchen.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSendToKitchen.FlatAppearance.BorderSize = 0;
@@ -826,9 +918,11 @@
             this.btnSendToKitchen.TabIndex = 14;
             this.btnSendToKitchen.Text = "Send to Kitchen (F9)";
             this.btnSendToKitchen.UseVisualStyleBackColor = false;
+            this.btnSendToKitchen.Click += new System.EventHandler(this.btnSendToKitchen_Click);
             // 
             // btnPay
             // 
+            this.btnPay.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnPay.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPay.FlatAppearance.BorderSize = 0;
@@ -845,6 +939,7 @@
             // 
             // btnCancelOrder
             // 
+            this.btnCancelOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnCancelOrder.BackColor = System.Drawing.Color.Firebrick;
             this.btnCancelOrder.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancelOrder.FlatAppearance.BorderSize = 0;
@@ -857,9 +952,11 @@
             this.btnCancelOrder.TabIndex = 16;
             this.btnCancelOrder.Text = "Cancel Order";
             this.btnCancelOrder.UseVisualStyleBackColor = false;
+            this.btnCancelOrder.Click += new System.EventHandler(this.btnCancelOrder_Click);
             // 
             // btnClearOrder
             // 
+            this.btnClearOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnClearOrder.BackColor = System.Drawing.Color.White;
             this.btnClearOrder.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClearOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -872,6 +969,7 @@
             this.btnClearOrder.TabIndex = 17;
             this.btnClearOrder.Text = "New (Ctrl+N)";
             this.btnClearOrder.UseVisualStyleBackColor = false;
+            this.btnClearOrder.Click += new System.EventHandler(this.btnClearOrder_Click);
             // 
             // CashierOrderUC
             // 
@@ -899,6 +997,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenuItems)).EndInit();
             this.grpItemOptions.ResumeLayout(false);
             this.grpItemOptions.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picSelectedItem)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             this.pnlCart.ResumeLayout(false);
             this.pnlCart.PerformLayout();
@@ -931,9 +1030,11 @@
         private System.Windows.Forms.Button btnCategorySnacks;
         private System.Windows.Forms.Panel pnlMenuItems;
         private System.Windows.Forms.DataGridView dgvMenuItems;
+        private System.Windows.Forms.DataGridViewImageColumn colMenuItemsPhoto;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMenuItemsItem;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMenuItemsPrice;
         private System.Windows.Forms.GroupBox grpItemOptions;
+        private System.Windows.Forms.PictureBox picSelectedItem;
         private System.Windows.Forms.Label lblSelectedItem;
         private System.Windows.Forms.Label lblQuantity;
         private System.Windows.Forms.NumericUpDown numQuantity;
@@ -958,8 +1059,10 @@
         private System.Windows.Forms.Label lblSubtotalCaption;
         private System.Windows.Forms.Label lblSubtotal;
         private System.Windows.Forms.Label lblDiscountCaption;
+        private System.Windows.Forms.Label lblServiceChargeCaption;
         private System.Windows.Forms.ComboBox cboDiscount;
         private System.Windows.Forms.Label lblDiscount;
+        private System.Windows.Forms.Label lblServiceCharge;
         private System.Windows.Forms.Label lblTaxCaption;
         private System.Windows.Forms.Label lblTax;
         private System.Windows.Forms.Label lblTotalCaption;

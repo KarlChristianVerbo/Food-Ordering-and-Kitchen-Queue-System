@@ -1,13 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Food_Ordering_and_Kitchen_Queue_System.Models
 {
+    /// <summary>Everything that is printed on a receipt.</summary>
     public class Receipt
     {
-        public int ReceiptId { get; set; }
-        public int OrderId { get; set; }
-        public int PaymentId { get; set; }
         public string ReceiptNumber { get; set; }
         public DateTime IssuedAt { get; set; }
+        public Order Order { get; set; }
+        public Payment Payment { get; set; }
+        public IReadOnlyList<Refund> Refunds { get; set; }
     }
 }

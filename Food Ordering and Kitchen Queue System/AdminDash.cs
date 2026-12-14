@@ -1,20 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using Food_Ordering_and_Kitchen_Queue_System.Models;
+using Food_Ordering_and_Kitchen_Queue_System.Services;
+using Food_Ordering_and_Kitchen_Queue_System.UI;
 
 namespace Food_Ordering_and_Kitchen_Queue_System
 {
-    public partial class AdminDash : Form
+    public partial class AdminDash : DashboardBase
     {
-        public AdminDash()
+        public AdminDash(AppServices services, User currentUser) : base(services, currentUser)
         {
             InitializeComponent();
+            MinimumSize = Size;
+        }
+
+        protected override Panel PageHost => pnlContent;
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            ShowPage(new AdashboardUC());
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -44,22 +49,20 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
         private void btnSignOut_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to sign out?", "Sign Out",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                Close();
-            }
+            SignOut();
         }
 
-        private void ShowPage(UserControl page)
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            while (pnlContent.Controls.Count > 0)
+            switch (keyData)
             {
-                pnlContent.Controls[0].Dispose();
+                case Keys.F1: btnDashboard.PerformClick(); return true;
+                case Keys.F2: btnMenu.PerformClick(); return true;
+                case Keys.F3: btnServiceSettings.PerformClick(); return true;
+                case Keys.F4: btnReports.PerformClick(); return true;
+                case Keys.F5: btnUsers.PerformClick(); return true;
+                default: return base.ProcessCmdKey(ref msg, keyData);
             }
-
-            page.Dock = DockStyle.Fill;
-            pnlContent.Controls.Add(page);
         }
     }
 }

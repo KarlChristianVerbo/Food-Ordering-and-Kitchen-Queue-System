@@ -37,7 +37,9 @@
             this.lblOrderTypeFilter = new System.Windows.Forms.Label();
             this.cboOrderTypeFilter = new System.Windows.Forms.ComboBox();
             this.lblOrderDate = new System.Windows.Forms.Label();
+            this.lblOrderSearch = new System.Windows.Forms.Label();
             this.dtpOrderDate = new System.Windows.Forms.DateTimePicker();
+            this.txtOrderSearch = new System.Windows.Forms.TextBox();
             this.btnRefreshOrders = new System.Windows.Forms.Button();
             this.pnlOrders = new System.Windows.Forms.Panel();
             this.dgvOrders = new System.Windows.Forms.DataGridView();
@@ -49,6 +51,8 @@
             this.colOrdersCreatedBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colOrdersUpdatedBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnEditItems = new System.Windows.Forms.Button();
+            this.btnMarkServed = new System.Windows.Forms.Button();
+            this.btnPayOrder = new System.Windows.Forms.Button();
             this.btnCancelOrder = new System.Windows.Forms.Button();
             this.grpOrderDetails = new System.Windows.Forms.GroupBox();
             this.lblDetailOrderNo = new System.Windows.Forms.Label();
@@ -90,6 +94,7 @@
             // 
             // pnlOrderFilters
             // 
+            this.pnlOrderFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlOrderFilters.BackColor = System.Drawing.Color.White;
             this.pnlOrderFilters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlOrderFilters.Controls.Add(this.lblStatusFilter);
@@ -97,7 +102,9 @@
             this.pnlOrderFilters.Controls.Add(this.lblOrderTypeFilter);
             this.pnlOrderFilters.Controls.Add(this.cboOrderTypeFilter);
             this.pnlOrderFilters.Controls.Add(this.lblOrderDate);
+            this.pnlOrderFilters.Controls.Add(this.lblOrderSearch);
             this.pnlOrderFilters.Controls.Add(this.dtpOrderDate);
+            this.pnlOrderFilters.Controls.Add(this.txtOrderSearch);
             this.pnlOrderFilters.Controls.Add(this.btnRefreshOrders);
             this.pnlOrderFilters.Location = new System.Drawing.Point(30, 85);
             this.pnlOrderFilters.Name = "pnlOrderFilters";
@@ -131,6 +138,7 @@
             this.cboStatusFilter.Name = "cboStatusFilter";
             this.cboStatusFilter.Size = new System.Drawing.Size(180, 28);
             this.cboStatusFilter.TabIndex = 1;
+            this.cboStatusFilter.SelectionChangeCommitted += new System.EventHandler(this.Filter_Changed);
             // 
             // lblOrderTypeFilter
             // 
@@ -156,6 +164,7 @@
             this.cboOrderTypeFilter.Name = "cboOrderTypeFilter";
             this.cboOrderTypeFilter.Size = new System.Drawing.Size(120, 28);
             this.cboOrderTypeFilter.TabIndex = 3;
+            this.cboOrderTypeFilter.SelectionChangeCommitted += new System.EventHandler(this.Filter_Changed);
             // 
             // lblOrderDate
             // 
@@ -167,6 +176,16 @@
             this.lblOrderDate.TabIndex = 4;
             this.lblOrderDate.Text = "Date";
             // 
+            // lblOrderSearch
+            // 
+            this.lblOrderSearch.AutoSize = true;
+            this.lblOrderSearch.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOrderSearch.Location = new System.Drawing.Point(688, 20);
+            this.lblOrderSearch.Name = "lblOrderSearch";
+            this.lblOrderSearch.Size = new System.Drawing.Size(40, 18);
+            this.lblOrderSearch.TabIndex = 4;
+            this.lblOrderSearch.Text = "Find";
+            // 
             // dtpOrderDate
             // 
             this.dtpOrderDate.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -175,9 +194,22 @@
             this.dtpOrderDate.Name = "dtpOrderDate";
             this.dtpOrderDate.Size = new System.Drawing.Size(130, 27);
             this.dtpOrderDate.TabIndex = 5;
+            this.dtpOrderDate.CloseUp += new System.EventHandler(this.Filter_Changed);
+            // 
+            // txtOrderSearch
+            // 
+            this.txtOrderSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtOrderSearch.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtOrderSearch.Location = new System.Drawing.Point(728, 16);
+            this.txtOrderSearch.MaxLength = 100;
+            this.txtOrderSearch.Name = "txtOrderSearch";
+            this.txtOrderSearch.Size = new System.Drawing.Size(84, 27);
+            this.txtOrderSearch.TabIndex = 6;
+            this.txtOrderSearch.TextChanged += new System.EventHandler(this.Filter_Changed);
             // 
             // btnRefreshOrders
             // 
+            this.btnRefreshOrders.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnRefreshOrders.BackColor = System.Drawing.Color.White;
             this.btnRefreshOrders.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRefreshOrders.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
@@ -190,9 +222,11 @@
             this.btnRefreshOrders.TabIndex = 6;
             this.btnRefreshOrders.Text = "Refresh";
             this.btnRefreshOrders.UseVisualStyleBackColor = false;
+            this.btnRefreshOrders.Click += new System.EventHandler(this.Filter_Changed);
             // 
             // pnlOrders
             // 
+            this.pnlOrders.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlOrders.BackColor = System.Drawing.Color.White;
             this.pnlOrders.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlOrders.Controls.Add(this.dgvOrders);
@@ -300,6 +334,7 @@
             // 
             // btnEditItems
             // 
+            this.btnEditItems.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnEditItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnEditItems.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEditItems.FlatAppearance.BorderSize = 0;
@@ -314,8 +349,43 @@
             this.btnEditItems.UseVisualStyleBackColor = false;
             this.btnEditItems.Click += new System.EventHandler(this.btnEditItems_Click);
             // 
+            // btnMarkServed
+            // 
+            this.btnMarkServed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnMarkServed.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnMarkServed.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMarkServed.FlatAppearance.BorderSize = 0;
+            this.btnMarkServed.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMarkServed.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMarkServed.ForeColor = System.Drawing.Color.White;
+            this.btnMarkServed.Location = new System.Drawing.Point(490, 588);
+            this.btnMarkServed.Name = "btnMarkServed";
+            this.btnMarkServed.Size = new System.Drawing.Size(160, 40);
+            this.btnMarkServed.TabIndex = 8;
+            this.btnMarkServed.Text = "Mark Served";
+            this.btnMarkServed.UseVisualStyleBackColor = false;
+            this.btnMarkServed.Click += new System.EventHandler(this.btnMarkServed_Click);
+            // 
+            // btnPayOrder
+            // 
+            this.btnPayOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnPayOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnPayOrder.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPayOrder.FlatAppearance.BorderSize = 0;
+            this.btnPayOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPayOrder.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPayOrder.ForeColor = System.Drawing.Color.White;
+            this.btnPayOrder.Location = new System.Drawing.Point(390, 588);
+            this.btnPayOrder.Name = "btnPayOrder";
+            this.btnPayOrder.Size = new System.Drawing.Size(90, 40);
+            this.btnPayOrder.TabIndex = 7;
+            this.btnPayOrder.Text = "Pay";
+            this.btnPayOrder.UseVisualStyleBackColor = false;
+            this.btnPayOrder.Click += new System.EventHandler(this.btnPayOrder_Click);
+            // 
             // btnCancelOrder
             // 
+            this.btnCancelOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnCancelOrder.BackColor = System.Drawing.Color.Firebrick;
             this.btnCancelOrder.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancelOrder.FlatAppearance.BorderSize = 0;
@@ -328,9 +398,11 @@
             this.btnCancelOrder.TabIndex = 5;
             this.btnCancelOrder.Text = "Cancel Order";
             this.btnCancelOrder.UseVisualStyleBackColor = false;
+            this.btnCancelOrder.Click += new System.EventHandler(this.btnCancelOrder_Click);
             // 
             // grpOrderDetails
             // 
+            this.grpOrderDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.grpOrderDetails.Controls.Add(this.lblDetailOrderNo);
             this.grpOrderDetails.Controls.Add(this.lblDetailStatus);
             this.grpOrderDetails.Controls.Add(this.lblDetailCreatedBy);
@@ -401,6 +473,7 @@
             // 
             // lstDetailItems
             // 
+            this.lstDetailItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lstDetailItems.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstDetailItems.FormattingEnabled = true;
             this.lstDetailItems.IntegralHeight = false;
@@ -411,6 +484,7 @@
             // 
             // lblStatusHistoryCaption
             // 
+            this.lblStatusHistoryCaption.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblStatusHistoryCaption.AutoSize = true;
             this.lblStatusHistoryCaption.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusHistoryCaption.Location = new System.Drawing.Point(14, 292);
@@ -421,6 +495,7 @@
             // 
             // lstStatusHistory
             // 
+            this.lstStatusHistory.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lstStatusHistory.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lstStatusHistory.FormattingEnabled = true;
             this.lstStatusHistory.IntegralHeight = false;
@@ -431,6 +506,7 @@
             // 
             // lblEditRuleHint
             // 
+            this.lblEditRuleHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblEditRuleHint.Font = new System.Drawing.Font("Georgia", 7.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEditRuleHint.ForeColor = System.Drawing.Color.DimGray;
             this.lblEditRuleHint.Location = new System.Drawing.Point(14, 428);
@@ -449,6 +525,8 @@
             this.Controls.Add(this.pnlOrderFilters);
             this.Controls.Add(this.pnlOrders);
             this.Controls.Add(this.btnEditItems);
+            this.Controls.Add(this.btnMarkServed);
+            this.Controls.Add(this.btnPayOrder);
             this.Controls.Add(this.btnCancelOrder);
             this.Controls.Add(this.grpOrderDetails);
             this.Name = "CashierOrdersUC";
@@ -475,7 +553,9 @@
         private System.Windows.Forms.Label lblOrderTypeFilter;
         private System.Windows.Forms.ComboBox cboOrderTypeFilter;
         private System.Windows.Forms.Label lblOrderDate;
+        private System.Windows.Forms.Label lblOrderSearch;
         private System.Windows.Forms.DateTimePicker dtpOrderDate;
+        private System.Windows.Forms.TextBox txtOrderSearch;
         private System.Windows.Forms.Button btnRefreshOrders;
         private System.Windows.Forms.Panel pnlOrders;
         private System.Windows.Forms.DataGridView dgvOrders;
@@ -487,6 +567,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colOrdersCreatedBy;
         private System.Windows.Forms.DataGridViewTextBoxColumn colOrdersUpdatedBy;
         private System.Windows.Forms.Button btnEditItems;
+        private System.Windows.Forms.Button btnMarkServed;
+        private System.Windows.Forms.Button btnPayOrder;
         private System.Windows.Forms.Button btnCancelOrder;
         private System.Windows.Forms.GroupBox grpOrderDetails;
         private System.Windows.Forms.Label lblDetailOrderNo;
