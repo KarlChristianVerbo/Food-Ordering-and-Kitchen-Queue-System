@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Reflection;
 using MySqlConnector;
 
@@ -9,6 +10,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
     {
         private const string ScriptResource = "OrderNamoDB.sql";
         private const string ScriptDatabaseName = "OrderNamoDB";
+        private const string PhotoPrefix = "MenuPhotos/";
 
         private readonly string databaseName;
         private readonly string serverConnectionString;
@@ -31,6 +33,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
                     + "WHERE TABLE_SCHEMA = @Name AND TABLE_NAME = 'ActivityRecords'") > 0)
                 {
                     AddPhotoColumn(connection);
+                    AddStartingPhotos(connection);
                     return;
                 }
 
@@ -39,6 +42,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
                 try
                 {
                     Execute(connection, ReadScript().Replace(ScriptDatabaseName, Quote(databaseName)));
+                    AddStartingPhotos(connection);
                 }
                 catch
                 {
@@ -59,6 +63,39 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
                 + "WHERE TABLE_SCHEMA = @Name AND TABLE_NAME = 'MenuItems' AND COLUMN_NAME = 'Photo'") == 0)
             {
                 Execute(connection, "ALTER TABLE " + Quote(databaseName) + ".MenuItems ADD COLUMN Photo MEDIUMBLOB NULL");
+            }
+        }
+
+        /// <summary>
+        /// Gives the starting menu items their pictures from Database\Photos. The file name is the
+        /// name of the item. Nothing happens when the menu already has a picture.
+        /// </summary>
+        private void AddStartingPhotos(MySqlConnection connection)
+        {
+            string table = Quote(databaseName) + ".MenuItems";
+            if (Count(connection, "SELECT COUNT(*) FROM " + table + " WHERE Photo IS NOT NULL") > 0)
+            {
+                return;
+            }
+
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            foreach (string resource in assembly.GetManifestResourceNames())
+            {
+                if (!resource.StartsWith(PhotoPrefix, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+                using (Stream stream = assembly.GetManifestResourceStream(resource))
+                using (var photo = new MemoryStream())
+                using (var command = new MySqlCommand(
+                    "UPDATE " + table + " SET Photo = @Photo WHERE Name = @ItemName", connection))
+                {
+                    stream.CopyTo(photo);
+                    command.Parameters.AddWithValue("@Photo", photo.ToArray());
+                    command.Parameters.AddWithValue("@ItemName",
+                        Path.GetFileNameWithoutExtension(resource.Substring(PhotoPrefix.Length)));
+                    command.ExecuteNonQuery();
+                }
             }
         }
 

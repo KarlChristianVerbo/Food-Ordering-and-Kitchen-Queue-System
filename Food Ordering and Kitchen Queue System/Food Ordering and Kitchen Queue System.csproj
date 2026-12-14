@@ -221,6 +221,18 @@
       <DependentUpon>AdashboardUC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Database\OrderNamoDB.sql"><LogicalName>OrderNamoDB.sql</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Beef Tapa.jpg"><LogicalName>MenuPhotos/Beef Tapa.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Brewed Coffee.jpg"><LogicalName>MenuPhotos/Brewed Coffee.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Calamansi Juice.jpg"><LogicalName>MenuPhotos/Calamansi Juice.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Cheeseburger.jpg"><LogicalName>MenuPhotos/Cheeseburger.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Chicken Adobo.jpg"><LogicalName>MenuPhotos/Chicken Adobo.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\French Fries.jpg"><LogicalName>MenuPhotos/French Fries.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Fried Chicken.jpg"><LogicalName>MenuPhotos/Fried Chicken.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Halo-Halo.jpg"><LogicalName>MenuPhotos/Halo-Halo.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Iced Tea.jpg"><LogicalName>MenuPhotos/Iced Tea.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Leche Flan.jpg"><LogicalName>MenuPhotos/Leche Flan.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Lumpiang Shanghai.jpg"><LogicalName>MenuPhotos/Lumpiang Shanghai.jpg</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Database\Photos\Pork Sinigang.jpg"><LogicalName>MenuPhotos/Pork Sinigang.jpg</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="AdminDash.resx">
       <DependentUpon>AdminDash.cs</DependentUpon>
     </EmbeddedResource>
