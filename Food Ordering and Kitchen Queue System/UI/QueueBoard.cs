@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Text;
@@ -16,7 +16,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
     /// </summary>
     public class QueueBoard : Control
     {
-        private const int PreparingColumns = 2;
         // Numbers in Segoe UI all have the same height, which is easier to read from far away.
         private const string NumberFont = "Segoe UI";
         private static readonly TimeSpan BlinkTime = TimeSpan.FromSeconds(10);
@@ -26,7 +25,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
 
         private readonly Timer blinkTimer = new Timer { Interval = 500 };
         private readonly Dictionary<int, DateTime> readySince = new Dictionary<int, DateTime>();
-        private List<string> preparing = new List<string>();
+        private List<KeyValuePair<int, string>> preparing = new List<KeyValuePair<int, string>>();
         private List<KeyValuePair<int, string>> serving = new List<KeyValuePair<int, string>>();
         private bool hasShownOrders;
         private bool blinkOn;
@@ -58,24 +57,11 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
         /// <summary>Shows the current orders. Called by the Kitchen window after every refresh.</summary>
         public void ShowOrders(IEnumerable<KitchenTicket> inKitchen, IEnumerable<KitchenTicket> ready)
         {
-            preparing = inKitchen.OrderBy(ticket => ticket.ReceivedAt)
-                .Select(ticket => ShortNumber(ticket.Order)).ToList();
+            List<KitchenTicket> preparingList = inKitchen.OrderBy(ticket => ticket.PreparingAt ?? ticket.ReceivedAt).ToList();
+            preparing = preparingList.Select(ticket => new KeyValuePair<int, string>(ticket.TicketId, ShortNumber(ticket.Order))).ToList();
 
             List<KitchenTicket> readyList = ready.OrderByDescending(ticket => ticket.ReadyAt).ToList();
-            bool hasNewReady = false;
-            foreach (KitchenTicket ticket in readyList)
-            {
-                if (!readySince.ContainsKey(ticket.TicketId))
-                {
-                    // Orders that were already ready when the board opened do not blink.
-                    readySince[ticket.TicketId] = hasShownOrders ? DateTime.Now : DateTime.MinValue;
-                    hasNewReady |= hasShownOrders;
-                }
-            }
-            foreach (int gone in readySince.Keys.Except(readyList.Select(ticket => ticket.TicketId)).ToList())
-            {
-                readySince.Remove(gone);
-            }
+            bool hasNewReady = TrackNewTickets(readyList, readySince);
             serving = readyList.Select(ticket => new KeyValuePair<int, string>(ticket.TicketId, ShortNumber(ticket.Order))).ToList();
 
             if (hasNewReady && PlaySound)
@@ -84,6 +70,29 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
             }
             hasShownOrders = true;
             Invalidate();
+        }
+
+        /// <summary>
+        /// Remembers when each ticket first appeared in a column, so new ones blink.
+        /// Returns true when a ticket is new since the last refresh.
+        /// </summary>
+        private bool TrackNewTickets(List<KitchenTicket> tickets, Dictionary<int, DateTime> since)
+        {
+            bool hasNew = false;
+            foreach (KitchenTicket ticket in tickets)
+            {
+                if (!since.ContainsKey(ticket.TicketId))
+                {
+                    // Orders that were already there when the board opened do not blink.
+                    since[ticket.TicketId] = hasShownOrders ? DateTime.Now : DateTime.MinValue;
+                    hasNew |= hasShownOrders;
+                }
+            }
+            foreach (int gone in since.Keys.Except(tickets.Select(ticket => ticket.TicketId)).ToList())
+            {
+                since.Remove(gone);
+            }
+            return hasNew;
         }
 
         /// <summary>ORD-0005 is shown as 0005, which is easier to read from far away.</summary>
@@ -142,8 +151,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
             }
 
             var body = new Rectangle(0, headerHeight, area.Width, area.Height - headerHeight - footerHeight);
-            DrawPreparing(g, new Rectangle(body.X, body.Y, dividerX, body.Height));
-            DrawServing(g, new Rectangle(dividerX, body.Y, area.Width - dividerX, body.Height));
+            // Both columns are drawn the same way: the first number big, the others below it.
+            DrawNumbers(g, new Rectangle(body.X, body.Y, dividerX, body.Height), preparing, null, Color.Black);
+            DrawNumbers(g, new Rectangle(dividerX, body.Y, area.Width - dividerX, body.Height), serving, readySince, ServingRed);
 
             if (ShowFooter)
             {
@@ -159,68 +169,56 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
             }
         }
 
-        private void DrawPreparing(Graphics g, Rectangle area)
+        /// <summary>
+        /// Draws one column of order numbers. The first one is shown biggest at the top
+        /// (the oldest order in Preparing, the newest ready order in Now Serving);
+        /// the others are listed below it in two columns. When since is given, new numbers blink
+        /// red and gold (only Now Serving does this; Preparing passes null and never blinks).
+        /// </summary>
+        private void DrawNumbers(Graphics g, Rectangle area, List<KeyValuePair<int, string>> numbers, Dictionary<int, DateTime> since, Color numberColor)
         {
-            int rows = Math.Max(1, area.Height / Math.Max(34, area.Height / 7));
-            int capacity = rows * PreparingColumns;
-            int rowHeight = area.Height / rows;
-            int columnWidth = area.Width / PreparingColumns;
-
-            List<string> shown = preparing.Count > capacity ? preparing.Take(capacity - 1).ToList() : preparing;
-            using (var font = new Font(NumberFont, rowHeight * 0.55f, FontStyle.Regular, GraphicsUnit.Pixel))
-            {
-                for (int i = 0; i < shown.Count; i++)
-                {
-                    // Fill down the first column, then the second, like the boards in fast food places.
-                    int column = i / rows;
-                    int row = i % rows;
-                    DrawCentered(g, shown[i], font, Color.FromArgb(40, 40, 40),
-                        new Rectangle(area.X + column * columnWidth, area.Y + row * rowHeight, columnWidth, rowHeight));
-                }
-                if (preparing.Count > capacity)
-                {
-                    int i = capacity - 1;
-                    DrawCentered(g, "+" + (preparing.Count - shown.Count) + " more", font, Color.DimGray,
-                        new Rectangle(area.X + (i / rows) * columnWidth, area.Y + (i % rows) * rowHeight, columnWidth, rowHeight));
-                }
-            }
-        }
-
-        private void DrawServing(Graphics g, Rectangle area)
-        {
-            if (serving.Count == 0)
+            if (numbers.Count == 0)
             {
                 return;
             }
 
-            // The newest ready order is shown biggest at the top; the others are listed below it.
             int topHeight = area.Height * 2 / 5;
             int restRows = Math.Max(1, (area.Height - topHeight) / Math.Max(34, area.Height / 8));
             int restRowHeight = (area.Height - topHeight) / restRows;
             const int columns = 2;
             int capacity = 1 + restRows * columns;
             int columnWidth = area.Width / columns;
+            // When there are too many, the last place says how many more are waiting.
+            int shown = numbers.Count > capacity ? capacity - 1 : numbers.Count;
 
             using (var bigFont = new Font(NumberFont, topHeight * 0.6f, FontStyle.Bold, GraphicsUnit.Pixel))
             using (var smallFont = new Font(NumberFont, restRowHeight * 0.6f, FontStyle.Bold, GraphicsUnit.Pixel))
             {
-                for (int i = 0; i < serving.Count && i < capacity; i++)
+                for (int i = 0; i < shown; i++)
                 {
-                    bool isNew = readySince.TryGetValue(serving[i].Key, out DateTime since)
-                        && DateTime.Now - since < BlinkTime;
-                    Color color = isNew && !blinkOn ? Color.Gold : ServingRed;
+                    bool isNew = since != null && since.TryGetValue(numbers[i].Key, out DateTime firstSeen)
+                        && DateTime.Now - firstSeen < BlinkTime;
+                    Color color = isNew && !blinkOn ? Color.Gold : numberColor;
                     if (i == 0)
                     {
-                        DrawCentered(g, serving[i].Value, bigFont, color, new Rectangle(area.X, area.Y, area.Width, topHeight));
+                        DrawCentered(g, numbers[i].Value, bigFont, color, new Rectangle(area.X, area.Y, area.Width, topHeight));
                         continue;
                     }
-                    int index = i - 1;
-                    int column = index / restRows;
-                    int row = index % restRows;
-                    DrawCentered(g, serving[i].Value, smallFont, color, new Rectangle(
-                        area.X + column * columnWidth, area.Y + topHeight + row * restRowHeight, columnWidth, restRowHeight));
+                    DrawCentered(g, numbers[i].Value, smallFont, color, RestCell(area, i, topHeight, restRows, restRowHeight, columnWidth));
+                }
+                if (numbers.Count > capacity)
+                {
+                    DrawCentered(g, "+" + (numbers.Count - shown) + " more", smallFont, Color.DimGray,
+                        RestCell(area, capacity - 1, topHeight, restRows, restRowHeight, columnWidth));
                 }
             }
+        }
+
+        private static Rectangle RestCell(Rectangle area, int i, int topHeight, int restRows, int restRowHeight, int columnWidth)
+        {
+            int index = i - 1;
+            return new Rectangle(area.X + (index / restRows) * columnWidth,
+                area.Y + topHeight + (index % restRows) * restRowHeight, columnWidth, restRowHeight);
         }
 
         private static void DrawCentered(Graphics g, string text, Font font, Color color, Rectangle bounds)

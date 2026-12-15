@@ -87,7 +87,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             readyOrders.Fill(ready);
             lblReadySection.Text = "READY ORDERS (" + ready.Count + ")";
 
-            queueBoard.ShowOrders(tickets, ready);
+            // The board shows an order under Preparing only after Preparing (F6) is pressed,
+            // and moves it to Now Serving when Ready (F7) is pressed. New and Accepted orders are not shown.
+            queueBoard.ShowOrders(tickets.Where(ticket => ticket.Order.Status == OrderStatus.Preparing), ready);
 
             LoadLookup();
             if (IsShowingHistory)

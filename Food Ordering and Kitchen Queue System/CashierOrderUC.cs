@@ -413,7 +413,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
                 {
                     promoRate = FrmPrompt.AskNumber(FindForm(), "Promo Discount",
                         "Discount in percent (up to " + settings.MaxPromoDiscountRate.ToString("0.##") + "%)",
-                        settings.MaxPromoDiscountRate);
+                        100, 0);
                 }
                 if (promoRate != null)
                 {

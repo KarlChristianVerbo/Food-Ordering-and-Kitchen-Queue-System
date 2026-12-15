@@ -344,7 +344,7 @@ INSERT IGNORE INTO Settings (SettingKey, SettingValue) VALUES
 ('TaxRate', '12'),
 ('ServiceChargeRate', '0'),
 ('SeniorPwdDiscountRate', '20'),
-('MaxPromoDiscountRate', '10'),
+('MaxPromoDiscountRate', '100'),
 ('PricesIncludeTax', 'False'),
 ('LateThresholdMinutes', '15'),
 ('EditAllowedUntil', 'Accepted'),
