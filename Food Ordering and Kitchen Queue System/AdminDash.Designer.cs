@@ -34,11 +34,11 @@
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.lblRole = new System.Windows.Forms.Label();
             this.lblAppName = new System.Windows.Forms.Label();
-            this.btnDashboard = new System.Windows.Forms.Button();
-            this.btnMenu = new System.Windows.Forms.Button();
-            this.btnServiceSettings = new System.Windows.Forms.Button();
-            this.btnReports = new System.Windows.Forms.Button();
-            this.btnUsers = new System.Windows.Forms.Button();
+            this.btnDashboard = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnMenu = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnServiceSettings = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnReports = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnUsers = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
             this.btnSignOut = new System.Windows.Forms.Button();
             this.toolTipMain = new System.Windows.Forms.ToolTip(this.components);
             this.pnlContent.SuspendLayout();
@@ -250,11 +250,11 @@
         private System.Windows.Forms.Panel pnlSidebar;
         private System.Windows.Forms.Label lblRole;
         private System.Windows.Forms.Label lblAppName;
-        private System.Windows.Forms.Button btnDashboard;
-        private System.Windows.Forms.Button btnUsers;
-        private System.Windows.Forms.Button btnMenu;
-        private System.Windows.Forms.Button btnServiceSettings;
-        private System.Windows.Forms.Button btnReports;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnDashboard;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnUsers;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnMenu;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnServiceSettings;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnReports;
         private System.Windows.Forms.Button btnSignOut;
         private System.Windows.Forms.ToolTip toolTipMain;
     }

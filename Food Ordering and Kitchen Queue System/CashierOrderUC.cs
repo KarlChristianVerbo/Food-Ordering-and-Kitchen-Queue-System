@@ -29,7 +29,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             InitializeComponent();
             ResponsiveLayout.ShareWidth(this, grpOrderType, lblSearchMenu, txtSearchMenu, flpCategories, pnlMenuItems,
                 grpItemOptions, pnlCart);
-            ResponsiveLayout.ShareWidth(pnlCart, btnCancelOrder, btnClearOrder);
             GrowPictureWithWindow();
 
             menuItems = new GridBinder<MenuItem>(dgvMenuItems, item => item.MenuItemId,
@@ -93,9 +92,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             switch (keys)
             {
                 case Keys.Control | Keys.F: txtSearchMenu.Focus(); txtSearchMenu.SelectAll(); return true;
-                case Keys.Control | Keys.N: btnClearOrder.PerformClick(); return true;
                 case Keys.F8: btnAddToCart.PerformClick(); return true;
-                case Keys.F9: btnSendToKitchen.PerformClick(); return true;
                 case Keys.F10: btnPay.PerformClick(); return true;
                 default: return false;
             }
@@ -260,7 +257,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
             lblTitle.Text = order.IsSaved ? "Edit Order" : "New Order";
             lblOrderNumber.Text = "Order #: " + (order.IsSaved ? order.OrderNumber : "NEW");
-            btnSendToKitchen.Text = order.IsSaved ? "Save Changes (F9)" : "Send to Kitchen (F9)";
             cboTableNumber.Enabled = order.Type == OrderType.DineIn;
 
             isShowingOrder = false;
@@ -304,24 +300,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             txtSearchMenu.Focus();
         }
 
-        private void btnSendToKitchen_Click(object sender, EventArgs e)
-        {
-            Run(() =>
-            {
-                ReadOrderDetails();
-                if (!ConfirmTable())
-                {
-                    return;
-                }
-
-                bool wasSaved = order.IsSaved;
-                SaveOrder();
-                Ui.ShowInfo(FindForm(), "Order " + order.OrderNumber
-                    + (wasSaved ? " was updated." : " was sent to the kitchen.") + "\nTotal: " + Money.Format(order.Totals.Total));
-                StartNewOrder();
-            });
-        }
-
         private void btnPay_Click(object sender, EventArgs e)
         {
             Run(() =>
@@ -331,20 +309,24 @@ namespace Food_Ordering_and_Kitchen_Queue_System
                 {
                     return;
                 }
-
-                // The order is sent to the kitchen when the payment is confirmed.
-                using (var paymentForm = new FrmPayment(Services, CurrentUser, order, SaveOrder))
-                {
-                    if (paymentForm.ShowDialog(FindForm()) == DialogResult.OK)
-                    {
-                        StartNewOrder();
-                    }
-                    else if (order.IsSaved && !hasUnsavedChanges)
-                    {
-                        ShowOrder(Services.Orders.GetOrder(order.OrderId));
-                    }
-                }
+                ShowPayment();
             });
+        }
+
+        /// <summary>Opens the payment window. The order is sent to the kitchen when the payment is confirmed.</summary>
+        private void ShowPayment()
+        {
+            using (var paymentForm = new FrmPayment(Services, CurrentUser, order, SaveOrder))
+            {
+                if (paymentForm.ShowDialog(FindForm()) == DialogResult.OK)
+                {
+                    StartNewOrder();
+                }
+                else if (order.IsSaved && !hasUnsavedChanges)
+                {
+                    ShowOrder(Services.Orders.GetOrder(order.OrderId));
+                }
+            }
         }
 
         private void btnCancelOrder_Click(object sender, EventArgs e)
@@ -359,14 +341,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
                     StartNewOrder();
                 }
             });
-        }
-
-        private void btnClearOrder_Click(object sender, EventArgs e)
-        {
-            if (CanLeave())
-            {
-                Run(StartNewOrder);
-            }
         }
 
         private void btnAddToCart_Click(object sender, EventArgs e)

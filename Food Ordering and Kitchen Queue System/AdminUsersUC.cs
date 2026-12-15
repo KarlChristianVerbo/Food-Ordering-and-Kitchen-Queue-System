@@ -17,7 +17,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
             users = new GridBinder<User>(dgvUsers, user => user.UserId, user => new object[]
             {
-                user.UserId, user.FullName, user.Username, user.Role.ToDisplay(), user.IsActive ? "Active" : "Inactive",
+                user.UserId, user.ListName, user.Username, user.Role.ToDisplay(), user.IsActive ? "Active" : "Inactive",
                 user.DateCreated.ToString("MM/dd/yyyy")
             })
             {
@@ -41,10 +41,13 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         private void ShowUser()
         {
             User user = users.Selected;
-            txtFullName.Text = user?.FullName;
+            txtFirstName.Text = user?.FirstName;
+            txtLastName.Text = user?.LastName;
+            txtMiddleName.Text = user?.MiddleName;
             txtUsername.Text = user?.Username;
             txtPassword.Clear();
             txtConfirmPassword.Clear();
+            chkShowPassword.Checked = false;
             Ui.SetValue(cboRole, user == null ? UserRole.Cashier : user.Role);
             chkActive.Checked = user == null || user.IsActive;
 
@@ -64,7 +67,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System
 
             User user = User.Create(Ui.GetValue<UserRole>(cboRole));
             user.UserId = users.Selected?.UserId ?? 0;
-            user.FullName = txtFullName.Text;
+            user.FirstName = txtFirstName.Text;
+            user.LastName = txtLastName.Text;
+            user.MiddleName = txtMiddleName.Text;
             user.Username = txtUsername.Text;
             user.IsActive = chkActive.Checked;
             return user;
@@ -115,7 +120,15 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             users.ClearSelection();
             ShowUser();
-            txtFullName.Focus();
+            txtFirstName.Focus();
+        }
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            // Lets the admin see what was typed, to check that both passwords are right.
+            bool hide = !chkShowPassword.Checked;
+            txtPassword.UseSystemPasswordChar = hide;
+            txtConfirmPassword.UseSystemPasswordChar = hide;
         }
 
         private void Filter_Changed(object sender, EventArgs e)

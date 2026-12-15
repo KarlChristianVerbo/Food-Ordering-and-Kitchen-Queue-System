@@ -33,6 +33,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
                     + "WHERE TABLE_SCHEMA = @Name AND TABLE_NAME = 'ActivityRecords'") > 0)
                 {
                     AddPhotoColumn(connection);
+                    AddNameColumns(connection);
                     AddStartingPhotos(connection);
                     return;
                 }
@@ -64,6 +65,31 @@ namespace Food_Ordering_and_Kitchen_Queue_System.DBContext
             {
                 Execute(connection, "ALTER TABLE " + Quote(databaseName) + ".MenuItems ADD COLUMN Photo MEDIUMBLOB NULL");
             }
+        }
+
+        /// <summary>
+        /// Databases made before users had separate name parts only have FullName. This adds
+        /// FirstName, MiddleName and LastName, and fills them from FullName: the first word
+        /// becomes the first name and the rest the last name. The admin can correct them later.
+        /// </summary>
+        private void AddNameColumns(MySqlConnection connection)
+        {
+            if (Count(connection, "SELECT COUNT(*) FROM information_schema.COLUMNS "
+                + "WHERE TABLE_SCHEMA = @Name AND TABLE_NAME = 'Users' AND COLUMN_NAME = 'FirstName'") > 0)
+            {
+                return;
+            }
+
+            string table = Quote(databaseName) + ".Users";
+            Execute(connection, "ALTER TABLE " + table
+                + " ADD COLUMN FirstName VARCHAR(50) NOT NULL DEFAULT '' AFTER UserId,"
+                + " ADD COLUMN MiddleName VARCHAR(50) NULL AFTER FirstName,"
+                + " ADD COLUMN LastName VARCHAR(50) NOT NULL DEFAULT '' AFTER MiddleName,"
+                + " MODIFY COLUMN FullName VARCHAR(160) NOT NULL");
+            Execute(connection, "UPDATE " + table + " SET"
+                + " FirstName = LEFT(SUBSTRING_INDEX(TRIM(FullName), ' ', 1), 50),"
+                + " LastName = IF(LOCATE(' ', TRIM(FullName)) = 0, '',"
+                + "     LEFT(TRIM(SUBSTRING(TRIM(FullName), LOCATE(' ', TRIM(FullName)) + 1)), 50))");
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Food_Ordering_and_Kitchen_Queue_System.Models;
 using Food_Ordering_and_Kitchen_Queue_System.Services;
@@ -13,6 +14,10 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
         private readonly Timer refreshTimer = new Timer { Interval = RefreshMilliseconds };
         private string normalTitle;
         private PageBase currentPage;
+        private Button[] navButtons = new Button[0];
+
+        private static readonly Color ActiveNavBackColor = Color.FromArgb(0, 128, 0);
+        private static readonly Color NavHoverBackColor = Color.FromArgb(0, 96, 0);
 
         /// <summary>Needed by the Visual Studio designer.</summary>
         public DashboardBase()
@@ -62,12 +67,44 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
             base.Dispose(disposing);
         }
 
-        protected void ShowPage(PageBase page)
+        /// <summary>The sidebar buttons that switch pages. The one for the page shown is highlighted.</summary>
+        protected void SetNavButtons(params Button[] buttons)
+        {
+            navButtons = buttons ?? new Button[0];
+        }
+
+        /// <summary>Shows the page and highlights its sidebar button.</summary>
+        protected void ShowPage(PageBase page, Button navButton)
+        {
+            if (ShowPage(page))
+            {
+                SetActiveNav(navButton);
+            }
+        }
+
+        private void SetActiveNav(Button active)
+        {
+            foreach (Button button in navButtons)
+            {
+                bool isActive = button == active;
+                Color backColor = isActive ? ActiveNavBackColor : button.Parent.BackColor;
+                button.BackColor = backColor;
+                button.ForeColor = isActive ? Color.White : Color.Gainsboro;
+                button.FlatAppearance.MouseOverBackColor = isActive ? ActiveNavBackColor : NavHoverBackColor;
+                button.FlatAppearance.MouseDownBackColor = isActive ? ActiveNavBackColor : NavHoverBackColor;
+                // A flat button that has focus draws a border; make it invisible so
+                // only the highlighted page button stands out.
+                button.FlatAppearance.BorderColor = backColor;
+            }
+        }
+
+        /// <summary>Shows the page. Returns false if the current page did not allow leaving.</summary>
+        protected bool ShowPage(PageBase page)
         {
             if (currentPage != null && !currentPage.CanLeave())
             {
                 page.Dispose();
-                return;
+                return false;
             }
 
             while (PageHost.Controls.Count > 0)
@@ -80,6 +117,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
             page.Dock = DockStyle.Fill;
             PageHost.Controls.Add(page);
             Ui.Run(this, page.LoadPage);
+            return true;
         }
 
         protected void SignOut()

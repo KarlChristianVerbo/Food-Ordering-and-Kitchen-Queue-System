@@ -32,8 +32,12 @@
             this.lblWelcome = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.grpUserDetails = new System.Windows.Forms.GroupBox();
-            this.lblFullName = new System.Windows.Forms.Label();
-            this.txtFullName = new System.Windows.Forms.TextBox();
+            this.lblFirstName = new System.Windows.Forms.Label();
+            this.txtFirstName = new System.Windows.Forms.TextBox();
+            this.lblLastName = new System.Windows.Forms.Label();
+            this.txtLastName = new System.Windows.Forms.TextBox();
+            this.lblMiddleName = new System.Windows.Forms.Label();
+            this.txtMiddleName = new System.Windows.Forms.TextBox();
             this.lblUsername = new System.Windows.Forms.Label();
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
@@ -43,6 +47,7 @@
             this.lblRole = new System.Windows.Forms.Label();
             this.cboRole = new System.Windows.Forms.ComboBox();
             this.chkActive = new System.Windows.Forms.CheckBox();
+            this.chkShowPassword = new System.Windows.Forms.CheckBox();
             this.btnAddUser = new System.Windows.Forms.Button();
             this.btnUpdateUser = new System.Windows.Forms.Button();
             this.btnDeactivateUser = new System.Windows.Forms.Button();
@@ -88,14 +93,19 @@
             // grpUserDetails
             // 
             this.grpUserDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
-            this.grpUserDetails.Controls.Add(this.lblFullName);
-            this.grpUserDetails.Controls.Add(this.txtFullName);
+            this.grpUserDetails.Controls.Add(this.lblFirstName);
+            this.grpUserDetails.Controls.Add(this.txtFirstName);
+            this.grpUserDetails.Controls.Add(this.lblLastName);
+            this.grpUserDetails.Controls.Add(this.txtLastName);
+            this.grpUserDetails.Controls.Add(this.lblMiddleName);
+            this.grpUserDetails.Controls.Add(this.txtMiddleName);
             this.grpUserDetails.Controls.Add(this.lblUsername);
             this.grpUserDetails.Controls.Add(this.txtUsername);
             this.grpUserDetails.Controls.Add(this.lblPassword);
             this.grpUserDetails.Controls.Add(this.txtPassword);
             this.grpUserDetails.Controls.Add(this.lblConfirmPassword);
             this.grpUserDetails.Controls.Add(this.txtConfirmPassword);
+            this.grpUserDetails.Controls.Add(this.chkShowPassword);
             this.grpUserDetails.Controls.Add(this.lblRole);
             this.grpUserDetails.Controls.Add(this.cboRole);
             this.grpUserDetails.Controls.Add(this.chkActive);
@@ -111,88 +121,143 @@
             this.grpUserDetails.TabStop = false;
             this.grpUserDetails.Text = "User Account";
             // 
-            // lblFullName
-            // 
-            this.lblFullName.AutoSize = true;
-            this.lblFullName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFullName.Location = new System.Drawing.Point(12, 25);
-            this.lblFullName.Name = "lblFullName";
-            this.lblFullName.Size = new System.Drawing.Size(83, 18);
-            this.lblFullName.TabIndex = 0;
-            this.lblFullName.Text = "Full Name";
-            // 
-            // txtFullName
-            // 
-            this.txtFullName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFullName.Location = new System.Drawing.Point(15, 45);
-            this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(290, 27);
-            this.txtFullName.TabIndex = 1;
+            // lblFirstName
+            //
+            this.lblFirstName.AutoSize = true;
+            this.lblFirstName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFirstName.Location = new System.Drawing.Point(12, 25);
+            this.lblFirstName.Name = "lblFirstName";
+            this.lblFirstName.Size = new System.Drawing.Size(83, 18);
+            this.lblFirstName.TabIndex = 0;
+            this.lblFirstName.Text = "First Name";
+            //
+            // txtFirstName
+            //
+            this.txtFirstName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFirstName.Location = new System.Drawing.Point(15, 45);
+            this.txtFirstName.MaxLength = 50;
+            this.txtFirstName.Name = "txtFirstName";
+            this.txtFirstName.Size = new System.Drawing.Size(142, 27);
+            this.txtFirstName.TabIndex = 1;
+            //
+            // lblLastName
+            //
+            this.lblLastName.AutoSize = true;
+            this.lblLastName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLastName.Location = new System.Drawing.Point(160, 25);
+            this.lblLastName.Name = "lblLastName";
+            this.lblLastName.Size = new System.Drawing.Size(83, 18);
+            this.lblLastName.TabIndex = 0;
+            this.lblLastName.Text = "Last Name";
+            //
+            // txtLastName
+            //
+            this.txtLastName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLastName.Location = new System.Drawing.Point(163, 45);
+            this.txtLastName.MaxLength = 50;
+            this.txtLastName.Name = "txtLastName";
+            this.txtLastName.Size = new System.Drawing.Size(142, 27);
+            this.txtLastName.TabIndex = 2;
+            //
+            // lblMiddleName
+            //
+            this.lblMiddleName.AutoSize = true;
+            this.lblMiddleName.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMiddleName.Location = new System.Drawing.Point(12, 83);
+            this.lblMiddleName.Name = "lblMiddleName";
+            this.lblMiddleName.Size = new System.Drawing.Size(180, 18);
+            this.lblMiddleName.TabIndex = 0;
+            this.lblMiddleName.Text = "Middle Name (optional)";
+            //
+            // txtMiddleName
+            //
+            this.txtMiddleName.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMiddleName.Location = new System.Drawing.Point(15, 103);
+            this.txtMiddleName.MaxLength = 50;
+            this.txtMiddleName.Name = "txtMiddleName";
+            this.txtMiddleName.Size = new System.Drawing.Size(290, 27);
+            this.txtMiddleName.TabIndex = 3;
             // 
             // lblUsername
             // 
             this.lblUsername.AutoSize = true;
             this.lblUsername.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUsername.Location = new System.Drawing.Point(12, 83);
+            this.lblUsername.Location = new System.Drawing.Point(12, 141);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(74, 18);
-            this.lblUsername.TabIndex = 2;
+            this.lblUsername.TabIndex = 4;
             this.lblUsername.Text = "Username";
             // 
             // txtUsername
             // 
             this.txtUsername.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUsername.Location = new System.Drawing.Point(15, 103);
+            this.txtUsername.Location = new System.Drawing.Point(15, 161);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(290, 27);
-            this.txtUsername.TabIndex = 3;
+            this.txtUsername.TabIndex = 5;
             // 
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPassword.Location = new System.Drawing.Point(12, 141);
+            this.lblPassword.Location = new System.Drawing.Point(12, 199);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(74, 18);
-            this.lblPassword.TabIndex = 4;
+            this.lblPassword.TabIndex = 6;
             this.lblPassword.Text = "Password";
             // 
             // txtPassword
             // 
             this.txtPassword.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.Location = new System.Drawing.Point(15, 161);
+            this.txtPassword.Location = new System.Drawing.Point(15, 219);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(290, 27);
-            this.txtPassword.TabIndex = 5;
+            this.txtPassword.TabIndex = 7;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
             // lblConfirmPassword
             // 
             this.lblConfirmPassword.AutoSize = true;
             this.lblConfirmPassword.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblConfirmPassword.Location = new System.Drawing.Point(12, 199);
+            this.lblConfirmPassword.Location = new System.Drawing.Point(12, 257);
             this.lblConfirmPassword.Name = "lblConfirmPassword";
             this.lblConfirmPassword.Size = new System.Drawing.Size(143, 18);
-            this.lblConfirmPassword.TabIndex = 6;
+            this.lblConfirmPassword.TabIndex = 8;
             this.lblConfirmPassword.Text = "Confirm Password";
             // 
             // txtConfirmPassword
             // 
             this.txtConfirmPassword.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtConfirmPassword.Location = new System.Drawing.Point(15, 219);
+            this.txtConfirmPassword.Location = new System.Drawing.Point(15, 277);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.Size = new System.Drawing.Size(290, 27);
-            this.txtConfirmPassword.TabIndex = 7;
+            this.txtConfirmPassword.TabIndex = 9;
             this.txtConfirmPassword.UseSystemPasswordChar = true;
-            // 
+            //
+            // chkShowPassword
+            //
+            this.chkShowPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkShowPassword.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.chkShowPassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.chkShowPassword.Font = new System.Drawing.Font("Georgia", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkShowPassword.ForeColor = System.Drawing.Color.DimGray;
+            this.chkShowPassword.Location = new System.Drawing.Point(175, 254);
+            this.chkShowPassword.Name = "chkShowPassword";
+            this.chkShowPassword.Size = new System.Drawing.Size(130, 22);
+            this.chkShowPassword.TabIndex = 10;
+            this.chkShowPassword.Text = "Show password";
+            this.chkShowPassword.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.chkShowPassword.UseVisualStyleBackColor = true;
+            this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
+            //
             // lblRole
             // 
             this.lblRole.AutoSize = true;
             this.lblRole.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRole.Location = new System.Drawing.Point(12, 257);
+            this.lblRole.Location = new System.Drawing.Point(12, 315);
             this.lblRole.Name = "lblRole";
             this.lblRole.Size = new System.Drawing.Size(40, 18);
-            this.lblRole.TabIndex = 8;
+            this.lblRole.TabIndex = 11;
             this.lblRole.Text = "Role";
             // 
             // cboRole
@@ -204,10 +269,10 @@
             "Admin / Manager",
             "Cashier / Order Staff",
             "Kitchen Staff"});
-            this.cboRole.Location = new System.Drawing.Point(15, 277);
+            this.cboRole.Location = new System.Drawing.Point(15, 335);
             this.cboRole.Name = "cboRole";
             this.cboRole.Size = new System.Drawing.Size(290, 28);
-            this.cboRole.TabIndex = 9;
+            this.cboRole.TabIndex = 12;
             // 
             // chkActive
             // 
@@ -215,10 +280,10 @@
             this.chkActive.Checked = true;
             this.chkActive.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkActive.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkActive.Location = new System.Drawing.Point(15, 320);
+            this.chkActive.Location = new System.Drawing.Point(15, 376);
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(169, 22);
-            this.chkActive.TabIndex = 10;
+            this.chkActive.TabIndex = 13;
             this.chkActive.Text = "Account is active";
             this.chkActive.UseVisualStyleBackColor = true;
             // 
@@ -230,10 +295,10 @@
             this.btnAddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddUser.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddUser.ForeColor = System.Drawing.Color.White;
-            this.btnAddUser.Location = new System.Drawing.Point(15, 380);
+            this.btnAddUser.Location = new System.Drawing.Point(15, 408);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(290, 38);
-            this.btnAddUser.TabIndex = 11;
+            this.btnAddUser.TabIndex = 14;
             this.btnAddUser.Text = "Add User";
             this.btnAddUser.UseVisualStyleBackColor = false;
             this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
@@ -246,10 +311,10 @@
             this.btnUpdateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdateUser.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpdateUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnUpdateUser.Location = new System.Drawing.Point(15, 425);
+            this.btnUpdateUser.Location = new System.Drawing.Point(15, 452);
             this.btnUpdateUser.Name = "btnUpdateUser";
             this.btnUpdateUser.Size = new System.Drawing.Size(142, 38);
-            this.btnUpdateUser.TabIndex = 12;
+            this.btnUpdateUser.TabIndex = 15;
             this.btnUpdateUser.Text = "Update";
             this.btnUpdateUser.UseVisualStyleBackColor = false;
             this.btnUpdateUser.Click += new System.EventHandler(this.btnUpdateUser_Click);
@@ -262,10 +327,10 @@
             this.btnDeactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeactivateUser.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeactivateUser.ForeColor = System.Drawing.Color.White;
-            this.btnDeactivateUser.Location = new System.Drawing.Point(163, 425);
+            this.btnDeactivateUser.Location = new System.Drawing.Point(163, 452);
             this.btnDeactivateUser.Name = "btnDeactivateUser";
             this.btnDeactivateUser.Size = new System.Drawing.Size(142, 38);
-            this.btnDeactivateUser.TabIndex = 13;
+            this.btnDeactivateUser.TabIndex = 16;
             this.btnDeactivateUser.Text = "Deactivate";
             this.btnDeactivateUser.UseVisualStyleBackColor = false;
             this.btnDeactivateUser.Click += new System.EventHandler(this.btnDeactivateUser_Click);
@@ -278,10 +343,10 @@
             this.btnClearUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClearUser.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClearUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnClearUser.Location = new System.Drawing.Point(15, 470);
+            this.btnClearUser.Location = new System.Drawing.Point(15, 496);
             this.btnClearUser.Name = "btnClearUser";
             this.btnClearUser.Size = new System.Drawing.Size(290, 34);
-            this.btnClearUser.TabIndex = 14;
+            this.btnClearUser.TabIndex = 17;
             this.btnClearUser.Text = "Clear";
             this.btnClearUser.UseVisualStyleBackColor = false;
             this.btnClearUser.Click += new System.EventHandler(this.btnClearUser_Click);
@@ -385,7 +450,7 @@
             // colUsersFullName
             // 
             this.colUsersFullName.FillWeight = 130F;
-            this.colUsersFullName.HeaderText = "Full Name";
+            this.colUsersFullName.HeaderText = "Name";
             this.colUsersFullName.MinimumWidth = 6;
             this.colUsersFullName.Name = "colUsersFullName";
             this.colUsersFullName.ReadOnly = true;
@@ -451,8 +516,12 @@
         private System.Windows.Forms.Label lblWelcome;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.GroupBox grpUserDetails;
-        private System.Windows.Forms.Label lblFullName;
-        private System.Windows.Forms.TextBox txtFullName;
+        private System.Windows.Forms.Label lblFirstName;
+        private System.Windows.Forms.Label lblLastName;
+        private System.Windows.Forms.Label lblMiddleName;
+        private System.Windows.Forms.TextBox txtFirstName;
+        private System.Windows.Forms.TextBox txtLastName;
+        private System.Windows.Forms.TextBox txtMiddleName;
         private System.Windows.Forms.Label lblUsername;
         private System.Windows.Forms.TextBox txtUsername;
         private System.Windows.Forms.Label lblPassword;
@@ -462,6 +531,7 @@
         private System.Windows.Forms.Label lblRole;
         private System.Windows.Forms.ComboBox cboRole;
         private System.Windows.Forms.CheckBox chkActive;
+        private System.Windows.Forms.CheckBox chkShowPassword;
         private System.Windows.Forms.Button btnAddUser;
         private System.Windows.Forms.Button btnUpdateUser;
         private System.Windows.Forms.Button btnDeactivateUser;
