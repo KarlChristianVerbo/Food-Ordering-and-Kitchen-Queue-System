@@ -12,8 +12,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
     public class UserManager : IUserManager
     {
         private const int MinPasswordLength = 6;
+        private const int MaxNameLength = 50;
         private const string SelectUsers =
-            "SELECT UserId, FullName, Username, PasswordHash, Role, IsActive, DateCreated FROM Users ";
+            "SELECT UserId, FirstName, MiddleName, LastName, Username, PasswordHash, Role, IsActive, DateCreated FROM Users ";
 
         private readonly IDatabase database;
         private readonly IActivityLogger logger;
@@ -48,7 +49,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
             return database.Query(
                 SelectUsers + @"WHERE (@Search = '' OR LOCATE(@Search, FullName) > 0 OR LOCATE(@Search, Username) > 0)
                                   AND (@Role IS NULL OR Role = @Role)
-                                ORDER BY UserId",
+                                ORDER BY LastName, FirstName, UserId",
                 MapUser,
                 new { Search = (search ?? string.Empty).Trim(), Role = role });
         }
@@ -62,10 +63,13 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
             database.InTransaction(session =>
             {
                 session.Execute(
-                    @"INSERT INTO Users (FullName, Username, PasswordHash, Role, IsActive, DateCreated)
-                      VALUES (@FullName, @Username, @PasswordHash, @Role, @IsActive, @Now)",
+                    @"INSERT INTO Users (FirstName, MiddleName, LastName, FullName, Username, PasswordHash, Role, IsActive, DateCreated)
+                      VALUES (@FirstName, @MiddleName, @LastName, @FullName, @Username, @PasswordHash, @Role, @IsActive, @Now)",
                     new
                     {
+                        newUser.FirstName,
+                        newUser.MiddleName,
+                        newUser.LastName,
                         newUser.FullName,
                         newUser.Username,
                         PasswordHash = passwordHasher.Hash(password),
@@ -97,12 +101,16 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
             {
                 session.Execute(
                     @"UPDATE Users
-                      SET FullName = @FullName, Username = @Username, Role = @Role, IsActive = @IsActive,
+                      SET FirstName = @FirstName, MiddleName = @MiddleName, LastName = @LastName,
+                          FullName = @FullName, Username = @Username, Role = @Role, IsActive = @IsActive,
                           PasswordHash = IFNULL(@PasswordHash, PasswordHash)
                       WHERE UserId = @UserId",
                     new
                     {
                         changedUser.UserId,
+                        changedUser.FirstName,
+                        changedUser.MiddleName,
+                        changedUser.LastName,
                         changedUser.FullName,
                         changedUser.Username,
                         changedUser.Role,
@@ -150,7 +158,10 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
 
         private void Validate(User user)
         {
-            user.FullName = InputValidator.RequireText(user.FullName, "The full name", 100);
+            user.FirstName = InputValidator.RequireText(user.FirstName, "The first name", MaxNameLength);
+            user.LastName = InputValidator.RequireText(user.LastName, "The last name", MaxNameLength);
+            string middleName = InputValidator.LimitText(user.MiddleName, "The middle name", MaxNameLength);
+            user.MiddleName = middleName.Length == 0 ? null : middleName;
             user.Username = InputValidator.RequireText(user.Username, "The username", 50);
 
             int sameUsername = database.Scalar<int>(
@@ -174,7 +185,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Services
         {
             User user = User.Create(row.Get<UserRole>("Role"));
             user.UserId = row.Get<int>("UserId");
-            user.FullName = row.Get<string>("FullName");
+            user.FirstName = row.Get<string>("FirstName");
+            user.MiddleName = row.Get<string>("MiddleName");
+            user.LastName = row.Get<string>("LastName");
             user.Username = row.Get<string>("Username");
             user.PasswordHash = row.Get<string>("PasswordHash");
             user.IsActive = row.Get<bool>("IsActive");

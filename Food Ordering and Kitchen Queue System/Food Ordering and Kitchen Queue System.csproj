@@ -117,6 +117,8 @@
     <Compile Include="UI\ColumnFitter.cs" />
     <Compile Include="UI\VisualStyle.cs" />
     <Compile Include="UI\DashboardBase.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="UI\QueueBoard.cs"><SubType>Component</SubType></Compile>
+    <Compile Include="UI\NavButton.cs"><SubType>Component</SubType></Compile>
     <Compile Include="UI\FrmPrompt.cs"><SubType>Form</SubType></Compile>
     <Compile Include="UI\FrmUnpaidOrders.cs"><SubType>Form</SubType></Compile>
     <Compile Include="UI\GridBinder.cs" />
@@ -208,6 +210,12 @@
     </Compile>
     <Compile Include="FrmReceiptPreview.Designer.cs">
       <DependentUpon>FrmReceiptPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KitchenHistoryUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="KitchenHistoryUC.Designer.cs">
+      <DependentUpon>KitchenHistoryUC.cs</DependentUpon>
     </Compile>
     <Compile Include="KitchenDash.cs">
       <SubType>Form</SubType>

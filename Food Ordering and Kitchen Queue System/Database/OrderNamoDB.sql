@@ -16,7 +16,10 @@ USE OrderNamoDB;
 CREATE TABLE IF NOT EXISTS Users
 (
     UserId        INT          NOT NULL AUTO_INCREMENT,
-    FullName      VARCHAR(100) NOT NULL,
+    FirstName     VARCHAR(50)  NOT NULL,
+    MiddleName    VARCHAR(50)  NULL,
+    LastName      VARCHAR(50)  NOT NULL,
+    FullName      VARCHAR(160) NOT NULL,  -- First Middle Last, kept by the app for reports
     Username      VARCHAR(50)  NOT NULL,
     PasswordHash  VARCHAR(200) NOT NULL,
     Role          VARCHAR(20)  NOT NULL,
@@ -295,10 +298,10 @@ FROM Payments p;
 
 /* ---------- Starting data ---------- */
 -- IGNORE skips the rows that are already there.
-INSERT IGNORE INTO Users (UserId, FullName, Username, PasswordHash, Role) VALUES
-(1, 'System Admin',  'admin',   '100000.8p6dNqF/XJXIouwOEQ/sug==.u5R7n3txV+fNuGwt9jnxjBYqVpHJCWmxu+4KLzh3pWU=', 'Admin'),
-(2, 'Main Cashier',  'cashier', '100000.RxAxC+NU8qCZJLaFMFxoQw==.xqw6D3dW3nXeJnwcQIiW86lQRluezSUTHODbQk9lbW4=', 'Cashier'),
-(3, 'Kitchen Staff', 'kitchen', '100000.xuVQbxztBWXh5Rn0ajaVZA==.K7LZ83F7Q+IXPupNBkUNZ7RJ50W7lm0Fu8KpvnaicI4=', 'KitchenStaff');
+INSERT IGNORE INTO Users (UserId, FirstName, LastName, FullName, Username, PasswordHash, Role) VALUES
+(1, 'System',  'Admin',   'System Admin',  'admin',   '100000.8p6dNqF/XJXIouwOEQ/sug==.u5R7n3txV+fNuGwt9jnxjBYqVpHJCWmxu+4KLzh3pWU=', 'Admin'),
+(2, 'Main',    'Cashier', 'Main Cashier',  'cashier', '100000.RxAxC+NU8qCZJLaFMFxoQw==.xqw6D3dW3nXeJnwcQIiW86lQRluezSUTHODbQk9lbW4=', 'Cashier'),
+(3, 'Kitchen', 'Staff',   'Kitchen Staff', 'kitchen', '100000.xuVQbxztBWXh5Rn0ajaVZA==.K7LZ83F7Q+IXPupNBkUNZ7RJ50W7lm0Fu8KpvnaicI4=', 'KitchenStaff');
 
 INSERT IGNORE INTO MenuCategories (CategoryId, Name, Description) VALUES
 (1, 'Meals', 'Rice meals and main dishes'),
@@ -341,7 +344,7 @@ INSERT IGNORE INTO Settings (SettingKey, SettingValue) VALUES
 ('TaxRate', '12'),
 ('ServiceChargeRate', '0'),
 ('SeniorPwdDiscountRate', '20'),
-('MaxPromoDiscountRate', '10'),
+('MaxPromoDiscountRate', '100'),
 ('PricesIncludeTax', 'False'),
 ('LateThresholdMinutes', '15'),
 ('EditAllowedUntil', 'Accepted'),

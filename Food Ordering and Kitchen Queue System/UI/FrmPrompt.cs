@@ -55,9 +55,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System.UI
         }
 
         /// <summary>Returns null when the user cancels.</summary>
-        public static decimal? AskNumber(IWin32Window owner, string title, string question, decimal maximum)
+        public static decimal? AskNumber(IWin32Window owner, string title, string question, decimal maximum, decimal startValue)
         {
-            using (var number = new NumericUpDown { DecimalPlaces = 2, Maximum = maximum, Value = maximum })
+            using (var number = new NumericUpDown { DecimalPlaces = 2, Maximum = maximum, Value = Math.Min(startValue, maximum) })
             using (var prompt = new FrmPrompt(title, question, number))
             {
                 prompt.btnOk.Click += (sender, e) => prompt.DialogResult = DialogResult.OK;

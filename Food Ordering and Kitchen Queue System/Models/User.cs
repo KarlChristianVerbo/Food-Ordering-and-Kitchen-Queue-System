@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Food_Ordering_and_Kitchen_Queue_System.Models
 {
@@ -8,7 +9,22 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Models
     public abstract class User
     {
         public int UserId { get; set; }
-        public string FullName { get; set; }
+        public string FirstName { get; set; }
+        public string MiddleName { get; set; }
+        public string LastName { get; set; }
+
+        /// <summary>The name as it is said: "Juan Santos Dela Cruz". Saved in Users.FullName.</summary>
+        public string FullName => JoinNames(FirstName, MiddleName, LastName);
+
+        /// <summary>The name for lists, last name first: "Dela Cruz, Juan Santos".</summary>
+        public string ListName
+        {
+            get
+            {
+                string givenNames = JoinNames(FirstName, MiddleName);
+                return string.IsNullOrWhiteSpace(LastName) ? givenNames : LastName.Trim() + ", " + givenNames;
+            }
+        }
         public string Username { get; set; }
         public string PasswordHash { get; set; }
         public bool IsActive { get; set; }
@@ -25,6 +41,12 @@ namespace Food_Ordering_and_Kitchen_Queue_System.Models
             {
                 throw new BusinessRuleException("Your account is not allowed to do this action.");
             }
+        }
+
+        private static string JoinNames(params string[] names)
+        {
+            return string.Join(" ", Array.FindAll(names, name => !string.IsNullOrWhiteSpace(name))
+                .Select(name => name.Trim()));
         }
 
         public static User Create(UserRole role)

@@ -89,10 +89,8 @@
             this.lblTax = new System.Windows.Forms.Label();
             this.lblTotalCaption = new System.Windows.Forms.Label();
             this.lblTotal = new System.Windows.Forms.Label();
-            this.btnSendToKitchen = new System.Windows.Forms.Button();
             this.btnPay = new System.Windows.Forms.Button();
             this.btnCancelOrder = new System.Windows.Forms.Button();
-            this.btnClearOrder = new System.Windows.Forms.Button();
             this.toolTipMain = new System.Windows.Forms.ToolTip(this.components);
             this.grpOrderType.SuspendLayout();
             this.flpCategories.SuspendLayout();
@@ -633,10 +631,8 @@
             this.pnlCart.Controls.Add(this.lblTax);
             this.pnlCart.Controls.Add(this.lblTotalCaption);
             this.pnlCart.Controls.Add(this.lblTotal);
-            this.pnlCart.Controls.Add(this.btnSendToKitchen);
             this.pnlCart.Controls.Add(this.btnPay);
             this.pnlCart.Controls.Add(this.btnCancelOrder);
-            this.pnlCart.Controls.Add(this.btnClearOrder);
             this.pnlCart.Location = new System.Drawing.Point(615, 80);
             this.pnlCart.Name = "pnlCart";
             this.pnlCart.Size = new System.Drawing.Size(370, 553);
@@ -903,23 +899,6 @@
             this.lblTotal.Text = "₱ 0.00";
             this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // btnSendToKitchen
-            // 
-            this.btnSendToKitchen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSendToKitchen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnSendToKitchen.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSendToKitchen.FlatAppearance.BorderSize = 0;
-            this.btnSendToKitchen.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSendToKitchen.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSendToKitchen.ForeColor = System.Drawing.Color.White;
-            this.btnSendToKitchen.Location = new System.Drawing.Point(10, 420);
-            this.btnSendToKitchen.Name = "btnSendToKitchen";
-            this.btnSendToKitchen.Size = new System.Drawing.Size(348, 38);
-            this.btnSendToKitchen.TabIndex = 14;
-            this.btnSendToKitchen.Text = "Send to Kitchen (F9)";
-            this.btnSendToKitchen.UseVisualStyleBackColor = false;
-            this.btnSendToKitchen.Click += new System.EventHandler(this.btnSendToKitchen_Click);
-            // 
             // btnPay
             // 
             this.btnPay.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -929,47 +908,30 @@
             this.btnPay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPay.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPay.ForeColor = System.Drawing.Color.White;
-            this.btnPay.Location = new System.Drawing.Point(10, 464);
+            this.btnPay.Location = new System.Drawing.Point(10, 420);
             this.btnPay.Name = "btnPay";
-            this.btnPay.Size = new System.Drawing.Size(348, 38);
-            this.btnPay.TabIndex = 15;
-            this.btnPay.Text = "Pay (F10)";
+            this.btnPay.Size = new System.Drawing.Size(348, 56);
+            this.btnPay.TabIndex = 14;
+            this.btnPay.Text = "Pay && Send to Kitchen (F10)";
             this.btnPay.UseVisualStyleBackColor = false;
             this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
             // btnCancelOrder
             // 
-            this.btnCancelOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnCancelOrder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancelOrder.BackColor = System.Drawing.Color.Firebrick;
             this.btnCancelOrder.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancelOrder.FlatAppearance.BorderSize = 0;
             this.btnCancelOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancelOrder.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelOrder.Font = new System.Drawing.Font("Georgia", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelOrder.ForeColor = System.Drawing.Color.White;
-            this.btnCancelOrder.Location = new System.Drawing.Point(10, 508);
+            this.btnCancelOrder.Location = new System.Drawing.Point(10, 484);
             this.btnCancelOrder.Name = "btnCancelOrder";
-            this.btnCancelOrder.Size = new System.Drawing.Size(170, 34);
+            this.btnCancelOrder.Size = new System.Drawing.Size(348, 56);
             this.btnCancelOrder.TabIndex = 16;
             this.btnCancelOrder.Text = "Cancel Order";
             this.btnCancelOrder.UseVisualStyleBackColor = false;
             this.btnCancelOrder.Click += new System.EventHandler(this.btnCancelOrder_Click);
-            // 
-            // btnClearOrder
-            // 
-            this.btnClearOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnClearOrder.BackColor = System.Drawing.Color.White;
-            this.btnClearOrder.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClearOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnClearOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClearOrder.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClearOrder.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.btnClearOrder.Location = new System.Drawing.Point(188, 508);
-            this.btnClearOrder.Name = "btnClearOrder";
-            this.btnClearOrder.Size = new System.Drawing.Size(170, 34);
-            this.btnClearOrder.TabIndex = 17;
-            this.btnClearOrder.Text = "New (Ctrl+N)";
-            this.btnClearOrder.UseVisualStyleBackColor = false;
-            this.btnClearOrder.Click += new System.EventHandler(this.btnClearOrder_Click);
             // 
             // CashierOrderUC
             // 
@@ -1067,10 +1029,8 @@
         private System.Windows.Forms.Label lblTax;
         private System.Windows.Forms.Label lblTotalCaption;
         private System.Windows.Forms.Label lblTotal;
-        private System.Windows.Forms.Button btnSendToKitchen;
         private System.Windows.Forms.Button btnPay;
         private System.Windows.Forms.Button btnCancelOrder;
-        private System.Windows.Forms.Button btnClearOrder;
         private System.Windows.Forms.ToolTip toolTipMain;
     }
 }

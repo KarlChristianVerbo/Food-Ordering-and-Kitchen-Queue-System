@@ -15,9 +15,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         private readonly GridBinder<KitchenTicket> queue;
         private readonly GridBinder<KitchenTicket> readyOrders;
         private readonly GridBinder<Order> lookupOrders;
-        private readonly GridBinder<KitchenTicket> history;
         private readonly Timer clock = new Timer { Interval = 1000 };
         private int lateThresholdMinutes;
+        private KitchenHistoryUC historyPage;
 
         public KitchenDash(AppServices services, User currentUser) : base(services, currentUser)
         {
@@ -49,17 +49,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             }) { SelectFirst = true };
             lookupOrders.SelectedChanged += (sender, e) => ShowTableAssignment();
 
-            history = new GridBinder<KitchenTicket>(dgvKitchenHistory, ticket => ticket.TicketId, ticket => new object[]
-            {
-                ticket.Order.OrderNumber, ticket.Order.Type.ToDisplay(), ticket.Order.ItemSummary, ticket.Order.Status.ToDisplay(),
-                ((DateTime?)ticket.ReceivedAt).ToTimeText(), ticket.AcceptedAt.ToTimeText(), ticket.ReadyAt.ToTimeText(),
-                ticket.CompletedAt.ToTimeText(), ticket.PreparationTime?.ToClock() ?? "-"
-            })
-            {
-                StyleRow = (row, ticket) => row.DefaultCellStyle.ForeColor =
-                    ticket.Order.Status == OrderStatus.Cancelled ? Color.Firebrick : Color.Black
-            };
-
             clock.Tick += Clock_Tick;
         }
 
@@ -70,12 +59,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             Ui.Run(this, () =>
             {
                 Ui.SetEnumFilter<OrderStatus>(cboLookupStatus, "All");
-                Ui.SetOptions(cboHistoryStatus, new[]
-                {
-                    new Option<OrderStatus?>("All", null),
-                    new Option<OrderStatus?>(OrderStatus.ServedOrPickedUp.ToDisplay(), OrderStatus.ServedOrPickedUp),
-                    new Option<OrderStatus?>(OrderStatus.Cancelled.ToDisplay(), OrderStatus.Cancelled)
-                });
                 Ui.SetOptions(cboAssignTable, Services.Orders.GetTables()
                     .Select(table => new Option<int?>(table.TableNumber + " (" + table.Capacity + " seats)", table.TableId)));
                 AutoRefresh();
@@ -104,8 +87,50 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             readyOrders.Fill(ready);
             lblReadySection.Text = "READY ORDERS (" + ready.Count + ")";
 
+            // The board shows an order under Preparing only after Preparing (F6) is pressed,
+            // and moves it to Now Serving when Ready (F7) is pressed. New and Accepted orders are not shown.
+            queueBoard.ShowOrders(tickets.Where(ticket => ticket.Order.Status == OrderStatus.Preparing), ready);
+
             LoadLookup();
-            LoadHistory();
+            if (IsShowingHistory)
+            {
+                historyPage.AutoRefresh();
+            }
+        }
+
+        private bool IsShowingHistory => historyPage != null && historyPage.Visible;
+
+        /// <summary>Switches between the kitchen work view and the History page.</summary>
+        private void ShowHistory(bool show)
+        {
+            if (show && historyPage == null)
+            {
+                historyPage = new KitchenHistoryUC { Dock = DockStyle.Fill, Visible = false };
+                historyPage.Initialize(Services, CurrentUser);
+                Controls.Add(historyPage);
+                // In front, so it fills the space below the header like the kitchen view does.
+                historyPage.BringToFront();
+                if (!Ui.Run(this, historyPage.LoadPage))
+                {
+                    return;
+                }
+            }
+            else if (show)
+            {
+                Ui.Run(this, historyPage.AutoRefresh);
+            }
+
+            if (historyPage != null)
+            {
+                historyPage.Visible = show;
+            }
+            splitMain.Visible = !show;
+            lblLateLegend.Visible = !show;
+            btnKitchenHistory.Text = show ? "Kitchen (F8)" : "History (F8)";
+            if (!show)
+            {
+                dgvKitchenQueue.Select();
+            }
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -115,6 +140,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
                 case Keys.F5: btnAcceptOrder.PerformClick(); return true;
                 case Keys.F6: btnStartPreparing.PerformClick(); return true;
                 case Keys.F7: btnMarkReady.PerformClick(); return true;
+                case Keys.F8: ShowHistory(!IsShowingHistory); return true;
                 default: return base.ProcessCmdKey(ref msg, keyData);
             }
         }
@@ -130,11 +156,6 @@ namespace Food_Ordering_and_Kitchen_Queue_System
                 Search = txtLookupSearch.Text,
                 Date = isSearching || showsOpenOrders ? (DateTime?)null : DateTime.Today
             }).AsEnumerable().Reverse());
-        }
-
-        private void LoadHistory()
-        {
-            history.Fill(Services.KitchenQueue.GetHistory(dtpHistoryDate.Value, Ui.GetValue<OrderStatus?>(cboHistoryStatus)));
         }
 
         private void StyleQueueRow(DataGridViewRow row, KitchenTicket ticket)
@@ -290,9 +311,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System
             }
         }
 
-        private void HistoryFilter_Changed(object sender, EventArgs e)
+        private void btnKitchenHistory_Click(object sender, EventArgs e)
         {
-            Ui.Run(this, LoadHistory);
+            ShowHistory(!IsShowingHistory);
         }
 
         private void btnKitchenSignOut_Click(object sender, EventArgs e)

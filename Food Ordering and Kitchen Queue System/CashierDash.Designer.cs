@@ -34,9 +34,9 @@
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.lblRole = new System.Windows.Forms.Label();
             this.lblAppName = new System.Windows.Forms.Label();
-            this.btnNewOrder = new System.Windows.Forms.Button();
-            this.btnOrders = new System.Windows.Forms.Button();
-            this.btnPayments = new System.Windows.Forms.Button();
+            this.btnNewOrder = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnOrders = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
+            this.btnPayments = new Food_Ordering_and_Kitchen_Queue_System.UI.NavButton();
             this.lblShortcutHint = new System.Windows.Forms.Label();
             this.btnSignOut = new System.Windows.Forms.Button();
             this.toolTipMain = new System.Windows.Forms.ToolTip(this.components);
@@ -211,9 +211,9 @@
         private System.Windows.Forms.Panel pnlSidebar;
         private System.Windows.Forms.Label lblRole;
         private System.Windows.Forms.Label lblAppName;
-        private System.Windows.Forms.Button btnNewOrder;
-        private System.Windows.Forms.Button btnOrders;
-        private System.Windows.Forms.Button btnPayments;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnNewOrder;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnOrders;
+        private Food_Ordering_and_Kitchen_Queue_System.UI.NavButton btnPayments;
         private System.Windows.Forms.Label lblShortcutHint;
         private System.Windows.Forms.Button btnSignOut;
         private System.Windows.Forms.ToolTip toolTipMain;

@@ -12,6 +12,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
             MinimumSize = Size;
+            SetNavButtons(btnNewOrder, btnOrders, btnPayments);
         }
 
         protected override Panel PageHost => pnlContent;
@@ -19,27 +20,27 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            ShowPage(new CashierOrderUC());
+            ShowPage(new CashierOrderUC(), btnNewOrder);
         }
 
         public void EditOrder(int orderId)
         {
-            ShowPage(new CashierOrderUC(orderId));
+            ShowPage(new CashierOrderUC(orderId), btnNewOrder);
         }
 
         private void btnNewOrder_Click(object sender, EventArgs e)
         {
-            ShowPage(new CashierOrderUC());
+            ShowPage(new CashierOrderUC(), btnNewOrder);
         }
 
         private void btnOrders_Click(object sender, EventArgs e)
         {
-            ShowPage(new CashierOrdersUC());
+            ShowPage(new CashierOrdersUC(), btnOrders);
         }
 
         private void btnPayments_Click(object sender, EventArgs e)
         {
-            ShowPage(new CashierPaymentsUC());
+            ShowPage(new CashierPaymentsUC(), btnPayments);
         }
 
         private void btnSignOut_Click(object sender, EventArgs e)
@@ -51,9 +52,9 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             switch (keyData)
             {
-                case Keys.F1: btnNewOrder.PerformClick(); return true;
-                case Keys.F2: btnOrders.PerformClick(); return true;
-                case Keys.F3: btnPayments.PerformClick(); return true;
+                case Keys.F1: btnNewOrder.Press(); return true;
+                case Keys.F2: btnOrders.Press(); return true;
+                case Keys.F3: btnPayments.Press(); return true;
                 default: return base.ProcessCmdKey(ref msg, keyData);
             }
         }

@@ -232,7 +232,7 @@
             this.pnlOrders.Controls.Add(this.dgvOrders);
             this.pnlOrders.Location = new System.Drawing.Point(30, 160);
             this.pnlOrders.Name = "pnlOrders";
-            this.pnlOrders.Size = new System.Drawing.Size(620, 415);
+            this.pnlOrders.Size = new System.Drawing.Size(620, 470);
             this.pnlOrders.TabIndex = 3;
             // 
             // dgvOrders
@@ -273,7 +273,7 @@
             this.dgvOrders.RowHeadersWidth = 51;
             this.dgvOrders.RowTemplate.Height = 28;
             this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOrders.Size = new System.Drawing.Size(618, 413);
+            this.dgvOrders.Size = new System.Drawing.Size(618, 468);
             this.dgvOrders.TabIndex = 0;
             // 
             // colOrdersOrderNo
@@ -347,6 +347,7 @@
             this.btnEditItems.TabIndex = 4;
             this.btnEditItems.Text = "Add / Remove Items";
             this.btnEditItems.UseVisualStyleBackColor = false;
+            this.btnEditItems.Visible = false;
             this.btnEditItems.Click += new System.EventHandler(this.btnEditItems_Click);
             // 
             // btnMarkServed
@@ -358,12 +359,13 @@
             this.btnMarkServed.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMarkServed.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMarkServed.ForeColor = System.Drawing.Color.White;
-            this.btnMarkServed.Location = new System.Drawing.Point(490, 588);
+            this.btnMarkServed.Location = new System.Drawing.Point(290, 588);
             this.btnMarkServed.Name = "btnMarkServed";
             this.btnMarkServed.Size = new System.Drawing.Size(160, 40);
             this.btnMarkServed.TabIndex = 8;
             this.btnMarkServed.Text = "Mark Served";
             this.btnMarkServed.UseVisualStyleBackColor = false;
+            this.btnMarkServed.Visible = false;
             this.btnMarkServed.Click += new System.EventHandler(this.btnMarkServed_Click);
             // 
             // btnPayOrder
@@ -375,12 +377,13 @@
             this.btnPayOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPayOrder.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPayOrder.ForeColor = System.Drawing.Color.White;
-            this.btnPayOrder.Location = new System.Drawing.Point(390, 588);
+            this.btnPayOrder.Location = new System.Drawing.Point(190, 588);
             this.btnPayOrder.Name = "btnPayOrder";
             this.btnPayOrder.Size = new System.Drawing.Size(90, 40);
             this.btnPayOrder.TabIndex = 7;
             this.btnPayOrder.Text = "Pay";
             this.btnPayOrder.UseVisualStyleBackColor = false;
+            this.btnPayOrder.Visible = false;
             this.btnPayOrder.Click += new System.EventHandler(this.btnPayOrder_Click);
             // 
             // btnCancelOrder
@@ -392,12 +395,13 @@
             this.btnCancelOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelOrder.Font = new System.Drawing.Font("Georgia", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelOrder.ForeColor = System.Drawing.Color.White;
-            this.btnCancelOrder.Location = new System.Drawing.Point(230, 588);
+            this.btnCancelOrder.Location = new System.Drawing.Point(30, 588);
             this.btnCancelOrder.Name = "btnCancelOrder";
             this.btnCancelOrder.Size = new System.Drawing.Size(150, 40);
             this.btnCancelOrder.TabIndex = 5;
             this.btnCancelOrder.Text = "Cancel Order";
             this.btnCancelOrder.UseVisualStyleBackColor = false;
+            this.btnCancelOrder.Visible = false;
             this.btnCancelOrder.Click += new System.EventHandler(this.btnCancelOrder_Click);
             // 
             // grpOrderDetails
@@ -514,6 +518,7 @@
             this.lblEditRuleHint.Size = new System.Drawing.Size(280, 36);
             this.lblEditRuleHint.TabIndex = 8;
             this.lblEditRuleHint.Text = "Items can only be added or removed\nbefore the kitchen starts preparing.";
+            this.lblEditRuleHint.Visible = false;
             // 
             // CashierOrdersUC
             // 

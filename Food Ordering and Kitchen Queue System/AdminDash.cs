@@ -12,6 +12,7 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             InitializeComponent();
             MinimumSize = Size;
+            SetNavButtons(btnDashboard, btnMenu, btnServiceSettings, btnReports, btnUsers);
         }
 
         protected override Panel PageHost => pnlContent;
@@ -19,32 +20,32 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            ShowPage(new AdashboardUC());
+            ShowPage(new AdashboardUC(), btnDashboard);
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            ShowPage(new AdashboardUC());
+            ShowPage(new AdashboardUC(), btnDashboard);
         }
 
         private void btnUsers_Click(object sender, EventArgs e)
         {
-            ShowPage(new AdminUsersUC());
+            ShowPage(new AdminUsersUC(), btnUsers);
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
-            ShowPage(new AdminMenuUC());
+            ShowPage(new AdminMenuUC(), btnMenu);
         }
 
         private void btnServiceSettings_Click(object sender, EventArgs e)
         {
-            ShowPage(new AdminSettingsUC());
+            ShowPage(new AdminSettingsUC(), btnServiceSettings);
         }
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            ShowPage(new AdminReportsUC());
+            ShowPage(new AdminReportsUC(), btnReports);
         }
 
         private void btnSignOut_Click(object sender, EventArgs e)
@@ -56,11 +57,11 @@ namespace Food_Ordering_and_Kitchen_Queue_System
         {
             switch (keyData)
             {
-                case Keys.F1: btnDashboard.PerformClick(); return true;
-                case Keys.F2: btnMenu.PerformClick(); return true;
-                case Keys.F3: btnServiceSettings.PerformClick(); return true;
-                case Keys.F4: btnReports.PerformClick(); return true;
-                case Keys.F5: btnUsers.PerformClick(); return true;
+                case Keys.F1: btnDashboard.Press(); return true;
+                case Keys.F2: btnMenu.Press(); return true;
+                case Keys.F3: btnServiceSettings.Press(); return true;
+                case Keys.F4: btnReports.Press(); return true;
+                case Keys.F5: btnUsers.Press(); return true;
                 default: return base.ProcessCmdKey(ref msg, keyData);
             }
         }
